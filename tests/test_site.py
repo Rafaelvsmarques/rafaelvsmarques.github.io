@@ -1,0 +1,38 @@
+import unittest
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlparse
+import sys
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+import build
+class Parser(HTMLParser):
+    def __init__(self):super().__init__();self.ids=[];self.refs=[];self.projects=0;self.lang=None;self.images=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if a.get("id"):self.ids.append(a["id"])
+        if tag=="html":self.lang=a.get("lang")
+        if tag=="article" and a.get("class")=="project":self.projects+=1
+        if tag=="img":self.images.append(a)
+        for k in ("href","src"):
+            if k in a:self.refs.append(a[k])
+class SiteTests(unittest.TestCase):
+    def test_catalog(self):self.assertEqual(len(build.projects),20);self.assertEqual(len({p[0] for p in build.projects}),20)
+    def test_html_and_internal_links(self):
+        for name,lang in (("index.html","pt-BR"),("en.html","en")):
+            with self.subTest(name=name):
+                parser=Parser();parser.feed((ROOT/name).read_text())
+                self.assertEqual(parser.lang,lang);self.assertEqual(parser.projects,20)
+                self.assertEqual(len(parser.ids),len(set(parser.ids)))
+                self.assertTrue(all(i.get("alt") for i in parser.images))
+                for ref in parser.refs:
+                    u=urlparse(ref)
+                    if u.scheme:continue
+                    if u.path:self.assertTrue((ROOT/u.path).exists(),ref)
+                    elif u.fragment:self.assertIn(u.fragment,parser.ids)
+    def test_generated_html(self):
+        self.assertEqual((ROOT/"index.html").read_text(),build.render("pt"))
+        self.assertEqual((ROOT/"en.html").read_text(),build.render("en"))
+    def test_public_asset_list(self):
+        self.assertEqual({p.name for p in (ROOT/"assets").iterdir()},{"logo.webp","rafael.webp","farol.webp","Curriculo_Publico_Rafael_Marques.pdf"})
+if __name__=="__main__":unittest.main()
