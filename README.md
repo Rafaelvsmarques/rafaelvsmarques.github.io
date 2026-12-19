@@ -66,3 +66,7 @@ node --test site-model.test.mjs labs/*/*.test.mjs historico/service-desk/metrics
 ```
 
 `frontend/src/catalog.json` é gerado pelo catálogo Python; não editar manualmente. O bundle de produção em `frontend-dist/` é incluído no Pages. React/TypeScript são tecnologias de aprendizagem, não evidência de atuação profissional comercial. A interface mantém os 37 projetos, 14 demos e exercícios históricos, com dados sintéticos.
+
+## Evolução orientada por qualidade / Quality-led evolution
+
+O catálogo evolui por relevância técnica e evidências de aprendizado, sem meta de quantidade. Consulte o [checkpoint V6](EVOLUCAO_V6.md) com pesquisa, decisões, testes e próximos ciclos. / The portfolio prioritizes demonstrated quality and learning, rather than a numeric project target.
