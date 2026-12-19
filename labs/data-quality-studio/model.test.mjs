@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {profileRecords} from './model.mjs';
+const row={id:'X',category:'dados',amount:10};
+test('valid sample',()=>assert.equal(profileRecords([row]).validRows,1));
+test('both duplicates invalid',()=>{let p=profileRecords([row,{...row,id:' X '}]);assert.equal(p.invalidRows,2);assert.equal(p.issues.length,2)});
+test('required fields',()=>assert.equal(profileRecords([{}]).issues.length,3));
+test('non-finite values',()=>assert.equal(profileRecords([{...row,amount:Infinity}]).invalidRows,1));
+test('invalid row type',()=>assert.equal(profileRecords([null]).issues[0].field,'record'));
+test('negative and string amounts',()=>assert.equal(profileRecords([{...row,amount:-1},{...row,id:'Y',amount:'4'}]).invalidRows,2));
+test('multiple failures count one row',()=>{let p=profileRecords([{id:'',category:null,amount:-2}]);assert.equal(p.invalidRows,1);assert.equal(p.issues.length,3)});
+test('reject bad dataset',()=>{assert.throws(()=>profileRecords([]));assert.throws(()=>profileRecords({}));});

@@ -1,0 +1,4 @@
+import { reviewAccess } from './model.mjs';
+const result=document.querySelector('#summary'), details=document.querySelector('#details'), form=document.querySelector('#form');const labels={allow:'Elegível',review:'Revisão humana',deny:'Não recomendado'};
+function run(){details.replaceChildren();try{const decision=reviewAccess({role:document.querySelector('#role').value,permission:document.querySelector('#permission').value,held:document.querySelector('#held').value.split(',').map(s=>s.trim()).filter(Boolean),days:Number(document.querySelector('#days').value)});result.textContent=labels[decision.status];for(const reason of decision.reasons){const li=document.createElement('li');li.textContent=reason;details.append(li)}}catch(e){result.textContent=e.message}}
+form.addEventListener('submit',e=>{e.preventDefault();run()});run();

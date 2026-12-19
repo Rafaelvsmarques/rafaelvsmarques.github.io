@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {reviewAccess} from './model.mjs';
+const req={role:'support',permission:'edit-tickets',held:['read-tickets'],days:14};
+test('minimum privileges',()=>assert.equal(reviewAccess(req).status,'allow'));
+test('admin denied',()=>assert.equal(reviewAccess({...req,permission:'admin'}).status,'deny'));
+test('out of role denied',()=>assert.equal(reviewAccess({...req,permission:'approve-invoices'}).status,'deny'));
+test('long requests reviewed',()=>assert.equal(reviewAccess({...req,days:31}).status,'review'));
+test('existing grants reviewed',()=>assert.equal(reviewAccess({...req,held:['edit-tickets']}).status,'review'));
+test('invoice approval human review',()=>assert.equal(reviewAccess({...req,role:'finance',permission:'approve-invoices',held:[]}).status,'review'));
+test('reject invalid role and permission',()=>{assert.throws(()=>reviewAccess({...req,role:'toString'}));assert.throws(()=>reviewAccess({...req,permission:'unknown'}));});
+test('reject negative or fractional duration',()=>{assert.throws(()=>reviewAccess({...req,days:-1}));assert.throws(()=>reviewAccess({...req,days:1.5}));});

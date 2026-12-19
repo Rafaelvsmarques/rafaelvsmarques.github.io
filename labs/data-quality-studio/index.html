@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data Quality Studio | Rafael Marques</title><link rel="stylesheet" href="../lab.css"><script type="module" src="app.mjs"></script></head>
+<body><main class="lab-shell"><header class="lab-header"><a href="../../index.html">← Portfólio RM</a><a href="https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/data-quality-studio">Código-fonte ↗</a></header><h1>Data Quality Studio</h1><p class="lab-intro">Examine registros JSON fictícios para encontrar campos ausentes, tipos inválidos e IDs duplicados antes de uma importação.</p><section class="workspace" aria-label="Laboratório interativo"><form class="panel" id="form"><h3>Amostra de registros</h3><label>Registros em JSON<textarea id="input" required spellcheck="false">[
+  {"id":"A001","category":"suporte","amount":120},
+  {"id":"A002","category":"infra","amount":30},
+  {"id":"A002","category":"","amount":-1},
+  {"category":"dados","amount":"10"}
+]</textarea></label><p class="hint">Esquema: id e category como textos não vazios; amount como número não negativo.</p><button type="submit" class="primary">Validar amostra</button></form><article class="panel result" aria-live="polite"><h3>Relatório de qualidade</h3><p class="outcome" id="summary"></p><p id="counts"></p><ol id="details" class="results-list"></ol></article></section><p class="lab-note">Demonstração educacional com dados fictícios. Processamento local no navegador; nenhuma informação é enviada a um servidor. Implementação com assistência de IA documentada.</p></main></body></html>
