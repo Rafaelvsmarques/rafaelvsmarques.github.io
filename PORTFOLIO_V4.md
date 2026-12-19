@@ -48,3 +48,9 @@ Consultadas em 2026-12-19. Referências de problemas e competências, não proje
 - Prompt Contract Lab: avaliação determinística de contratos JSON e referências, 7 testes.
 - RAG Chunk Planner: segmentação por palavras e orçamento; não é contagem real de tokens, 7 testes.
 - Catálogo atualizado para 34 projetos: 23 repositórios independentes e 11 aplicações web independentes. 21 novos testes JavaScript. Sem chamadas de modelos pagos ou uso de dados reais.
+
+## Verificação da terceira rodada
+- [Commit do catálogo](https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/commit/b5572cd00a6cd9213276b3d137585e8861907593); [CI](https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/actions/runs/50463376727) concluída com sucesso: 77 testes JavaScript e seis verificações estruturais locais, mais 32 testes Python das três novas aplicações Full Stack.
+- [Página principal](https://rafaelvsmarques.github.io/index.html) confirmou 34 projetos. Demonstrações verificadas no navegador: escolha local e fallback de roteamento, contrato com falha prevista e segmentos fora do orçamento de palavras.
+- 69 repositórios na conta, incluindo os dois forks novos: Temporal e Playwright. [Registro de forks](https://github.com/Rafaelvsmarques/rafaelvsmarques/blob/main/STUDY_FORKS.md).
+- Pendências: 46 projetos próprios para a meta de 80, revisão humana integral dos protótipos e auditorias completas de acessibilidade, segurança e implantação. Sem alegações de autoria exclusivamente humana ou experiência empresarial.
