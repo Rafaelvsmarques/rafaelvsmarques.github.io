@@ -17,12 +17,12 @@ class Parser(HTMLParser):
         for k in ("href","src"):
             if k in a:self.refs.append(a[k])
 class SiteTests(unittest.TestCase):
-    def test_catalog(self):self.assertEqual(len(build.projects),24);self.assertEqual(len({p[0] for p in build.projects}),24)
+    def test_catalog(self):self.assertEqual(len(build.projects),31);self.assertEqual(len({p[0] for p in build.projects}),31)
     def test_html_and_internal_links(self):
         for name,lang in (("index.html","pt-BR"),("en.html","en")):
             with self.subTest(name=name):
                 parser=Parser();parser.feed((ROOT/name).read_text())
-                self.assertEqual(parser.lang,lang);self.assertEqual(parser.projects,24)
+                self.assertEqual(parser.lang,lang);self.assertEqual(parser.projects,31)
                 self.assertEqual(len(parser.ids),len(set(parser.ids)))
                 self.assertTrue(all(i.get("alt") for i in parser.images))
                 for ref in parser.refs:

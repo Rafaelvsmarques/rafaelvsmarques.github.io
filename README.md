@@ -1,6 +1,6 @@
 # Rafael Marques — Portfólio profissional
 
-Site bilíngue estático, responsivo e acessível por design, hospedável no GitHub Pages. Inclui catálogo de 24 projetos educacionais (20 repositórios independentes e 4 laboratórios web independentes neste repositório), pesquisa, filtros, tema claro/escuro, verificador de contraste WCAG e calculadora demonstrativa FAROL.
+Site bilíngue estático, responsivo e acessível por design, hospedável no GitHub Pages. Inclui catálogo de 31 projetos educacionais (23 repositórios independentes e 8 laboratórios web independentes neste repositório), pesquisa, filtros, tema claro/escuro, verificador de contraste WCAG e calculadora demonstrativa FAROL.
 
 ## Executar localmente
 ```sh
@@ -28,3 +28,15 @@ English interface: [en.html](en.html). Professional profile: [LinkedIn](https://
 - [Data Quality Studio](labs/data-quality-studio/) — validação de registros.
 
 [Pesquisa de código aberto](OPEN_SOURCE_RADAR.md): candidatos para aprendizagem, não forks efetuados.
+
+- [Subnet Plan](labs/subnet-plan/) — planejamento IPv4.
+- [CSV Release Guard](labs/csv-release-guard/) — validação de exportações de dados.
+- [Retention Calendar](labs/retention-calendar/) — política de retenção fictícia.
+- [Accessible Service Form](labs/accessible-service-form/) — formulário acessível de demonstração.
+
+## Back-end Full Stack — execução local
+- [API Contract Watch](https://github.com/Rafaelvsmarques/api-contract-watch)
+- [Durable Task Queue](https://github.com/Rafaelvsmarques/durable-task-queue)
+- [Retrieval Eval Bench](https://github.com/Rafaelvsmarques/retrieval-eval-bench)
+
+Os três repositórios incluem FastAPI, interface web, testes e documentação; não são serviços públicos hospedados pelo Pages.

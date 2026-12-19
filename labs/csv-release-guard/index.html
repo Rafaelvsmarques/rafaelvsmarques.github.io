@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CSV Release Guard | Rafael Marques</title><link rel="stylesheet" href="../lab.css"><script type="module" src="app.mjs"></script></head>
+<body><a class="skip" href="#main">Ir ao conteúdo</a><main class="lab-shell" id="main"><header class="lab-header"><a href="../../index.html">← Portfólio RM</a><a href="https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/csv-release-guard">Código-fonte ↗</a></header>
+<h1>CSV Release Guard</h1><p class="lab-intro">Valide uma exportação de chamados fictícios antes de gerar CSV. Somente campos e valores do esquema são autorizados.</p>
+<section class="workspace" aria-label="Laboratório interativo"><form id="form" class="panel"><h3>Registros JSON</h3><label>Dados de demonstração<textarea id="records" spellcheck="false">[
+  {
+    &quot;ticket&quot;: &quot;T-100&quot;,
+    &quot;category&quot;: &quot;infra&quot;,
+    &quot;status&quot;: &quot;resolved&quot;,
+    &quot;minutes&quot;: 25
+  },
+  {
+    &quot;ticket&quot;: &quot;T-101&quot;,
+    &quot;category&quot;: &quot;network&quot;,
+    &quot;status&quot;: &quot;open&quot;,
+    &quot;minutes&quot;: 10
+  }
+]</textarea></label><p class="hint">Campos: ticket (T-123), category (infra, software, network, access), status (open, pending, resolved), minutes (inteiro positivo ou zero).</p><button class="primary" type="submit">Validar exportação</button></form><article class="panel result"><h3>Relatório</h3><p class="outcome" id="summary" role="status"></p><ul id="report" class="results-list"></ul><pre id="preview" aria-label="Prévia de CSV"></pre><button type="button" class="secondary" id="download" disabled>Baixar CSV validado</button><p class="hint">O download só é permitido quando todos os registros passam na validação. Não é uma proteção universal para planilhas ou dados privados.</p></article></section>
+<p class="lab-note">Projeto educacional independente. Use apenas dados fictícios. O processamento permanece no navegador. Código desenvolvido com assistência de IA e testes reproduzíveis.</p></main></body></html>

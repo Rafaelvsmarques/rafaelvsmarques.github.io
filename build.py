@@ -34,8 +34,19 @@ projects.extend([
 ("slo-budget","SLO Budget","infra","Simulador de orçamento de erros por requisições e taxa de consumo.","Request-based error budget and burn-rate simulator.","JavaScript · SRE"),
 ("data-quality-studio","Data Quality Studio","data","Validação de registros JSON, duplicidades e qualidade de dados.","JSON record validation, duplicate detection and quality checks.","JavaScript · JSON")
 ])
+
+projects.extend([
+("api-contract-watch","API Contract Watch","dev","Compara versões de contratos OpenAPI e identifica possíveis mudanças incompatíveis.","Compare OpenAPI contract versions and flag potentially breaking changes.","Python · FastAPI · OpenAPI"),
+("durable-task-queue","Durable Task Queue","infra","Fila persistente com entregas simuladas, retentativas e exclusão mútua.","Persistent queue with simulated delivery, retries and atomic claims.","Python · SQLite · FastAPI"),
+("retrieval-eval-bench","Retrieval Eval Bench","ai","Mede ranking, precisão, cobertura e referências de recuperação para estudos de RAG.","Measure retrieval ranking, precision, recall and citations for RAG experiments.","Python · FastAPI · RAG"),
+("subnet-plan","Subnet Plan","infra","Planejamento de sub-redes IPv4, cálculo de máscara e limites.","IPv4 subnet planning, subnet masks and address ranges.","JavaScript · IPv4 · CIDR"),
+("csv-release-guard","CSV Release Guard","sec","Validação estrita de exportação de chamados sintéticos em CSV.","Strict release validation for synthetic ticket CSV files.","JavaScript · CSV · OWASP"),
+("retention-calendar","Retention Calendar","data","Simula prazos de retenção e bloqueios de preservação de documentos.","Simulate retention periods and preservation holds.","JavaScript · Governança"),
+("accessible-service-form","Accessible Service Form","dev","Formulário de suporte com mensagens de validação e foco acessíveis.","Service form with accessible validation messages and focus.","HTML · CSS · JavaScript · WCAG"),
+])
+
 # Projects deployed under Pages have independent code, tests and README.
-interactive={"workflow-dag-lab","access-review-desk","slo-budget","data-quality-studio"}
+interactive={"workflow-dag-lab","access-review-desk","slo-budget","data-quality-studio","subnet-plan","csv-release-guard","retention-calendar","accessible-service-form"}
 courses=[
     ('Fundamentos da IA generativa', 'Generative AI fundamentals'),
     ('Benefícios da Computação em Nuvem', 'Benefits of cloud computing'),
@@ -78,7 +89,7 @@ def render(key):
         desc=pt if key=="pt" else en
         tag=CATEGORIES[category][ix]
         if key=="en":
-            for source,target in {"Documentos":"Documents","Recuperação":"Retrieval","Segurança":"Security","Artefatos":"Artifacts","Regras":"Rules","Análise":"Analytics","Requisitos":"Requirements","Dados":"Data","Ensino":"Training"}.items():
+            for source,target in {"Documentos":"Documents","Recuperação":"Retrieval","Segurança":"Security","Artefatos":"Artifacts","Regras":"Rules","Análise":"Analytics","Requisitos":"Requirements","Dados":"Data","Ensino":"Training","Governança":"Governance"}.items():
                 tech=tech.replace(source,target)
         source=OWNER+slug if slug not in interactive else OWNER+"rafaelvsmarques.github.io/tree/main/labs/"+slug
         demo=(f'<a class="demo-link" href="labs/{slug}/">{"Experimentar agora" if key=="pt" else "Try live demo"}<span aria-hidden="true"> →</span></a>') if slug in interactive else ""

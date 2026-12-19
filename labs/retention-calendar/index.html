@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Retention Calendar | Rafael Marques</title><link rel="stylesheet" href="../lab.css"><script type="module" src="app.mjs"></script></head>
+<body><a class="skip" href="#main">Ir ao conteúdo</a><main class="lab-shell" id="main"><header class="lab-header"><a href="../../index.html">← Portfólio RM</a><a href="https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/retention-calendar">Código-fonte ↗</a></header>
+<h1>Retention Calendar</h1><p class="lab-intro">Simule uma política de retenção documental e encaminhamento para revisão; bloqueios de preservação têm prioridade.</p>
+<section class="workspace" aria-label="Laboratório interativo"><form id="form" class="panel"><h3>Política fictícia</h3><label>Data de referência<input type="date" id="reference" value="2026-12-19" required></label><label>Registros JSON<textarea id="records" spellcheck="false">[
+  {
+    &quot;id&quot;: &quot;R-1&quot;,
+    &quot;type&quot;: &quot;ticket&quot;,
+    &quot;closed&quot;: &quot;2026-06-01&quot;,
+    &quot;hold&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;R-2&quot;,
+    &quot;type&quot;: &quot;audit&quot;,
+    &quot;closed&quot;: &quot;2025-10-01&quot;,
+    &quot;hold&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;R-3&quot;,
+    &quot;type&quot;: &quot;training&quot;,
+    &quot;closed&quot;: &quot;2026-11-01&quot;,
+    &quot;hold&quot;: false
+  }
+]</textarea></label><p class="hint">Parâmetros simulados: ticket 90 dias; audit 365 dias; training 180 dias. Um bloqueio (hold: true) impede a recomendação.</p><button class="primary" type="submit">Avaliar registros</button></form><article class="panel result"><h3>Calendário de revisão</h3><p id="summary" class="outcome" role="status"></p><div class="table-wrap"><table><thead><tr><th scope="col">ID</th><th scope="col">Tipo</th><th scope="col">Limite</th><th scope="col">Dias</th><th scope="col">Decisão simulada</th></tr></thead><tbody id="rows"></tbody></table></div><p class="hint">Dias negativos indicam prazo vencido da simulação. Nunca elimina arquivos.</p></article></section>
+<p class="lab-note">Projeto educacional independente. Use apenas dados fictícios. O processamento permanece no navegador. Código desenvolvido com assistência de IA e testes reproduzíveis.</p></main></body></html>

@@ -29,3 +29,12 @@ Consultadas em 2026-12-19. Referências de problemas e competências, não proje
 3. Revisar licenças, atividade e segurança dos candidatos a fork; manter inventário separado.
 4. Verificar qualidade e documentação dos projetos anteriores antes de ampliar contagem.
 5. Não expor clientes, evidências reais ou contatos privados; utilizar dados sintéticos, testes e commits reais.
+
+## Segunda rodada — aplicações Full Stack e laboratórios web
+- Catálogo: 31 projetos próprios, sendo 23 repositórios independentes e 8 aplicações web com código e testes separados. Não inclui forks.
+- [API Contract Watch](https://github.com/Rafaelvsmarques/api-contract-watch): comparação de contratos OpenAPI, 11 testes locais; [commit](https://github.com/Rafaelvsmarques/api-contract-watch/commit/e9c83896a37679f5625367ecd4f3723333d8fa92).
+- [Durable Task Queue](https://github.com/Rafaelvsmarques/durable-task-queue): fila SQLite com lease, idempotência, retentativa e concorrência, 11 testes locais; [commit](https://github.com/Rafaelvsmarques/durable-task-queue/commit/9d78305dc2cb6a34460b1f58ad17f941b411a7bb).
+- [Retrieval Eval Bench](https://github.com/Rafaelvsmarques/retrieval-eval-bench): avaliação de recuperação, ranking e referências de RAG sem serviço externo, 10 testes locais; [commit](https://github.com/Rafaelvsmarques/retrieval-eval-bench/commit/37897db7c713c913ae1ecdbdae9bb3d8cee255e0).
+- Novos laboratórios: Subnet Plan (6 testes), CSV Release Guard (7), Retention Calendar (7), Accessible Service Form (6). Total de 26 novos testes de modelos JavaScript.
+- Os back-ends FastAPI são executáveis localmente; GitHub Pages serve as demonstrações estáticas, não hospeda os servidores. Os projetos não são produtos empresariais nem auditorias completas.
+- Referências técnicas: [OpenAPI](https://spec.openapis.org/oas/latest.html), [SQLite transactions](https://sqlite.org/lang_transaction.html), [OWASP CSV injection](https://owasp.org/www-community/attacks/CSV_Injection), [W3C accessible form notifications](https://www.w3.org/WAI/tutorials/forms/notifications/), [RFC 3021](https://www.rfc-editor.org/rfc/rfc3021), [FastAPI testing](https://fastapi.tiangolo.com/tutorial/testing/).
