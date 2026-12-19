@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {filterProjects,triage,contrast,campaign} from '../src/model.ts';
+import fs from 'node:fs';
+const data=JSON.parse(fs.readFileSync(new URL('../src/catalog.json',import.meta.url),'utf8'));
+test('37 unique catalog projects and 27 unique courses',()=>{assert.equal(data.projects.length,37);assert.equal(new Set(data.projects.map((p:any)=>p.slug)).size,37);assert.equal(data.courses.length,27);assert.equal(new Set(data.courses.map((c:any)=>c[0])).size,27);assert.equal(data.projects.filter((p:any)=>p.demo).length,14)});
+test('search bilingual and accent insensitive',()=>{assert.equal(filterProjects(data.projects,'SUPPORTOPS','all').length,1);assert.ok(filterProjects(data.projects,'triagem','all').length>0);assert.ok(filterProjects(data.projects,'seguranca','all').length>0);assert.equal(filterProjects(data.projects,'zz-nothing','all').length,0)});
+test('filters combine with query',()=>{assert.equal(filterProjects(data.projects,'SupportOps','ai').length,1);assert.equal(filterProjects(data.projects,'SupportOps','sec').length,0)});
+test('triage critical always requests human review',()=>{assert.deepEqual(triage('critical','api'),{priority:'P1',review:true,source:'KB-003'});assert.deepEqual(triage('team','network'),{priority:'P2',review:false,source:'KB-002'})});
+test('contrast black-white and same colors',()=>{assert.equal(contrast('#000000','#ffffff'),21);assert.equal(contrast('#123456','#123456'),1)});
+test('campaign handles zero and impossible conversions',()=>{assert.deepEqual(campaign(100,350,200,12),{roas:3.5,rate:6});assert.deepEqual(campaign(0,350,0,12),{roas:null,rate:null});assert.equal(campaign(100,0,10,11).rate,null)});
