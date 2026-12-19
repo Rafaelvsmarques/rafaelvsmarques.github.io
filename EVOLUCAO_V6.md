@@ -44,3 +44,9 @@ Outros resultados desta consulta: httpie/cli, MobSF/Mobile-Security-Framework-Mo
 5. Reavaliar evidências conforme os sinais de mercado e retorno real, documentar lacunas sem inventar competências profissionais. Evitar projetos e forks redundantes. Não presumir serviços pagos ou carga de trabalho em segundo plano.
 
 Aprovado/testado não significa auditado integralmente. Adoção de Ruff, scanners, ferramentas de IA, Postman, Playwright e demais utilitários requer execução e documentação própria; não foi concluída nesta rodada.
+
+## Piloto de análise estática Ruff
+
+- Pipeline limitado a `api_incident_lab` e `tests`, Ruff 0.17.8 (versão fixada, regras E9 e F; Python 3.10 como alvo, execução CI 3.12), permissões de conteúdo somente leitura. [Workflow](https://github.com/Rafaelvsmarques/api-incident-lab/blob/main/.github/workflows/quality.yml).
+- A primeira execução, em branch de ensaio, falhou sem iniciar jobs por configuração YAML do comando; corrigida com escalar em bloco. Não ocultamos a falha ([execução inicial](https://github.com/Rafaelvsmarques/api-incident-lab/actions/runs/50489193844)).
+- [Análise estática](https://github.com/Rafaelvsmarques/api-incident-lab/actions/runs/50489240377) e [testes Python](https://github.com/Rafaelvsmarques/api-incident-lab/actions/runs/50489240380) passaram antes da promoção em fast-forward do [commit](https://github.com/Rafaelvsmarques/api-incident-lab/commit/eec428804aa170cae45ce1568934f2f71441e8a6) para a branch principal. Não alteramos comportamento do aplicativo; análise estática limitada não equivale a auditoria completa de segurança, estilo ou tipos.
