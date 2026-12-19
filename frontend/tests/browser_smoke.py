@@ -1,47 +1,52 @@
 import os
+import json
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 import threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2]
+catalog = json.loads((ROOT / "frontend/src/catalog.json").read_text())
+projects = catalog["projects"]
+demos = [project for project in projects if project["demo"]]
 handler=partial(SimpleHTTPRequestHandler,directory=str(ROOT))
 srv=ThreadingHTTPServer(("127.0.0.1",0),handler)
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 url=f"http://127.0.0.1:{srv.server_port}/"
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE","/usr/bin/chromium"),headless=True,args=["--no-sandbox"])
+    # Use o Chromium instalado pelo Playwright no CI; permita um binário local opcional.
+    binary = os.environ.get("CHROMIUM_EXECUTABLE")
+    browser = p.chromium.launch(headless=True, **({"executable_path": binary} if binary else {}))
     page=browser.new_page(viewport={"width":1440,"height":1000},device_scale_factor=1)
     errors=[]
     page.on("pageerror",lambda err:errors.append(str(err)))
     page.goto(url)
     page.get_by_role("heading",name="Olá, eu sou Rafael. TI, IA e automação.").wait_for()
-    assert page.get_by_alt_text("Rafael Marques").evaluate("(el)=>el.complete && el.naturalWidth>0")
+    page.wait_for_function("() => { const image = document.querySelector('img[alt=\"Rafael Marques\"]'); return image && image.complete && image.naturalWidth > 0; }")
     assert page.locator(".project-grid .project-card").count()==9
-    page.get_by_role("button",name="Ver os 37 projetos").click()
-    assert page.locator(".project-grid .project-card").count()==37
+    page.get_by_role("button",name=f"Ver os {len(projects)} projetos").click()
+    assert page.locator(".project-grid .project-card").count()==len(projects)
     page.locator("#search").fill("SupportOps")
     assert page.locator(".project-grid .project-card").count()==1
     page.get_by_role("button",name="Segurança e forense").click()
     assert page.get_by_text("Nenhum projeto corresponde à busca. Tente outro termo.").is_visible()
     page.get_by_role("button",name="Todos",exact=True).click()
     page.locator("#search").fill("")
-    page.get_by_label("Impacto").select_option("critical")
+    page.get_by_role("combobox", name="Impacto", exact=True).select_option("critical")
     assert page.get_by_text("Encaminhar para revisão humana").is_visible()
     page.get_by_role("button",name="Alternar tema").click()
     assert page.locator("html").get_attribute("data-theme")=="dark"
     page.get_by_role("button",name="Alternar tema").click()
     assert page.locator(".skill-tile").count()==6
     assert page.get_by_text("Passou no caso",exact=True).is_visible()
-    page.get_by_label("Resposta simulada").select_option("hallucinated")
+    page.get_by_role("combobox", name="Resposta simulada").select_option("hallucinated")
     assert page.get_by_text("Revisão necessária",exact=True).is_visible()
-    page.get_by_label("Resposta simulada").select_option("invalid")
+    page.get_by_role("combobox", name="Resposta simulada").select_option("invalid")
     assert page.get_by_text("Formato rejeitado",exact=True).is_visible()
-    page.get_by_label("Resposta simulada").select_option("grounded")
-    page.get_by_label("Caso sintético").select_option("2")
+    page.get_by_role("combobox", name="Resposta simulada").select_option("grounded")
+    page.get_by_role("combobox", name="Caso sintético").select_option("2")
     assert page.get_by_text("Abstenção correta",exact=True).is_visible()
     page.evaluate("window.scrollTo(0,0)")
-    page.screenshot(path=str(Path("/tmp/portfolio_v12_desktop.png")),full_page=True)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator("a.language").click()
     page.get_by_role("heading",name="Hi, I’m Rafael. IT, AI and automation.").wait_for()
@@ -52,17 +57,31 @@ with sync_playwright() as p:
     mobile.goto(url)
     mobile.get_by_role("heading",name="Olá, eu sou Rafael. TI, IA e automação.").wait_for()
     assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    mobile.screenshot(path=str(Path("/tmp/portfolio_v12_mobile.png")),full_page=True)
     mobile.get_by_role("button",name="IA e automação").click()
-    assert mobile.locator(".project-grid .project-card").count()==8
+    assert mobile.locator(".project-grid .project-card").count()==sum(p["category"] == "ai" for p in projects)
     assert mobile.get_by_role("heading",name="Agent Guardrails").count()==2
     print("Mobile: viewport 390x844, no overflow, AI category passed.")
     assert page.locator("#legacy-shell").count()==0
-    assert page.locator("#labs .lab-links a").count()==14
+    assert page.locator("#labs .lab-links a").count()==len(demos)
     fallback=browser.new_page(java_script_enabled=False)
     fallback.goto(url)
-    assert fallback.locator("#legacy-shell .project").count()==37
+    assert fallback.locator("#legacy-shell .project").count()==len(projects)
     assert fallback.locator('a[href^="historico/"]').count()==3
-    print("Static fallback: 37 projects and historical exercises preserved.")
+    print(f"Static fallback: {len(projects)} projects and historical exercises preserved.")
+
+    # Abra cada demo do catálogo e confira se os recursos carregam, sem dados reais.
+    lab = browser.new_page()
+    for project in demos:
+        lab_errors = []
+        def on_error(error):
+            lab_errors.append(str(error))
+        lab.on("pageerror", on_error)
+        response = lab.goto(url + project["demo"])
+        assert response and response.ok, project["slug"]
+        assert lab.get_by_role("heading", name=project["name"], exact=True).is_visible(), project["slug"]
+        assert lab.locator("form button[type=submit]").count() == 1, project["slug"]
+        assert not lab_errors, (project["slug"], lab_errors)
+        lab.remove_listener("pageerror", on_error)
+    print(f"{len(demos)} web labs loaded successfully.")
     browser.close()
 srv.shutdown()

@@ -12,8 +12,19 @@ Acesse http://localhost:8000. A interface React usa o catálogo único de `build
 ```sh
 python -m unittest discover -s tests -v
 node --check app.js
-node --test labs/*/*.test.mjs
+node --test site-model.test.mjs labs/*/*.test.mjs historico/service-desk/metrics.test.mjs
+npm test --prefix frontend
 ```
+Para executar os testes de navegação com Chromium:
+
+```sh
+python -m pip install playwright==1.62.0
+python -m playwright install chromium
+python frontend/tests/browser_smoke.py
+```
+
+A verificação cobre pesquisa, filtros, idioma, simuladores, visualização móvel, fallback HTML e carregamento dos laboratórios. O GitHub Actions reproduz os testes em ambiente Linux. 
+
 As validações estruturais não equivalem a uma auditoria completa WCAG. Projetos de estudo têm escopo e limitações em seus próprios repositórios. São exercícios e demonstrações, não sistemas em produção.
 
 ## Autoria e privacidade
