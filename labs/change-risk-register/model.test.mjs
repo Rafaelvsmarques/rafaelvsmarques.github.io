@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { assessChanges } from './model.mjs';
+const item={id:'CHG-1',impact:3,likelihood:2,backup:true,rollback:true,tested:true,approved:true};
+test('mudança com controles e nota moderada é elegível',()=>assert.equal(assessChanges([item]).eligible,1));
+test('falta de backup bloqueia',()=>assert.deepEqual(assessChanges([{...item,backup:false}]).rows[0].missing,['Backup verificado']));
+test('risco alto exige revisão mesmo com controles',()=>assert.equal(assessChanges([{...item,impact:5,likelihood:3}]).rows[0].action,'Revisão reforçada'));
+test('falta de aprovação bloqueia',()=>assert.equal(assessChanges([{...item,approved:false}]).eligible,0));
+test('ordenação descendente de nota',()=>assert.equal(assessChanges([item,{...item,id:'CHG-2',impact:5,likelihood:5}]).rows[0].id,'CHG-2'));
+test('duplicatas e entradas inválidas rejeitadas',()=>{assert.throws(()=>assessChanges([item,item]));for(const patch of [{impact:6},{likelihood:0},{backup:'true'},{id:'other'}])assert.throws(()=>assessChanges([{...item,...patch}]));});

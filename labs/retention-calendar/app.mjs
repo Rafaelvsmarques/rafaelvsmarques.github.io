@@ -6,7 +6,8 @@ function evaluate() {
   body.replaceChildren();
   try {
     const results = assessRetention(JSON.parse(document.querySelector('#records').value), document.querySelector('#reference').value);
-    summary.textContent = results.filter(row => row.review).length + ' registros para revisão';
+    const reviewCount = results.filter(row => row.review).length;
+    summary.textContent = reviewCount === 1 ? '1 registro para revisão' : reviewCount + ' registros para revisão';
     for (const item of results) {
       const row = document.createElement('tr');
       for (const field of [item.id, item.type, item.due, String(item.days), item.action]) {

@@ -11,7 +11,9 @@ function evaluate() {
   report.replaceChildren(); preview.textContent = '';
   try {
     const result = prepareRelease(JSON.parse(document.querySelector('#records').value));
-    summary.textContent = result.accepted + ' aceitos · ' + result.rejected.length + ' rejeitados';
+    const accepted = result.accepted === 1 ? '1 aceito' : result.accepted + ' aceitos';
+    const rejected = result.rejected.length === 1 ? '1 rejeitado' : result.rejected.length + ' rejeitados';
+    summary.textContent = accepted + ' · ' + rejected;
     for (const item of result.rejected) {
       const li = document.createElement('li');
       li.textContent = 'Linha ' + item.index + ': ' + item.reason;

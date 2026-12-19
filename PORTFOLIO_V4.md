@@ -54,3 +54,8 @@ Consultadas em 2026-12-19. Referências de problemas e competências, não proje
 - [Página principal](https://rafaelvsmarques.github.io/index.html) confirmou 34 projetos. Demonstrações verificadas no navegador: escolha local e fallback de roteamento, contrato com falha prevista e segmentos fora do orçamento de palavras.
 - 69 repositórios na conta, incluindo os dois forks novos: Temporal e Playwright. [Registro de forks](https://github.com/Rafaelvsmarques/rafaelvsmarques/blob/main/STUDY_FORKS.md).
 - Pendências: 46 projetos próprios para a meta de 80, revisão humana integral dos protótipos e auditorias completas de acessibilidade, segurança e implantação. Sem alegações de autoria exclusivamente humana ou experiência empresarial.
+
+
+## V5 — nova meta e auditoria incremental
+- Nova meta: 83 projetos próprios, sem contar forks. Catálogo preparado para 37, com 23 repositórios de protótipos e 14 aplicações web; três estudos históricos serão hospedados sem contagem duplicada.
+- Rodada: 349 testes Python aprovados, 23 smoke tests, 110 testes JavaScript e 7 verificações estruturais após regressões. [Auditoria V5](AUDITORIA_V5.md) registra evidências, correções, limitações e próximos passos. A revisão profunda não está concluída.

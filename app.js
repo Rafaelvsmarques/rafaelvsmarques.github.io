@@ -1,15 +1,18 @@
-"use strict";
+import { formatProjectCount, contrastRatio, campaignMetrics } from "./site-model.mjs";
 const labels = JSON.parse(document.querySelector("#labels").textContent);
 const root = document.documentElement;
 function initialTheme() {
-  try { return localStorage.getItem("rm-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); }
+  try {
+    const saved = localStorage.getItem("rm-theme");
+    return ["dark", "light"].includes(saved) ? saved : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  }
   catch { return "dark"; }
 }
 root.dataset.theme = initialTheme();
 document.querySelector("#theme").addEventListener("click", () => {
   const next = root.dataset.theme === "light" ? "dark" : "light";
   root.dataset.theme = next;
-  try { localStorage.setItem("rm-theme", next); } catch { /* Private browsing can disable storage. */ }
+  try { localStorage.setItem("rm-theme", next); } catch { /* A navegação privada pode indisponibilizar o armazenamento. */ }
 });
 const normalize = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const search = document.querySelector("#search");
@@ -24,7 +27,7 @@ function updateProjects() {
     card.hidden = !matches;
     if (matches) count++;
   });
-  document.querySelector("#results").textContent = count ? `${count} ${labels.results}` : labels.no;
+  document.querySelector("#results").textContent = formatProjectCount(count, labels);
 }
 filters.forEach(button => button.addEventListener("click", () => {
   category = button.dataset.filter;
@@ -36,15 +39,10 @@ filters.forEach(button => button.addEventListener("click", () => {
   updateProjects();
 }));
 search.addEventListener("input", updateProjects);
-function luminance(hex) {
-  const rgb = hex.slice(1).match(/../g).map(value => parseInt(value,16)/255);
-  return rgb.reduce((sum, value, index) => sum + [0.2126, 0.7152, 0.0722][index] * (value <= 0.04045 ? value/12.92 : ((value+0.055)/1.055)**2.4), 0);
-}
 function contrast() {
   const fg = document.querySelector("#foreground").value;
   const bg = document.querySelector("#background").value;
-  const first = luminance(fg), second = luminance(bg);
-  const ratio = (Math.max(first,second)+0.05)/(Math.min(first,second)+0.05);
+  const ratio = contrastRatio(fg, bg);
   const sample = document.querySelector("#sample");
   sample.style.color = fg;
   sample.style.backgroundColor = bg;
@@ -59,8 +57,9 @@ const number = id => {
 };
 function campaign() {
   const spend = number("spend"), revenue = number("revenue"), clicks = number("clicks"), sales = number("sales");
-  document.querySelector("#roas").textContent = spend > 0 && Number.isFinite(revenue) ? (revenue/spend).toFixed(2)+"×" : labels.undefined;
-  document.querySelector("#rate").textContent = clicks > 0 && Number.isFinite(sales) && sales <= clicks ? (sales/clicks*100).toFixed(1)+"%" : labels.undefined;
+  const { roas, rate } = campaignMetrics(spend, revenue, clicks, sales);
+  document.querySelector("#roas").textContent = roas === null ? labels.undefined : roas.toFixed(2) + "×";
+  document.querySelector("#rate").textContent = rate === null ? labels.undefined : rate.toFixed(1) + "%";
 }
 ["spend","revenue","clicks","sales"].forEach(id => document.getElementById(id).addEventListener("input",campaign));
 updateProjects(); contrast(); campaign();

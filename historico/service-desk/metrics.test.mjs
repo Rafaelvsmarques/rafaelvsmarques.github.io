@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {summarizeTickets} from "./metrics.mjs";
+const open={priority:"P2",status:"open",slaHours:8};
+const done={priority:"P1",status:"resolved",slaHours:4,resolutionHours:4};
+test("empty list has no measurable SLA",()=>assert.equal(summarizeTickets([]).slaPercent,null));
+test("tracks only resolved tickets in SLA denominator",()=>assert.deepEqual(summarizeTickets([open,done]),{total:2,resolved:1,open:1,counts:{P1:1,P2:1,P3:0,P4:0},withinSla:1,slaPercent:100}));
+test("overdue resolved ticket",()=>assert.equal(summarizeTickets([done,{...done,resolutionHours:5}]).slaPercent,50));
+test("reject invalid priority",()=>assert.throws(()=>summarizeTickets([{...done,priority:"P9"}]),TypeError));
+test("reject negative time",()=>assert.throws(()=>summarizeTickets([{...done,resolutionHours:-1}]),TypeError));
+test("reject invalid SLA",()=>assert.throws(()=>summarizeTickets([{...open,slaHours:0}]),TypeError));

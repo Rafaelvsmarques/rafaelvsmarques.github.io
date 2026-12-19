@@ -4,7 +4,7 @@ function run(){
   details.replaceChildren();summary.classList.remove('error');
   try{
     const plan=planWorkflow(JSON.parse(input.value));
-    summary.textContent=`${plan.duration} min · ${plan.steps.length} etapas`;
+    summary.textContent=`${plan.duration} min · ${plan.steps.length} ${plan.steps.length === 1 ? "etapa" : "etapas"}`;
     const table=document.createElement('table');
     const head=document.createElement('thead');const row=document.createElement('tr');
     for(const text of ['Etapa','Início','Fim','Caminho crítico']){const th=document.createElement('th');th.scope='col';th.textContent=text;row.append(th)}

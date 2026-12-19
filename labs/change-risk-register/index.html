@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change Risk Register | Rafael Marques</title><link rel="stylesheet" href="../lab.css"><script type="module" src="app.mjs"></script></head>
+<body><a class="skip" href="#main">Ir ao conteúdo</a><main class="lab-shell" id="main">
+<header class="lab-header"><a href="../../index.html">← Portfólio RM</a><a href="https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/change-risk-register">Código-fonte ↗</a></header>
+<h1>Change Risk Register</h1><p class="lab-intro">Simule a revisão de mudanças de TI com pontuação qualitativa, backup, reversão, testes e aprovação.</p>
+<section class="workspace" aria-label="Laboratório de simulação"><form class="panel" id="form"><h3>Entradas de demonstração</h3><label>Mudanças fictícias em JSON<textarea id="changes" spellcheck="false">[
+  {
+    &quot;id&quot;: &quot;CHG-1&quot;,
+    &quot;impact&quot;: 3,
+    &quot;likelihood&quot;: 2,
+    &quot;backup&quot;: true,
+    &quot;rollback&quot;: true,
+    &quot;tested&quot;: true,
+    &quot;approved&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;CHG-2&quot;,
+    &quot;impact&quot;: 5,
+    &quot;likelihood&quot;: 4,
+    &quot;backup&quot;: true,
+    &quot;rollback&quot;: false,
+    &quot;tested&quot;: true,
+    &quot;approved&quot;: false
+  }
+]</textarea></label><p class="hint">Impacto e probabilidade: inteiros de 1 a 5. Controles: true ou false. A matriz é fictícia.</p><button type="submit" class="primary">Executar simulação</button></form><article class="panel result"><h3>Resultado</h3><p class="outcome" id="summary" role="status"></p><div id="report"></div><p class="hint">O escore qualitativo usa impacto × probabilidade. Nenhuma mudança é aprovada ou executada automaticamente; mesmo uma entrada elegível exige revisão final.</p></article></section><p class="lab-note">Use apenas dados fictícios. Processamento local no navegador. Projeto educativo com assistência de IA documentada.</p></main></body></html>

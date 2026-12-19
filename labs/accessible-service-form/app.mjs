@@ -23,7 +23,8 @@ function submit(event) {
     summary.textContent = 'Simulação validada. Nenhum chamado foi enviado.';
     preview.textContent = JSON.stringify(result.request, null, 2);
   } else {
-    summary.textContent = 'Corrija ' + Object.keys(result.errors).length + ' campo(s).';
+    const count = Object.keys(result.errors).length;
+    summary.textContent = count === 1 ? 'Corrija 1 campo.' : 'Corrija ' + count + ' campos.';
     for (const [key, error] of Object.entries(result.errors)) {
       document.querySelector('#' + key).setAttribute('aria-invalid', 'true');
       document.querySelector('#' + key + '-error').textContent = error;

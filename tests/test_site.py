@@ -17,12 +17,12 @@ class Parser(HTMLParser):
         for k in ("href","src"):
             if k in a:self.refs.append(a[k])
 class SiteTests(unittest.TestCase):
-    def test_catalog(self):self.assertEqual(len(build.projects),34);self.assertEqual(len({p[0] for p in build.projects}),34)
+    def test_catalog(self):self.assertEqual(len(build.projects),37);self.assertEqual(len({p[0] for p in build.projects}),37)
     def test_html_and_internal_links(self):
         for name,lang in (("index.html","pt-BR"),("en.html","en")):
             with self.subTest(name=name):
                 parser=Parser();parser.feed((ROOT/name).read_text())
-                self.assertEqual(parser.lang,lang);self.assertEqual(parser.projects,34)
+                self.assertEqual(parser.lang,lang);self.assertEqual(parser.projects,37)
                 self.assertEqual(len(parser.ids),len(set(parser.ids)))
                 self.assertTrue(all(i.get("alt") for i in parser.images))
                 for ref in parser.refs:
@@ -47,6 +47,17 @@ class SiteTests(unittest.TestCase):
             for ref in parser.refs:
                 u=urlparse(ref)
                 if not u.scheme and u.path:self.assertTrue((base/u.path).exists(), (slug,ref))
+    def test_historical_demos(self):
+        for slug in ("trilha-web", "interface-acessivel", "service-desk"):
+            base = ROOT / "historico" / slug
+            parser = Parser()
+            parser.feed((base / "index.html").read_text())
+            self.assertEqual(len(parser.ids), len(set(parser.ids)))
+            for ref in parser.refs:
+                url = urlparse(ref)
+                if not url.scheme and url.path:
+                    self.assertTrue((base / url.path).exists(), ref)
+
     def test_public_asset_list(self):
         self.assertEqual({p.name for p in (ROOT/"assets").iterdir()},{"logo.webp","rafael.webp","farol.webp","Curriculo_Publico_Rafael_Marques.pdf"})
 if __name__=="__main__":unittest.main()

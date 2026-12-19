@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dependency Review Desk | Rafael Marques</title><link rel="stylesheet" href="../lab.css"><script type="module" src="app.mjs"></script></head>
+<body><a class="skip" href="#main">Ir ao conteúdo</a><main class="lab-shell" id="main">
+<header class="lab-header"><a href="../../index.html">← Portfólio RM</a><a href="https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/dependency-review-desk">Código-fonte ↗</a></header>
+<h1>Dependency Review Desk</h1><p class="lab-intro">Revise versões e licenças declaradas em um inventário fictício de dependências. A ferramenta sinaliza o que precisa de revisão humana.</p>
+<section class="workspace" aria-label="Laboratório de simulação"><form class="panel" id="form"><h3>Entradas de demonstração</h3><label>Inventário JSON<textarea id="packages" spellcheck="false">[
+  {
+    &quot;name&quot;: &quot;demo-parser&quot;,
+    &quot;version&quot;: &quot;1.2.3&quot;,
+    &quot;license&quot;: &quot;MIT&quot;,
+    &quot;direct&quot;: true
+  },
+  {
+    &quot;name&quot;: &quot;demo-addon&quot;,
+    &quot;version&quot;: &quot;latest&quot;,
+    &quot;license&quot;: &quot;unknown&quot;,
+    &quot;direct&quot;: false
+  }
+]</textarea></label><p class="hint">A política fictícia aceita MIT, Apache-2.0, BSD-2-Clause e BSD-3-Clause; outras expressões vão para análise manual.</p><button type="submit" class="primary">Executar simulação</button></form><article class="panel result"><h3>Resultado</h3><p class="outcome" id="summary" role="status"></p><div id="report"></div><p class="hint">Este exercício verifica apenas os dados informados e uma política de laboratório. Não consulta CVEs, não atesta licenças reais e não substitui análise jurídica ou inventário SBOM completo.</p></article></section><p class="lab-note">Use apenas dados fictícios. Processamento local no navegador. Projeto educativo com assistência de IA documentada.</p></main></body></html>

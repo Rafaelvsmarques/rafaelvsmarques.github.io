@@ -1,6 +1,6 @@
 # Rafael Marques — Portfólio profissional
 
-Site bilíngue estático, responsivo e acessível por design, hospedável no GitHub Pages. Inclui catálogo de 34 projetos educacionais (23 repositórios independentes e 11 laboratórios web independentes neste repositório), pesquisa, filtros, tema claro/escuro, verificador de contraste WCAG e calculadora demonstrativa FAROL.
+Site bilíngue estático, responsivo e acessível por design, hospedável no GitHub Pages. Inclui catálogo de 37 projetos educacionais (23 repositórios independentes e 14 laboratórios web independentes neste repositório), pesquisa, filtros, tema claro/escuro, verificador de contraste WCAG e calculadora demonstrativa FAROL.
 
 ## Executar localmente
 ```sh
@@ -45,3 +45,10 @@ Os três repositórios incluem FastAPI, interface web, testes e documentação; 
 - [Model Router Lab](labs/model-router-lab/) — seleção de modelos simulados.
 - [Prompt Contract Lab](labs/prompt-contract-lab/) — testes determinísticos de contratos.
 - [RAG Chunk Planner](labs/rag-chunk-planner/) — planejamento de segmentos de texto.
+
+## Evolução V5
+- [Dependency Review Desk](labs/dependency-review-desk/) — versões e revisão de licenças fictícias.
+- [Capacity Planner](labs/capacity-planner/) — simulação de capacidade e backlog.
+- [Change Risk Register](labs/change-risk-register/) — revisão de mudanças e controles simulados.
+
+[Auditoria incremental](AUDITORIA_V5.md) · [Estudos históricos hospedados](historico/README.md), sem contagem duplicada.
