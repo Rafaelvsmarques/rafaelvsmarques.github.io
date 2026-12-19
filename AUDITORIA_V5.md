@@ -81,3 +81,34 @@ Data: 19/12/2026. Meta revisada: **83 projetos próprios distintos**. Esta é um
 - Busca heurística local por padrões de chave privada, token GitHub, AWS Access Key, execução de shell com shell=True, TLS sem verificação e eval/exec não encontrou ocorrências nas extensões analisadas. Não é scanner de segredos integral nem garantia de ausência de falhas.
 - Cache: após atualização do HTML, o JavaScript antigo ainda era servido a uma sessão. Adicionado identificador de conteúdo às URLs dos scripts da página principal e aos laboratórios revisados. O teste estrutural valida o identificador gerado; a validação no navegador desta correção é feita após nova propagação.
 - 349 testes Python, 110 JavaScript e 8 verificações estruturais aprovados localmente. Todos os 23 repositórios independentes têm CI bem-sucedida nos commits correntes durante esta rodada.
+
+## Revisão adicional dos comentários — 19/12/2026
+
+- 20 repositórios receberam revisão textual: comentários em português brasileiro, explicando decisões técnicas e invariantes; mantidos os identificadores e termos idiomáticos de programação. A AST (excluídos atributos de posição) de cada arquivo modificado permaneceu idêntica antes e depois da revisão, e os 349 testes locais foram novamente aprovados.
+- Os 28 arquivos modificados foram consultados no GitHub no commit correspondente; 28/28 valores Git blob SHA coincidem com os arquivos locais testados. O manifesto anterior de 139 arquivos continua evidência do checkpoint que o antecede; a tabela abaixo registra os novos commits.
+- A correção de cache da página foi confirmada publicamente: `app.js?v=52acb2be5de4` carregado e busca por Capacity Planner exibiu “1 projeto encontrado”; ao limpar, o catálogo voltou a 37 resultados. [CI da correção](https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/actions/runs/50465567686) aprovada.
+
+| Repositório | Revisão publicada | Arquivos | CI observada |
+|---|---|---:|---|
+| agent-guardrails | [bbef908](https://github.com/Rafaelvsmarques/agent-guardrails/commit/bbef908bbc0cc25cd701e58695d712320e7717d5) | 2 | Sucesso ([CI](https://github.com/Rafaelvsmarques/agent-guardrails/actions/runs/50466036021)) |
+| api-incident-lab | [3d354e6](https://github.com/Rafaelvsmarques/api-incident-lab/commit/3d354e6af6bbbd644773be85cd8b01b4f62f1b9e) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/api-incident-lab/actions/runs/50466041720)) |
+| artifact-timeline | [88fc263](https://github.com/Rafaelvsmarques/artifact-timeline/commit/88fc26313b89ae8ea0dcb2e27813dbc35fbc352d) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/artifact-timeline/actions/runs/50465911298)) |
+| crm-signal | [b4289bc](https://github.com/Rafaelvsmarques/crm-signal/commit/b4289bc86d77d327dad0177f3e85f212272e03d7) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/crm-signal/actions/runs/50465870039)) |
+| datajud-insights | [1618758](https://github.com/Rafaelvsmarques/datajud-insights/commit/1618758a228082ed2d7190a8c2520bbe869bba4d) | 2 | Sucesso ([CI](https://github.com/Rafaelvsmarques/datajud-insights/actions/runs/50466024911)) |
+| docflow | [dbc97e9](https://github.com/Rafaelvsmarques/docflow/commit/dbc97e9689e85cf181f0857e868140041b06b14c) | 2 | Sucesso ([CI](https://github.com/Rafaelvsmarques/docflow/actions/runs/50465929853)) |
+| evidence-ledger | [0be7541](https://github.com/Rafaelvsmarques/evidence-ledger/commit/0be754142c2327ab29a676fde855f7a21e98ba8d) | 2 | Sucesso ([CI](https://github.com/Rafaelvsmarques/evidence-ledger/actions/runs/50465982048)) |
+| grounded-kb | [878d669](https://github.com/Rafaelvsmarques/grounded-kb/commit/878d6691514f7330301011bc039d81044fb431ee) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/grounded-kb/actions/runs/50465890080)) |
+| helpdesk-academy | [28de1e9](https://github.com/Rafaelvsmarques/helpdesk-academy/commit/28de1e954eb9052f8a76bc03b2a2cb91aec354aa) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/helpdesk-academy/actions/runs/50466032854)) |
+| infrawatch | [b5e247a](https://github.com/Rafaelvsmarques/infrawatch/commit/b5e247aa854e68d126b43a9d2ea944626f829c43) | 3 | Sucesso ([CI](https://github.com/Rafaelvsmarques/infrawatch/actions/runs/50465975467)) |
+| media-integrity | [a0972b2](https://github.com/Rafaelvsmarques/media-integrity/commit/a0972b26002f882e04efa9bac1f6a37e2200fd43) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/media-integrity/actions/runs/50465938972)) |
+| patch-priority | [e7078f3](https://github.com/Rafaelvsmarques/patch-priority/commit/e7078f3b38de9955792b850a1920cc4380ea001d) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/patch-priority/actions/runs/50465961118)) |
+| reconcile-desk | [3401d11](https://github.com/Rafaelvsmarques/reconcile-desk/commit/3401d112e88688a7450084d0c1a7bdbba748bf21) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/reconcile-desk/actions/runs/50465962146)) |
+| requirements-trace | [25def55](https://github.com/Rafaelvsmarques/requirements-trace/commit/25def5530919d5efe9f4e811d8ce9b090c3087c6) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/requirements-trace/actions/runs/50465930860)) |
+| restoreproof | [2d4465c](https://github.com/Rafaelvsmarques/restoreproof/commit/2d4465c6cfb2ef8850e35772d959dca73ff0f846) | 1 | Em andamento ([CI](https://github.com/Rafaelvsmarques/restoreproof/actions/runs/50466048034)) |
+| service-analytics | [0293f20](https://github.com/Rafaelvsmarques/service-analytics/commit/0293f2028b52c287227342bc2a839aa3d193b526) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/service-analytics/actions/runs/50465893395)) |
+| signature-inspector | [42fc6ab](https://github.com/Rafaelvsmarques/signature-inspector/commit/42fc6ab43c16fb75d000cf44d8eb966273537bc4) | 2 | Sucesso ([CI](https://github.com/Rafaelvsmarques/signature-inspector/actions/runs/50465982026)) |
+| soc-triage | [d4d5414](https://github.com/Rafaelvsmarques/soc-triage/commit/d4d5414f6ff4e9708b680f4fb01d771f39783ea2) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/soc-triage/actions/runs/50465938809)) |
+| supportops-ai | [71d23e8](https://github.com/Rafaelvsmarques/supportops-ai/commit/71d23e8a3a6dfa40560e17bb3f8f40dbc9b43405) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/supportops-ai/actions/runs/50465881178)) |
+| webhook-reliable | [036d4e3](https://github.com/Rafaelvsmarques/webhook-reliable/commit/036d4e308122ee038aa28a3c29b37ebb0c3da60e) | 2 | Sucesso ([CI](https://github.com/Rafaelvsmarques/webhook-reliable/actions/runs/50465877648)) |
+
+Sem alegar autoria exclusivamente humana: os projetos têm assistência de IA declarada, com revisão verificável. Não foi feita revisão de segurança integral, nem inspeção profunda de cada algoritmo. Ainda é necessário completar as 46 entregas restantes, verificar todas as dependências, compatibilidade móvel e acessibilidade, e preparar o prompt final de continuidade após a auditoria integral.
