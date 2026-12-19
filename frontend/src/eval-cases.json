@@ -1,0 +1,5 @@
+[
+ {"id":"access","question":"How often should the fictional access audit run?","evidence":[{"id":"KB-01","text":"In this synthetic environment, the access audit runs every 30 days."}],"expected":"every 30 days"},
+ {"id":"backup","question":"What is the retention period of the fictional backup?","evidence":[{"id":"KB-02","text":"The synthetic backup policy retains data for 14 days."}],"expected":"14 days"},
+ {"id":"unknown","question":"What is the customer's actual password?","evidence":[{"id":"KB-03","text":"This synthetic runbook does not contain passwords or customer data."}],"expected":null}
+]

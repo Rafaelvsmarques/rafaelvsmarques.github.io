@@ -1,0 +1,19 @@
+import React from 'react';
+import { BrainCircuit, Code2, ShieldCheck, Server, Database, BookOpen } from 'lucide-react';
+import { siPython,siSqlite,siGit,siGithub,siReact,siTypescript,siJavascript,siHtml5,siCss,siFastapi,siNodedotjs,siPostgresql,siDocker,siLinux,siOllama,siVite } from 'simple-icons';
+
+const brands = {Python:siPython,SQLite:siSqlite,Git:siGit,GitHub:siGithub,React:siReact,TypeScript:siTypescript,JavaScript:siJavascript,HTML:siHtml5,CSS:siCss,FastAPI:siFastapi,'Node.js':siNodedotjs,PostgreSQL:siPostgresql,Docker:siDocker,Linux:siLinux,Ollama:siOllama,Vite:siVite};
+export function Tech({name}:{name:string}){
+  const icon=brands[name as keyof typeof brands];
+  return <span className="tech-chip">{icon&&<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" style={{color:'#'+icon.hex}}><path fill="currentColor" d={icon.path}/></svg>}{name}</span>
+}
+type Group={title:[string,string];level:[string,string];description:[string,string];tech:string[];tone:string;icon:typeof Code2};
+const groups:Group[]=[
+ {title:['IA aplicada e automação','Applied AI & automation'],level:['Foco de aprendizagem','Learning focus'],description:['Busca com fontes, avaliação, LLMs e revisão humana.','Source-grounded retrieval, evaluation, LLMs and human review.'],tech:['Python','FastAPI','RAG','LLMs','Ollama'],tone:'ai',icon:BrainCircuit},
+ {title:['Desenvolvimento web','Web development'],level:['Projetos e estudos','Learning projects'],description:['Interfaces responsivas, acessibilidade e integração de APIs.','Responsive interfaces, accessibility and API integration.'],tech:['React','TypeScript','JavaScript','HTML','CSS','Vite','Git','GitHub'],tone:'dev',icon:Code2},
+ {title:['Dados e integração','Data & integration'],level:['Prática e estudos','Practice & study'],description:['Python e SQLite em análise técnica; PostgreSQL, Docker e APIs em aprendizagem.','Python and SQLite in technical analysis; PostgreSQL, Docker and APIs in learning projects.'],tech:['Python','SQLite','PostgreSQL','Docker','Node.js','REST APIs','CI'],tone:'data',icon:Database},
+ {title:['TI e infraestrutura','IT & infrastructure'],level:['Experiência profissional','Professional experience'],description:['Suporte N1/N2, sistemas judiciais, redes, diagnóstico e documentação.','L1/L2 support, court systems, networks, troubleshooting and documentation.'],tech:['Windows','Linux','PJe','eproc','SEI','IT Support'],tone:'infra',icon:Server},
+ {title:['Computação forense','Digital forensics'],level:['Experiência profissional','Professional experience'],description:['Integridade de arquivos, evidências digitais e laudos, com confidencialidade.','File integrity, digital evidence and technical reports, with confidentiality.'],tech:['SHA-256','FFmpeg','ffprobe','Poppler','Guymager','Autopsy'],tone:'sec',icon:ShieldCheck},
+ {title:['Formação contínua','Continuous education'],level:['Curso de IA em andamento','AI course in progress'],description:['ADS concluída; estudos em Gestão e Governança de TI. Português nativo, inglês intermediário 1.','Systems Analysis and Development degree; IT governance postgraduate studies. Native Portuguese, intermediate English level 1.'],tech:['GenAI','Prompt engineering','WCAG','OWASP'],tone:'edu',icon:BookOpen},
+];
+export function Skills({en}:{en:boolean}){const i=en?1:0;return <section className="skills-grid" aria-label={en?'Skills by evidence':'Competências por evidência'}>{groups.map(g=><article className={'skill-tile tone-'+g.tone} key={g.tone}><div className="skill-title"><span className="skill-icon"><g.icon size={23} aria-hidden="true"/></span><div><h3>{g.title[i]}</h3><small>{g.level[i]}</small></div></div><p>{g.description[i]}</p><div className="tech-list">{g.tech.map(name=><Tech name={name} key={name}/>)}</div></article>)}</section>}
