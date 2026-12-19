@@ -7,7 +7,21 @@ Data de referência: 2026-12-19.
 - Catálogo: 24 projetos distintos / meta 80, não 24 repositórios separados. Os quatro novos compartilham o repositório do site e o estilo, mas têm modelos e interfaces separados.
 - 30 testes unitários de modelos aprovados localmente com Node 24. Cinco verificações estruturais do site aprovadas localmente com Python 3.12. Não equivalem a auditoria integral de acessibilidade, segurança ou implantação empresarial.
 - Pesquisa: [115 repositórios candidatos](OPEN_SOURCE_RADAR.md), seis tópicos. Não equivale a 115 forks nem a ranking global.
-- Curso de IA em andamento. Cursos registrados com nomes apenas, conforme arquivos profissionais; validação de perfil atualizado pendente.
+- Curso de IA em andamento. Cursos registrados com nomes apenas, conforme arquivos profissionais; LinkedIn exige autenticação para ler o perfil atualizado.
+
+## Verificações públicas / Public checks
+- Commit inicial: [93427b5](https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/commit/93427b509a17e3b57e4cedc2bb68d8fbddd43d7e).
+- [CI](https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/actions/runs/50460095136) concluída com sucesso.
+- GitHub Pages: catálogo com 24 cards, 9 cursos e CSS com retrato circular confirmado no navegador. Cada demonstração testada com amostra padrão e cenário adicional: ciclo, privilégio de administrador, violação de SLO, registro correto.
+- 3 novos forks MIT: OpenAI Agents SDK, CrewAI e Microsoft Agent Framework; origem conferida no GitHub. [Catálogo de estudos](https://github.com/Rafaelvsmarques/rafaelvsmarques/blob/main/STUDY_FORKS.md).
+
+## Evidências de demanda técnica / Market signals
+Consultadas em 2026-12-19. Referências de problemas e competências, não projetos contratados, ofertas garantidas ou comprovação de qualificação:
+- [Infor – Development Support Engineer](https://careers.infor.com/en/postings/d080f4ee-68b9-4f1a-a1dc-93bc04d7ca62): diagnóstico de integrações, API, logs, documentação e monitoramento.
+- [Datadog – Technical Support Engineer](https://careers.datadoghq.com/detail/8096181/?gh_jid=8096181): reprodução de falhas de configuração, integração, diagnóstico e documentação. A posição pesquisada é híbrida; fonte de competências, não indicação de vaga alinhada ao remoto.
+- [OWASP – Agentic Applications 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/): controle de privilégio, políticas de ferramentas e riscos em orquestração de agentes.
+- [Temporal](https://github.com/temporalio/temporal): conceitos de workflows resilientes. O laboratório DAG simula planejamento, não executa uma instância Temporal.
+- [Playwright – accessibility testing](https://github.com/microsoft/playwright/blob/main/docs/src/accessibility-testing-js.md): referência para a próxima etapa de auditoria automatizada e testes manuais.
 
 ## Next
 1. Testar visualmente e evoluir demonstrações para teclado, dispositivos móveis e idiomas.
