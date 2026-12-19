@@ -2,7 +2,13 @@
 from pathlib import Path
 from html import escape
 import json
+import hashlib
 ROOT=Path(__file__).resolve().parent
+
+def app_version():
+    # O identificador muda junto com o código para evitar cache antigo na implantação.
+    return hashlib.sha256((ROOT / "app.js").read_bytes() + (ROOT / "site-model.mjs").read_bytes()).hexdigest()[:12]
+
 OWNER="https://github.com/Rafaelvsmarques/"
 LINKEDIN="https://www.linkedin.com/in/rafaelvsmarques33/"
 CATEGORIES={"ai":("IA e automação","AI & automation"),"dev":("Desenvolvimento","Software development"),"sec":("Segurança e forense","Security & forensics"),"infra":("Infraestrutura e suporte","Infrastructure & support"),"data":("Dados e processos","Data & operations")}
@@ -112,7 +118,7 @@ def render(key):
     return f'''<!doctype html>
 <html lang="{c['lang']}" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rafael Marques | IA, Full Stack &amp; Cybersecurity</title><meta name="description" content="{escape(c['lead'],quote=True)}">
-<meta name="color-scheme" content="dark light"><link rel="icon" href="assets/logo.webp"><link rel="stylesheet" href="styles.css"><script type="application/json" id="labels">{labels}</script><script type="module" src="app.js"></script></head>
+<meta name="color-scheme" content="dark light"><link rel="icon" href="assets/logo.webp"><link rel="stylesheet" href="styles.css"><script type="application/json" id="labels">{labels}</script><script type="module" src="app.js?v={app_version()}"></script></head>
 <body><a class="skip" href="#main">{c['skip']}</a>
 <header class="site-header"><div class="shell header-inner"><a class="brand" href="{'index.html' if key=='pt' else 'en.html'}"><img src="assets/logo.webp" width="48" height="48" alt="RM"><span>Rafael Marques<small>Soluções em TI</small></span></a><nav aria-label="Navigation">{nav}</nav><div class="header-actions"><a class="language" href="{c['otherlink']}" lang="{'en' if key=='pt' else 'pt-BR'}">{c['other']}</a><button class="theme" id="theme" type="button" aria-label="{c['theme']}" title="{c['theme']}">◐</button></div></div></header>
 <main id="main"><section class="hero shell" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow">{c['eyebrow']}</p><h1 id="hero-title">{c['headline']}</h1><p class="intro">{c['lead']}</p><div class="hero-tags"><span>IA aplicada / AI</span><span>Full Stack</span><span>Cybersecurity</span><span>Digital forensics</span></div><div class="actions"><a class="primary" href="#projetos">{c['cta']} ↓</a><a class="secondary" href="assets/Curriculo_Publico_Rafael_Marques.pdf">{c['cv']}</a></div></div><div class="portrait-wrap"><img class="portrait" src="assets/rafael.webp" width="640" height="640" alt="Rafael Vitor Silva Marques"><div class="portrait-caption"><strong>Rafael Vitor Silva Marques</strong><span>IT professional · Portfolio</span></div></div></section>

@@ -33,6 +33,10 @@ class SiteTests(unittest.TestCase):
     def test_generated_html(self):
         self.assertEqual((ROOT/"index.html").read_text(),build.render("pt"))
         self.assertEqual((ROOT/"en.html").read_text(),build.render("en"))
+    def test_cache_version(self):
+        for name in ("index.html", "en.html"):
+            self.assertIn("app.js?v=" + build.app_version(), (ROOT / name).read_text())
+
     def test_course_list(self):
         self.assertEqual(len(build.courses),27)
         self.assertEqual(len({p[0] for p in build.courses}),27)

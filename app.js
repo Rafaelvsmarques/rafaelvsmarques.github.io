@@ -1,4 +1,4 @@
-import { formatProjectCount, contrastRatio, campaignMetrics } from "./site-model.mjs";
+import { formatProjectCount, contrastRatio, campaignMetrics } from "./site-model.mjs?v=bec0faf80b05";
 const labels = JSON.parse(document.querySelector("#labels").textContent);
 const root = document.documentElement;
 function initialTheme() {
