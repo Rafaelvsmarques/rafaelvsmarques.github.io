@@ -38,3 +38,13 @@ Consultadas em 2026-12-19. Referências de problemas e competências, não proje
 - Novos laboratórios: Subnet Plan (6 testes), CSV Release Guard (7), Retention Calendar (7), Accessible Service Form (6). Total de 26 novos testes de modelos JavaScript.
 - Os back-ends FastAPI são executáveis localmente; GitHub Pages serve as demonstrações estáticas, não hospeda os servidores. Os projetos não são produtos empresariais nem auditorias completas.
 - Referências técnicas: [OpenAPI](https://spec.openapis.org/oas/latest.html), [SQLite transactions](https://sqlite.org/lang_transaction.html), [OWASP CSV injection](https://owasp.org/www-community/attacks/CSV_Injection), [W3C accessible form notifications](https://www.w3.org/WAI/tutorials/forms/notifications/), [RFC 3021](https://www.rfc-editor.org/rfc/rfc3021), [FastAPI testing](https://fastapi.tiangolo.com/tutorial/testing/).
+
+## Verificação da segunda rodada
+- Site publicado com 31 projetos e quatro novos laboratórios; testes de navegador confirmaram /31, bloqueio de exportação CSV insegura, preservação sob hold, foco do resumo de erros e validação do formulário fictício.
+- GitHub Actions: [API Contract Watch](https://github.com/Rafaelvsmarques/api-contract-watch/actions/runs/50462797128), [Durable Task Queue](https://github.com/Rafaelvsmarques/durable-task-queue/actions/runs/50462803450), [Retrieval Eval Bench](https://github.com/Rafaelvsmarques/retrieval-eval-bench/actions/runs/50462802730) e [site](https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/actions/runs/50463078597) concluídos com sucesso.
+
+## Terceira rodada — estudos de IA
+- Model Router Lab: seleção/fallback de modelos fictícios por restrições, 7 testes.
+- Prompt Contract Lab: avaliação determinística de contratos JSON e referências, 7 testes.
+- RAG Chunk Planner: segmentação por palavras e orçamento; não é contagem real de tokens, 7 testes.
+- Catálogo atualizado para 34 projetos: 23 repositórios independentes e 11 aplicações web independentes. 21 novos testes JavaScript. Sem chamadas de modelos pagos ou uso de dados reais.

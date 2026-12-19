@@ -45,8 +45,14 @@ projects.extend([
 ("accessible-service-form","Accessible Service Form","dev","Formulário de suporte com mensagens de validação e foco acessíveis.","Service form with accessible validation messages and focus.","HTML · CSS · JavaScript · WCAG"),
 ])
 
+projects.extend([
+("model-router-lab","Model Router Lab","ai","Roteamento de modelos fictícios com limites de custo, latência, qualidade e privacidade.","Route simulated models by cost, latency, quality and privacy constraints.","JavaScript · IA"),
+("prompt-contract-lab","Prompt Contract Lab","ai","Regressão de respostas estruturadas com contratos de saída e fontes autorizadas.","Structured response regression testing with output contracts and allowlisted sources.","JavaScript · JSON · IA"),
+("rag-chunk-planner","RAG Chunk Planner","ai","Planejamento de segmentos e sobreposição com orçamento de palavras.","Plan chunks and overlap within a word budget.","JavaScript · RAG"),
+])
+
 # Projects deployed under Pages have independent code, tests and README.
-interactive={"workflow-dag-lab","access-review-desk","slo-budget","data-quality-studio","subnet-plan","csv-release-guard","retention-calendar","accessible-service-form"}
+interactive={"workflow-dag-lab","access-review-desk","slo-budget","data-quality-studio","subnet-plan","csv-release-guard","retention-calendar","accessible-service-form","model-router-lab","prompt-contract-lab","rag-chunk-planner"}
 courses=[
     ('Fundamentos da IA generativa', 'Generative AI fundamentals'),
     ('Benefícios da Computação em Nuvem', 'Benefits of cloud computing'),
@@ -89,7 +95,7 @@ def render(key):
         desc=pt if key=="pt" else en
         tag=CATEGORIES[category][ix]
         if key=="en":
-            for source,target in {"Documentos":"Documents","Recuperação":"Retrieval","Segurança":"Security","Artefatos":"Artifacts","Regras":"Rules","Análise":"Analytics","Requisitos":"Requirements","Dados":"Data","Ensino":"Training","Governança":"Governance"}.items():
+            for source,target in {"Documentos":"Documents","Recuperação":"Retrieval","Segurança":"Security","Artefatos":"Artifacts","Regras":"Rules","Análise":"Analytics","Requisitos":"Requirements","Dados":"Data","Ensino":"Training","Governança":"Governance"," · IA":" · AI"}.items():
                 tech=tech.replace(source,target)
         source=OWNER+slug if slug not in interactive else OWNER+"rafaelvsmarques.github.io/tree/main/labs/"+slug
         demo=(f'<a class="demo-link" href="labs/{slug}/">{"Experimentar agora" if key=="pt" else "Try live demo"}<span aria-hidden="true"> →</span></a>') if slug in interactive else ""

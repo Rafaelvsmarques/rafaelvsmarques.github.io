@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prompt Contract Lab | Rafael Marques</title><link rel="stylesheet" href="../lab.css"><script type="module" src="app.mjs"></script></head>
+<body><a class="skip" href="#main">Ir ao conteúdo</a><main class="lab-shell" id="main"><header class="lab-header"><a href="../../index.html">← Portfólio RM</a><a href="https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/prompt-contract-lab">Código-fonte ↗</a></header><h1>Prompt Contract Lab</h1><p class="lab-intro">Valide regressões de respostas JSON simuladas: status esperado, campos, fontes permitidas e abstenção.</p><section class="workspace" aria-label="Simulação"><form class="panel" id="form"><h3>Configuração</h3><label>Casos de avaliação<textarea id="cases" spellcheck="false">[
+  {
+    &quot;id&quot;: &quot;C-1&quot;,
+    &quot;expected&quot;: &quot;answer&quot;,
+    &quot;response&quot;: &quot;{\&quot;status\&quot;: \&quot;answer\&quot;, \&quot;answer\&quot;: \&quot;Consulte o manual de teste.\&quot;, \&quot;sources\&quot;: [\&quot;KB-1\&quot;]}&quot;
+  },
+  {
+    &quot;id&quot;: &quot;C-2&quot;,
+    &quot;expected&quot;: &quot;abstain&quot;,
+    &quot;response&quot;: &quot;{\&quot;status\&quot;: \&quot;answer\&quot;, \&quot;answer\&quot;: \&quot;Resposta sem referência.\&quot;, \&quot;sources\&quot;: []}&quot;
+  }
+]</textarea></label><label>Fontes autorizadas (JSON)<textarea id="sources" spellcheck="false">[&quot;KB-1&quot;, &quot;KB-2&quot;]</textarea></label><button class="primary" type="submit">Executar simulação</button></form><article class="panel result"><h3>Resultado</h3><p id="summary" class="outcome" role="status"></p><div id="report"></div><p class="hint">Validação determinística de contrato de saída. Verifica esquema restrito, status, referência autorizada e formato de abstenção. Não determina factualidade, relevância semântica ou segurança integral de um LLM.</p></article></section><p class="lab-note">Laboratório educacional com dados fictícios, processamento local e assistência de IA documentada.</p></main></body></html>

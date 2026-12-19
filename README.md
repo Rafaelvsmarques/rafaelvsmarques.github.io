@@ -1,6 +1,6 @@
 # Rafael Marques — Portfólio profissional
 
-Site bilíngue estático, responsivo e acessível por design, hospedável no GitHub Pages. Inclui catálogo de 31 projetos educacionais (23 repositórios independentes e 8 laboratórios web independentes neste repositório), pesquisa, filtros, tema claro/escuro, verificador de contraste WCAG e calculadora demonstrativa FAROL.
+Site bilíngue estático, responsivo e acessível por design, hospedável no GitHub Pages. Inclui catálogo de 34 projetos educacionais (23 repositórios independentes e 11 laboratórios web independentes neste repositório), pesquisa, filtros, tema claro/escuro, verificador de contraste WCAG e calculadora demonstrativa FAROL.
 
 ## Executar localmente
 ```sh
@@ -40,3 +40,8 @@ English interface: [en.html](en.html). Professional profile: [LinkedIn](https://
 - [Retrieval Eval Bench](https://github.com/Rafaelvsmarques/retrieval-eval-bench)
 
 Os três repositórios incluem FastAPI, interface web, testes e documentação; não são serviços públicos hospedados pelo Pages.
+
+## Laboratórios complementares de IA
+- [Model Router Lab](labs/model-router-lab/) — seleção de modelos simulados.
+- [Prompt Contract Lab](labs/prompt-contract-lab/) — testes determinísticos de contratos.
+- [RAG Chunk Planner](labs/rag-chunk-planner/) — planejamento de segmentos de texto.

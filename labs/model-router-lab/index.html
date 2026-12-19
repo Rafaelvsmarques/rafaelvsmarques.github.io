@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Model Router Lab | Rafael Marques</title><link rel="stylesheet" href="../lab.css"><script type="module" src="app.mjs"></script></head>
+<body><a class="skip" href="#main">Ir ao conteúdo</a><main class="lab-shell" id="main"><header class="lab-header"><a href="../../index.html">← Portfólio RM</a><a href="https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/model-router-lab">Código-fonte ↗</a></header><h1>Model Router Lab</h1><p class="lab-intro">Simule a seleção e o fallback de modelos de IA com restrições de custo, latência, qualidade e execução local.</p><section class="workspace" aria-label="Simulação"><form class="panel" id="form"><h3>Configuração</h3><label>Medições sintéticas<textarea id="models" spellcheck="false">[
+  {
+    &quot;id&quot;: &quot;Local-A&quot;,
+    &quot;cost&quot;: 0,
+    &quot;latency&quot;: 450,
+    &quot;quality&quot;: 84,
+    &quot;local&quot;: true,
+    &quot;available&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;Local-B&quot;,
+    &quot;cost&quot;: 0,
+    &quot;latency&quot;: 300,
+    &quot;quality&quot;: 79,
+    &quot;local&quot;: true,
+    &quot;available&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;API-C&quot;,
+    &quot;cost&quot;: 0.04,
+    &quot;latency&quot;: 120,
+    &quot;quality&quot;: 94,
+    &quot;local&quot;: false,
+    &quot;available&quot;: true
+  }
+]</textarea></label><label>Custo máximo por chamada (centavos fictícios)<input id="cost" type="number" value="1" min="0" max="100000" required></label><label>Latência máxima (ms)<input id="latency" type="number" value="600" min="1" max="1000000" required></label><label>Qualidade mínima (0–100)<input id="quality" type="number" value="80" min="0" max="100" required></label><label class="consent"><input id="local" type="checkbox" checked> Somente execução local</label><button class="primary" type="submit">Executar simulação</button></form><article class="panel result"><h3>Resultado</h3><p id="summary" class="outcome" role="status"></p><div id="report"></div><p class="hint">Roteamento determinístico de maior qualidade observada, menor custo, menor latência e desempate estável. Não chama modelos, não mede provedores reais e não representa benchmarking comercial.</p></article></section><p class="lab-note">Laboratório educacional com dados fictícios, processamento local e assistência de IA documentada.</p></main></body></html>

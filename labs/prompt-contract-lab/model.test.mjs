@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { inspectResponses } from './model.mjs';
+const sources=['KB-1','KB-2']; const good={status:'answer',answer:'Reinicie a aplicação de teste.',sources:['KB-1']};
+const check=(response,expected='answer')=>inspectResponses([{id:'C-1',expected,response:JSON.stringify(response)}],sources);
+test('answer with allowed reference passes',()=>assert.equal(check(good).passed,1));
+test('citation missing or unknown fails',()=>{assert.equal(check({...good,sources:[]}).passed,0);assert.equal(check({...good,sources:['KB-999']}).passed,0);});
+test('unexpected fields and statuses fail',()=>{assert.equal(check({...good,debug:true}).passed,0);assert.equal(check({...good,status:'review'}).passed,0);});
+test('abstention with no reference passes',()=>assert.equal(check({status:'abstain',answer:'Informação insuficiente.',sources:[]},'abstain').passed,1));
+test('strict JSON parse',()=>assert.equal(inspectResponses([{id:'C-1',expected:'answer',response:'not JSON'}],sources).passed,0));
+test('duplicate references rejected',()=>assert.equal(check({...good,sources:['KB-1','KB-1']}).passed,0));
+test('duplicate case IDs rejected',()=>{const c={id:'C-1',expected:'answer',response:'{}'};assert.throws(()=>inspectResponses([c,c],sources));});

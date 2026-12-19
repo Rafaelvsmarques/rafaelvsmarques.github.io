@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { planChunks } from './model.mjs';
+const text='um dois três quatro cinco seis sete oito nove dez';
+test('overlapping boundaries',()=>{const res=planChunks(text,4,2,100);assert.deepEqual(res.chunks.map(x=>[x.start,x.end]),[[1,4],[3,6],[5,8],[7,10]]);assert.equal(res.repeated,6);});
+test('no extra trailing fragment at exact end',()=>assert.equal(planChunks(text,5,0,20).chunks.length,2));
+test('short input uses one fragment',()=>assert.equal(planChunks('um dois',5,1,3).chunks.length,1));
+test('whole chunks only within budget',()=>{const res=planChunks(text,4,2,7);assert.equal(res.included,1);assert.equal(res.consumed,4);});
+test('too small budget includes none',()=>assert.equal(planChunks(text,4,2,3).included,0));
+test('whitespace normalized',()=>assert.equal(planChunks(' um\n dois\t três ',2,0,9).original,3));
+test('invalid parameters rejected',()=>{for(const values of [[text,2,2,10],[text,1,0,10],['',2,1,10],[text,4,-1,10],[text,3,1,0]])assert.throws(()=>planChunks(...values));});
