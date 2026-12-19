@@ -31,8 +31,17 @@ with sync_playwright() as p:
     page.get_by_role("button",name="Alternar tema").click()
     assert page.locator("html").get_attribute("data-theme")=="dark"
     page.get_by_role("button",name="Alternar tema").click()
+    assert page.locator(".skill-tile").count()==6
+    assert page.get_by_text("Passou no caso",exact=True).is_visible()
+    page.get_by_label("Resposta simulada").select_option("hallucinated")
+    assert page.get_by_text("Revisão necessária",exact=True).is_visible()
+    page.get_by_label("Resposta simulada").select_option("invalid")
+    assert page.get_by_text("Formato rejeitado",exact=True).is_visible()
+    page.get_by_label("Resposta simulada").select_option("grounded")
+    page.get_by_label("Caso sintético").select_option("2")
+    assert page.get_by_text("Abstenção correta",exact=True).is_visible()
     page.evaluate("window.scrollTo(0,0)")
-    page.screenshot(path=str(Path("/tmp/portfolio_desktop.png")),full_page=True)
+    page.screenshot(path=str(Path("/tmp/portfolio_v12_desktop.png")),full_page=True)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator("a.language").click()
     page.get_by_role("heading",name="Hi, I’m Rafael. IT, AI and automation.").wait_for()
@@ -43,7 +52,7 @@ with sync_playwright() as p:
     mobile.goto(url)
     mobile.get_by_role("heading",name="Olá, eu sou Rafael. TI, IA e automação.").wait_for()
     assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    mobile.screenshot(path=str(Path("/tmp/portfolio_mobile.png")),full_page=True)
+    mobile.screenshot(path=str(Path("/tmp/portfolio_v12_mobile.png")),full_page=True)
     mobile.get_by_role("button",name="IA e automação").click()
     assert mobile.locator(".project-grid .project-card").count()==8
     assert mobile.get_by_role("heading",name="Agent Guardrails").count()==2

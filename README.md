@@ -70,3 +70,7 @@ node --test site-model.test.mjs labs/*/*.test.mjs historico/service-desk/metrics
 ## Evolução orientada por qualidade / Quality-led evolution
 
 O catálogo evolui por relevância técnica e evidências de aprendizado, sem meta de quantidade. Consulte o [checkpoint V6](EVOLUCAO_V6.md) com pesquisa, decisões, testes e próximos ciclos. / The portfolio prioritizes demonstrated quality and learning, rather than a numeric project target.
+
+## Atualização V12 — interface e avaliação
+React 19.3.1, TypeScript 7.1.2, Vite 8.4.4 (Rolldown), Lucide e Simple Icons; dependências travadas em package-lock. Interface com ícones locais, grupos de competências por evidência, seis destaques de projetos, avaliação interativa de respostas simuladas e metadados bilíngues. Nenhum serviço de LLM é chamado pela página. Consulte [avaliação opcional local](tools/README.md) e seu escopo. 
+A ilustração de tecnologias `branding/stack.svg` usa ícones Simple Icons (CC0; marcas pertencem aos titulares) e composição original. Pode ser regenerada com `cd frontend && node make-branding.mjs`.
