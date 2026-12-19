@@ -104,7 +104,7 @@ Data: 19/12/2026. Meta revisada: **83 projetos próprios distintos**. Esta é um
 | patch-priority | [e7078f3](https://github.com/Rafaelvsmarques/patch-priority/commit/e7078f3b38de9955792b850a1920cc4380ea001d) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/patch-priority/actions/runs/50465961118)) |
 | reconcile-desk | [3401d11](https://github.com/Rafaelvsmarques/reconcile-desk/commit/3401d112e88688a7450084d0c1a7bdbba748bf21) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/reconcile-desk/actions/runs/50465962146)) |
 | requirements-trace | [25def55](https://github.com/Rafaelvsmarques/requirements-trace/commit/25def5530919d5efe9f4e811d8ce9b090c3087c6) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/requirements-trace/actions/runs/50465930860)) |
-| restoreproof | [2d4465c](https://github.com/Rafaelvsmarques/restoreproof/commit/2d4465c6cfb2ef8850e35772d959dca73ff0f846) | 1 | Em andamento ([CI](https://github.com/Rafaelvsmarques/restoreproof/actions/runs/50466048034)) |
+| restoreproof | [2d4465c](https://github.com/Rafaelvsmarques/restoreproof/commit/2d4465c6cfb2ef8850e35772d959dca73ff0f846) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/restoreproof/actions/runs/50466048034)) |
 | service-analytics | [0293f20](https://github.com/Rafaelvsmarques/service-analytics/commit/0293f2028b52c287227342bc2a839aa3d193b526) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/service-analytics/actions/runs/50465893395)) |
 | signature-inspector | [42fc6ab](https://github.com/Rafaelvsmarques/signature-inspector/commit/42fc6ab43c16fb75d000cf44d8eb966273537bc4) | 2 | Sucesso ([CI](https://github.com/Rafaelvsmarques/signature-inspector/actions/runs/50465982026)) |
 | soc-triage | [d4d5414](https://github.com/Rafaelvsmarques/soc-triage/commit/d4d5414f6ff4e9708b680f4fb01d771f39783ea2) | 1 | Sucesso ([CI](https://github.com/Rafaelvsmarques/soc-triage/actions/runs/50465938809)) |
@@ -112,3 +112,5 @@ Data: 19/12/2026. Meta revisada: **83 projetos próprios distintos**. Esta é um
 | webhook-reliable | [036d4e3](https://github.com/Rafaelvsmarques/webhook-reliable/commit/036d4e308122ee038aa28a3c29b37ebb0c3da60e) | 2 | Sucesso ([CI](https://github.com/Rafaelvsmarques/webhook-reliable/actions/runs/50465877648)) |
 
 Sem alegar autoria exclusivamente humana: os projetos têm assistência de IA declarada, com revisão verificável. Não foi feita revisão de segurança integral, nem inspeção profunda de cada algoritmo. Ainda é necessário completar as 46 entregas restantes, verificar todas as dependências, compatibilidade móvel e acessibilidade, e preparar o prompt final de continuidade após a auditoria integral.
+
+- Atualização final: as 20 execuções de CI dos commits de comentários e a CI da correção do site concluíram com sucesso. [Manifesto de paridade dos 28 arquivos](AUDITORIA_V5_COMENTARIOS_PARIDADE.json). Próxima rodada: retomar de 37/83, sem contar forks ou estudos históricos duplicados.
