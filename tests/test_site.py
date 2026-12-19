@@ -33,6 +33,9 @@ class SiteTests(unittest.TestCase):
     def test_generated_html(self):
         self.assertEqual((ROOT/"index.html").read_text(),build.render("pt"))
         self.assertEqual((ROOT/"en.html").read_text(),build.render("en"))
+    def test_course_list(self):
+        self.assertEqual(len(build.courses),27)
+        self.assertEqual(len({p[0] for p in build.courses}),27)
     def test_labs(self):
         for slug in build.interactive:
             base=ROOT/"labs"/slug

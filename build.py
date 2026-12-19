@@ -37,15 +37,33 @@ projects.extend([
 # Projects deployed under Pages have independent code, tests and README.
 interactive={"workflow-dag-lab","access-review-desk","slo-budget","data-quality-studio"}
 courses=[
-("Fundamentos da IA generativa","Generative AI fundamentals"),
-("Git e GitHub","Git and GitHub"),
-("A Era da IA: Machine Learning, LLMs, IA Generativa e Agentes","The AI era: machine learning, LLMs, generative AI and agents"),
-("O que são IAs Generativas","What is generative AI?"),
-("Identidade, Acesso e Segurança","Identity, Access and Security"),
-("Formação em Perícia Digital - Computação Forense","Digital forensics"),
-("Formação de Peritos Judiciais","Judicial expert training"),
-("Assistentes Técnicos Judiciais","Technical judicial assistance"),
-("O Passo a Passo da Perícia Judicial","Judicial expertise procedures")
+    ('Fundamentos da IA generativa', 'Generative AI fundamentals'),
+    ('Benefícios da Computação em Nuvem', 'Benefits of cloud computing'),
+    ('Identidade, Acesso e Segurança', 'Identity, access and security'),
+    ('Conceitos fundamentais de IA', 'Fundamental AI concepts'),
+    ('Fundamentos de Modelos de Linguagem de Grande Escala', 'Large language model fundamentals'),
+    ('Escrevendo Prompts Eficazes', 'Writing effective prompts'),
+    ('Introdução à Engenharia de Prompts', 'Introduction to prompt engineering'),
+    ('Criando Máquinas Virtuais no Azure', 'Creating virtual machines in Azure'),
+    ('A Era da IA: Machine Learning, LLMs, IA Generativa e Agentes', 'The AI era: machine learning, LLMs, generative AI and agents'),
+    ('O que são IAs Generativas', 'What is generative AI?'),
+    ('Técnicas de Engenharia de Prompts', 'Prompt engineering techniques'),
+    ('Algoritmos de Aprendizado de Máquina', 'Machine learning algorithms'),
+    ('Formação de Peritos Judiciais', 'Judicial expert training'),
+    ('O Passo a Passo da Perícia Judicial', 'Judicial expertise procedures'),
+    ('Formação em Perícia Digital — Computação Forense', 'Digital forensic examination'),
+    ('Assistentes Técnicos Judiciais', 'Technical judicial assistance training'),
+    ('Marketing Digital', 'Digital marketing'),
+    ('Desafios de Projetos: Crie um Portfólio Vencedor', 'Project challenges: build a winning portfolio'),
+    ('Versionamento de Código com Git e GitHub', 'Code versioning with Git and GitHub'),
+    ('Entendendo Conceitos de Blockchain', 'Understanding blockchain concepts'),
+    ('Entendendo Conceitos de Web3', 'Understanding Web3 concepts'),
+    ('Introdução à Experiência Blockchain e Web3', 'Introduction to blockchain and Web3'),
+    ('Git e GitHub', 'Git and GitHub'),
+    ('JavaScript e suas Frameworks', 'JavaScript and its frameworks'),
+    ('HTML5 e CSS3', 'HTML5 and CSS3'),
+    ('Redes de Computadores e Cabeamento Estruturado', 'Computer networks and structured cabling'),
+    ('Montagem e Manutenção de Computadores e Redes', 'Computer and network assembly and maintenance'),
 ]
 featured={"supportops-ai","evidence-ledger","api-incident-lab","docflow","infrawatch","restoreproof"}
 COPY={
@@ -67,7 +85,7 @@ def render(key):
         cards.append(f'<article class="project" data-category="{category}" data-search="{escape(name+" "+desc+" "+tech+" "+tag,quote=True)}"><div class="project-top"><span class="type {category}">{tag}</span>'+ (f'<span class="featured">{c["feature"]}</span>' if slug in featured else '')+f'</div><h3>{name}</h3><p>{desc}</p><div class="stack">{escape(tech)}</div><a href="{source}">{c["view"]}<span aria-hidden="true"> ↗</span><span class="sr-only">: {name}</span></a>{demo}</article>')
     course_list="".join(f'<li>{escape(course[ix])}</li>' for course in courses)
     courses_title="Cursos e capacitações" if key=="pt" else "Courses and training"
-    courses_note="Nomes registrados nos arquivos profissionais; curso de IA em andamento descrito acima." if key=="pt" else "Course names from professional records; ongoing AI course noted above."
+    courses_note="27 nomes distintos de cursos registrados no perfil e nos arquivos profissionais. Curso de IA em andamento descrito acima." if key=="pt" else "27 distinct course names from the professional profile and records. Ongoing AI course noted above."
     labels=json.dumps({k:c[k] for k in ["results","no","pass","fail","undefined"]},ensure_ascii=False).replace("</","<\\/")
     return f'''<!doctype html>
 <html lang="{c['lang']}" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

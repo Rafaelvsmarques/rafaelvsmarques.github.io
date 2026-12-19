@@ -5,14 +5,14 @@ Data de referência: 2026-12-19.
 - Baseline: 20 protótipos educacionais independentes no GitHub (índice no perfil).
 - 4 aplicações web com código independente, testes e README próprios em `labs/`: Workflow DAG Lab, Access Review Desk, SLO Budget, Data Quality Studio.
 - Catálogo: 24 projetos distintos / meta 80, não 24 repositórios separados. Os quatro novos compartilham o repositório do site e o estilo, mas têm modelos e interfaces separados.
-- 30 testes unitários de modelos aprovados localmente com Node 24. Cinco verificações estruturais do site aprovadas localmente com Python 3.12. Não equivalem a auditoria integral de acessibilidade, segurança ou implantação empresarial.
+- 30 testes unitários de modelos aprovados localmente com Node 24. Seis verificações estruturais do site aprovadas após a atualização dos cursos localmente com Python 3.12. Não equivalem a auditoria integral de acessibilidade, segurança ou implantação empresarial.
 - Pesquisa: [115 repositórios candidatos](OPEN_SOURCE_RADAR.md), seis tópicos. Não equivale a 115 forks nem a ranking global.
-- Curso de IA em andamento. Cursos registrados com nomes apenas, conforme arquivos profissionais; LinkedIn exige autenticação para ler o perfil atualizado.
+- Curso de IA em andamento. Cursos registrados com nomes apenas, conforme arquivos profissionais; LinkedIn consultado na sessão autenticada em 19/12/2026: 28 registros de certificação, incluindo um título duplicado; 27 nomes distintos consolidados com os arquivos profissionais, sem instituições, datas, horas ou identificadores. Nenhuma alteração no LinkedIn.
 
 ## Verificações públicas / Public checks
 - Commit inicial: [93427b5](https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/commit/93427b509a17e3b57e4cedc2bb68d8fbddd43d7e).
 - [CI](https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/actions/runs/50460095136) concluída com sucesso.
-- GitHub Pages: catálogo com 24 cards, 9 cursos e CSS com retrato circular confirmado no navegador. Cada demonstração testada com amostra padrão e cenário adicional: ciclo, privilégio de administrador, violação de SLO, registro correto.
+- GitHub Pages: catálogo com 24 cards, 9 cursos na primeira publicação, depois ampliados para 27 e CSS com retrato circular confirmado no navegador. Cada demonstração testada com amostra padrão e cenário adicional: ciclo, privilégio de administrador, violação de SLO, registro correto.
 - 3 novos forks MIT: OpenAI Agents SDK, CrewAI e Microsoft Agent Framework; origem conferida no GitHub. [Catálogo de estudos](https://github.com/Rafaelvsmarques/rafaelvsmarques/blob/main/STUDY_FORKS.md).
 
 ## Evidências de demanda técnica / Market signals
