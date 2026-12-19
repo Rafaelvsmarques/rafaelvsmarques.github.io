@@ -1,4 +1,5 @@
 import unittest
+import json
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse
@@ -37,6 +38,18 @@ class SiteTests(unittest.TestCase):
         for name in ("index.html", "en.html"):
             self.assertIn("app.js?v=" + build.app_version(), (ROOT / name).read_text())
 
+    def test_react_catalog_parity(self):
+        catalog=json.loads((ROOT/"frontend/src/catalog.json").read_text())
+        self.assertEqual([p["slug"] for p in catalog["projects"]],[p[0] for p in build.projects])
+        self.assertEqual({p["slug"] for p in catalog["projects"] if p["demo"]},build.interactive)
+        self.assertEqual(catalog["courses"],[list(c) for c in build.courses])
+        self.assertTrue((ROOT/"frontend-dist/portfolio.js").stat().st_size>0)
+        self.assertTrue((ROOT/"frontend-dist/portfolio.css").stat().st_size>0)
+        for name in ("index.html","en.html"):
+            h=(ROOT/name).read_text()
+            self.assertIn('id="react-root" hidden',h)
+            self.assertIn('id="legacy-shell"',h)
+            self.assertIn(build.enhancement_tags(),h)
     def test_course_list(self):
         self.assertEqual(len(build.courses),27)
         self.assertEqual(len({p[0] for p in build.courses}),27)

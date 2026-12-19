@@ -1,12 +1,12 @@
 # Rafael Marques — Portfólio profissional
 
-Site bilíngue estático, responsivo e acessível por design, hospedável no GitHub Pages. Inclui catálogo de 37 projetos educacionais (23 repositórios independentes e 14 laboratórios web independentes neste repositório), pesquisa, filtros, tema claro/escuro, verificador de contraste WCAG e calculadora demonstrativa FAROL.
+Portfólio bilíngue, responsivo, com interface React e TypeScript (Vite) e versão HTML estática de segurança, hospedável no GitHub Pages. Inclui catálogo de 37 projetos educacionais (23 repositórios independentes e 14 laboratórios web independentes neste repositório), pesquisa, filtros, tema claro/escuro, verificador de contraste WCAG e calculadora demonstrativa FAROL.
 
 ## Executar localmente
 ```sh
 python -m http.server 8000
 ```
-Acesse http://localhost:8000. O site usa HTML semântico, CSS responsivo e JavaScript ES moderno, sem dependências externas. O catálogo é gerado por `python build.py`. Não há servidor Back-end no GitHub Pages.
+Acesse http://localhost:8000. A interface React usa o catálogo único de `build.py`. Sem JavaScript ou se a melhoria React falhar, a página HTML original continua disponível. Não há servidor Back-end no GitHub Pages.
 
 ## Validação
 ```sh
@@ -52,3 +52,17 @@ Os três repositórios incluem FastAPI, interface web, testes e documentação; 
 - [Change Risk Register](labs/change-risk-register/) — revisão de mudanças e controles simulados.
 
 [Auditoria incremental](AUDITORIA_V5.md) · [Estudos históricos hospedados](historico/README.md), sem contagem duplicada.
+
+## Interface React — desenvolvimento e manutenção
+
+```sh
+python build.py
+npm ci --prefix frontend
+npm test --prefix frontend
+npm run build --prefix frontend
+python build.py
+python -m unittest discover -s tests -v
+node --test site-model.test.mjs labs/*/*.test.mjs historico/service-desk/metrics.test.mjs
+```
+
+`frontend/src/catalog.json` é gerado pelo catálogo Python; não editar manualmente. O bundle de produção em `frontend-dist/` é incluído no Pages. React/TypeScript são tecnologias de aprendizagem, não evidência de atuação profissional comercial. A interface mantém os 37 projetos, 14 demos e exercícios históricos, com dados sintéticos.

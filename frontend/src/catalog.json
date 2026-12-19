@@ -1,0 +1,506 @@
+{
+  "categories": {
+    "ai": [
+      "IA e automação",
+      "AI & automation"
+    ],
+    "dev": [
+      "Desenvolvimento",
+      "Software development"
+    ],
+    "sec": [
+      "Segurança e forense",
+      "Security & forensics"
+    ],
+    "infra": [
+      "Infraestrutura e suporte",
+      "Infrastructure & support"
+    ],
+    "data": [
+      "Dados e processos",
+      "Data & operations"
+    ]
+  },
+  "courses": [
+    [
+      "Fundamentos da IA generativa",
+      "Generative AI fundamentals"
+    ],
+    [
+      "Benefícios da Computação em Nuvem",
+      "Benefits of cloud computing"
+    ],
+    [
+      "Identidade, Acesso e Segurança",
+      "Identity, access and security"
+    ],
+    [
+      "Conceitos fundamentais de IA",
+      "Fundamental AI concepts"
+    ],
+    [
+      "Fundamentos de Modelos de Linguagem de Grande Escala",
+      "Large language model fundamentals"
+    ],
+    [
+      "Escrevendo Prompts Eficazes",
+      "Writing effective prompts"
+    ],
+    [
+      "Introdução à Engenharia de Prompts",
+      "Introduction to prompt engineering"
+    ],
+    [
+      "Criando Máquinas Virtuais no Azure",
+      "Creating virtual machines in Azure"
+    ],
+    [
+      "A Era da IA: Machine Learning, LLMs, IA Generativa e Agentes",
+      "The AI era: machine learning, LLMs, generative AI and agents"
+    ],
+    [
+      "O que são IAs Generativas",
+      "What is generative AI?"
+    ],
+    [
+      "Técnicas de Engenharia de Prompts",
+      "Prompt engineering techniques"
+    ],
+    [
+      "Algoritmos de Aprendizado de Máquina",
+      "Machine learning algorithms"
+    ],
+    [
+      "Formação de Peritos Judiciais",
+      "Judicial expert training"
+    ],
+    [
+      "O Passo a Passo da Perícia Judicial",
+      "Judicial expertise procedures"
+    ],
+    [
+      "Formação em Perícia Digital — Computação Forense",
+      "Digital forensic examination"
+    ],
+    [
+      "Assistentes Técnicos Judiciais",
+      "Technical judicial assistance training"
+    ],
+    [
+      "Marketing Digital",
+      "Digital marketing"
+    ],
+    [
+      "Desafios de Projetos: Crie um Portfólio Vencedor",
+      "Project challenges: build a winning portfolio"
+    ],
+    [
+      "Versionamento de Código com Git e GitHub",
+      "Code versioning with Git and GitHub"
+    ],
+    [
+      "Entendendo Conceitos de Blockchain",
+      "Understanding blockchain concepts"
+    ],
+    [
+      "Entendendo Conceitos de Web3",
+      "Understanding Web3 concepts"
+    ],
+    [
+      "Introdução à Experiência Blockchain e Web3",
+      "Introduction to blockchain and Web3"
+    ],
+    [
+      "Git e GitHub",
+      "Git and GitHub"
+    ],
+    [
+      "JavaScript e suas Frameworks",
+      "JavaScript and its frameworks"
+    ],
+    [
+      "HTML5 e CSS3",
+      "HTML5 and CSS3"
+    ],
+    [
+      "Redes de Computadores e Cabeamento Estruturado",
+      "Computer networks and structured cabling"
+    ],
+    [
+      "Montagem e Manutenção de Computadores e Redes",
+      "Computer and network assembly and maintenance"
+    ]
+  ],
+  "projects": [
+    {
+      "slug": "supportops-ai",
+      "name": "SupportOps AI",
+      "category": "ai",
+      "pt": "Triagem de chamados, recomendações fundamentadas em base de conhecimento e SLA.",
+      "en": "Ticket triage, knowledge-grounded recommendations and SLA tracking.",
+      "stack": "Python · SQLite · HTML/CSS/JS",
+      "source": "https://github.com/Rafaelvsmarques/supportops-ai",
+      "demo": null
+    },
+    {
+      "slug": "evidence-ledger",
+      "name": "Evidence Ledger",
+      "category": "sec",
+      "pt": "Registro de evidências com verificação de integridade e trilha de custódia simulada.",
+      "en": "Evidence registration, integrity verification and simulated chain of custody.",
+      "stack": "Python · SHA-256",
+      "source": "https://github.com/Rafaelvsmarques/evidence-ledger",
+      "demo": null
+    },
+    {
+      "slug": "api-incident-lab",
+      "name": "API Incident Lab",
+      "category": "dev",
+      "pt": "Laboratório de diagnóstico de incidentes e falhas de integração.",
+      "en": "API incident and integration troubleshooting lab.",
+      "stack": "Python · HTTP · JavaScript",
+      "source": "https://github.com/Rafaelvsmarques/api-incident-lab",
+      "demo": null
+    },
+    {
+      "slug": "docflow",
+      "name": "DocFlow",
+      "category": "data",
+      "pt": "Organização de fluxos e análise de documentos de demonstração.",
+      "en": "Demonstration document processing and workflow organization.",
+      "stack": "Python · Documentos",
+      "source": "https://github.com/Rafaelvsmarques/docflow",
+      "demo": null
+    },
+    {
+      "slug": "infrawatch",
+      "name": "InfraWatch",
+      "category": "infra",
+      "pt": "Monitoramento local de serviços e alertas simulados.",
+      "en": "Local service monitoring and simulated alerts.",
+      "stack": "Python · HTTP",
+      "source": "https://github.com/Rafaelvsmarques/infrawatch",
+      "demo": null
+    },
+    {
+      "slug": "restoreproof",
+      "name": "RestoreProof",
+      "category": "infra",
+      "pt": "Validação de backups e verificação de integridade de restauração.",
+      "en": "Backup and restoration integrity validation.",
+      "stack": "Python · SHA-256",
+      "source": "https://github.com/Rafaelvsmarques/restoreproof",
+      "demo": null
+    },
+    {
+      "slug": "grounded-kb",
+      "name": "Grounded KB",
+      "category": "ai",
+      "pt": "Consulta a uma base de conhecimento local com fontes explícitas.",
+      "en": "Local knowledge retrieval with explicit source references.",
+      "stack": "Python · Recuperação",
+      "source": "https://github.com/Rafaelvsmarques/grounded-kb",
+      "demo": null
+    },
+    {
+      "slug": "webhook-reliable",
+      "name": "Webhook Reliable",
+      "category": "dev",
+      "pt": "Tratamento de entregas de webhooks e falhas previsíveis.",
+      "en": "Webhook delivery handling and predictable failure scenarios.",
+      "stack": "Python · Webhooks",
+      "source": "https://github.com/Rafaelvsmarques/webhook-reliable",
+      "demo": null
+    },
+    {
+      "slug": "soc-triage",
+      "name": "SOC Triage",
+      "category": "sec",
+      "pt": "Classificação de alertas de segurança usando dados sintéticos.",
+      "en": "Security alert triage using synthetic data.",
+      "stack": "Python · Logs",
+      "source": "https://github.com/Rafaelvsmarques/soc-triage",
+      "demo": null
+    },
+    {
+      "slug": "patch-priority",
+      "name": "Patch Priority",
+      "category": "sec",
+      "pt": "Priorização reproduzível de correções de segurança.",
+      "en": "Reproducible prioritization of security patches.",
+      "stack": "Python · Segurança",
+      "source": "https://github.com/Rafaelvsmarques/patch-priority",
+      "demo": null
+    },
+    {
+      "slug": "artifact-timeline",
+      "name": "Artifact Timeline",
+      "category": "sec",
+      "pt": "Correlação cronológica de artefatos de demonstração.",
+      "en": "Timeline correlation of demonstration artifacts.",
+      "stack": "Python · Artefatos",
+      "source": "https://github.com/Rafaelvsmarques/artifact-timeline",
+      "demo": null
+    },
+    {
+      "slug": "media-integrity",
+      "name": "Media Integrity",
+      "category": "sec",
+      "pt": "Inspeção de integridade de arquivos de mídia.",
+      "en": "Media file integrity inspection.",
+      "stack": "Python · Hashes",
+      "source": "https://github.com/Rafaelvsmarques/media-integrity",
+      "demo": null
+    },
+    {
+      "slug": "agent-guardrails",
+      "name": "Agent Guardrails",
+      "category": "ai",
+      "pt": "Regras de proteção, decisões rastreáveis e revisão humana para automação.",
+      "en": "Guardrails, traceable decisions and human review for automation.",
+      "stack": "Python · Regras",
+      "source": "https://github.com/Rafaelvsmarques/agent-guardrails",
+      "demo": null
+    },
+    {
+      "slug": "service-analytics",
+      "name": "Service Analytics",
+      "category": "data",
+      "pt": "Indicadores e análise de atendimento com dados fictícios.",
+      "en": "Service indicators and analytics with synthetic data.",
+      "stack": "Python · Análise",
+      "source": "https://github.com/Rafaelvsmarques/service-analytics",
+      "demo": null
+    },
+    {
+      "slug": "requirements-trace",
+      "name": "Requirements Trace",
+      "category": "dev",
+      "pt": "Rastreabilidade entre requisitos e critérios de aceitação.",
+      "en": "Traceability between requirements and acceptance criteria.",
+      "stack": "Python · Requisitos",
+      "source": "https://github.com/Rafaelvsmarques/requirements-trace",
+      "demo": null
+    },
+    {
+      "slug": "reconcile-desk",
+      "name": "Reconcile Desk",
+      "category": "data",
+      "pt": "Conciliação de registros de demonstração e tratamento de divergências.",
+      "en": "Reconciliation of sample records and discrepancies.",
+      "stack": "Python · Dados",
+      "source": "https://github.com/Rafaelvsmarques/reconcile-desk",
+      "demo": null
+    },
+    {
+      "slug": "datajud-insights",
+      "name": "DataJud Insights",
+      "category": "data",
+      "pt": "Exploração de dados judiciais simulados, sem dados pessoais reais.",
+      "en": "Exploration of simulated judicial data without real personal data.",
+      "stack": "Python · Dados",
+      "source": "https://github.com/Rafaelvsmarques/datajud-insights",
+      "demo": null
+    },
+    {
+      "slug": "signature-inspector",
+      "name": "Signature Inspector",
+      "category": "sec",
+      "pt": "Inspeção técnica de assinaturas e integridade, sem conclusão jurídica.",
+      "en": "Technical signature and integrity inspection, not a legal determination.",
+      "stack": "Python · Documentos",
+      "source": "https://github.com/Rafaelvsmarques/signature-inspector",
+      "demo": null
+    },
+    {
+      "slug": "helpdesk-academy",
+      "name": "Helpdesk Academy",
+      "category": "infra",
+      "pt": "Laboratório educacional para treinamento de suporte técnico.",
+      "en": "Educational lab for technical support training.",
+      "stack": "Python · Ensino",
+      "source": "https://github.com/Rafaelvsmarques/helpdesk-academy",
+      "demo": null
+    },
+    {
+      "slug": "crm-signal",
+      "name": "CRM Signal",
+      "category": "data",
+      "pt": "Análise de sinais fictícios para acompanhamento de relacionamento.",
+      "en": "Analysis of synthetic signals for relationship tracking.",
+      "stack": "Python · Dados",
+      "source": "https://github.com/Rafaelvsmarques/crm-signal",
+      "demo": null
+    },
+    {
+      "slug": "workflow-dag-lab",
+      "name": "Workflow DAG Lab",
+      "category": "ai",
+      "pt": "Planejador de fluxos: dependências, ciclos e caminho crítico.",
+      "en": "Workflow planning: dependencies, cycles and critical path.",
+      "stack": "JavaScript · DAG",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/workflow-dag-lab",
+      "demo": "labs/workflow-dag-lab/"
+    },
+    {
+      "slug": "access-review-desk",
+      "name": "Access Review Desk",
+      "category": "sec",
+      "pt": "Revisão de permissões e prazos com regras de menor privilégio.",
+      "en": "Permission and expiry review using least-privilege rules.",
+      "stack": "JavaScript · IAM",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/access-review-desk",
+      "demo": "labs/access-review-desk/"
+    },
+    {
+      "slug": "slo-budget",
+      "name": "SLO Budget",
+      "category": "infra",
+      "pt": "Simulador de orçamento de erros por requisições e taxa de consumo.",
+      "en": "Request-based error budget and burn-rate simulator.",
+      "stack": "JavaScript · SRE",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/slo-budget",
+      "demo": "labs/slo-budget/"
+    },
+    {
+      "slug": "data-quality-studio",
+      "name": "Data Quality Studio",
+      "category": "data",
+      "pt": "Validação de registros JSON, duplicidades e qualidade de dados.",
+      "en": "JSON record validation, duplicate detection and quality checks.",
+      "stack": "JavaScript · JSON",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/data-quality-studio",
+      "demo": "labs/data-quality-studio/"
+    },
+    {
+      "slug": "api-contract-watch",
+      "name": "API Contract Watch",
+      "category": "dev",
+      "pt": "Compara versões de contratos OpenAPI e identifica possíveis mudanças incompatíveis.",
+      "en": "Compare OpenAPI contract versions and flag potentially breaking changes.",
+      "stack": "Python · FastAPI · OpenAPI",
+      "source": "https://github.com/Rafaelvsmarques/api-contract-watch",
+      "demo": null
+    },
+    {
+      "slug": "durable-task-queue",
+      "name": "Durable Task Queue",
+      "category": "infra",
+      "pt": "Fila persistente com entregas simuladas, retentativas e exclusão mútua.",
+      "en": "Persistent queue with simulated delivery, retries and atomic claims.",
+      "stack": "Python · SQLite · FastAPI",
+      "source": "https://github.com/Rafaelvsmarques/durable-task-queue",
+      "demo": null
+    },
+    {
+      "slug": "retrieval-eval-bench",
+      "name": "Retrieval Eval Bench",
+      "category": "ai",
+      "pt": "Mede ranking, precisão, cobertura e referências de recuperação para estudos de RAG.",
+      "en": "Measure retrieval ranking, precision, recall and citations for RAG experiments.",
+      "stack": "Python · FastAPI · RAG",
+      "source": "https://github.com/Rafaelvsmarques/retrieval-eval-bench",
+      "demo": null
+    },
+    {
+      "slug": "subnet-plan",
+      "name": "Subnet Plan",
+      "category": "infra",
+      "pt": "Planejamento de sub-redes IPv4, cálculo de máscara e limites.",
+      "en": "IPv4 subnet planning, subnet masks and address ranges.",
+      "stack": "JavaScript · IPv4 · CIDR",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/subnet-plan",
+      "demo": "labs/subnet-plan/"
+    },
+    {
+      "slug": "csv-release-guard",
+      "name": "CSV Release Guard",
+      "category": "sec",
+      "pt": "Validação estrita de exportação de chamados sintéticos em CSV.",
+      "en": "Strict release validation for synthetic ticket CSV files.",
+      "stack": "JavaScript · CSV · OWASP",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/csv-release-guard",
+      "demo": "labs/csv-release-guard/"
+    },
+    {
+      "slug": "retention-calendar",
+      "name": "Retention Calendar",
+      "category": "data",
+      "pt": "Simula prazos de retenção e bloqueios de preservação de documentos.",
+      "en": "Simulate retention periods and preservation holds.",
+      "stack": "JavaScript · Governança",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/retention-calendar",
+      "demo": "labs/retention-calendar/"
+    },
+    {
+      "slug": "accessible-service-form",
+      "name": "Accessible Service Form",
+      "category": "dev",
+      "pt": "Formulário de suporte com mensagens de validação e foco acessíveis.",
+      "en": "Service form with accessible validation messages and focus.",
+      "stack": "HTML · CSS · JavaScript · WCAG",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/accessible-service-form",
+      "demo": "labs/accessible-service-form/"
+    },
+    {
+      "slug": "model-router-lab",
+      "name": "Model Router Lab",
+      "category": "ai",
+      "pt": "Roteamento de modelos fictícios com limites de custo, latência, qualidade e privacidade.",
+      "en": "Route simulated models by cost, latency, quality and privacy constraints.",
+      "stack": "JavaScript · IA",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/model-router-lab",
+      "demo": "labs/model-router-lab/"
+    },
+    {
+      "slug": "prompt-contract-lab",
+      "name": "Prompt Contract Lab",
+      "category": "ai",
+      "pt": "Regressão de respostas estruturadas com contratos de saída e fontes autorizadas.",
+      "en": "Structured response regression testing with output contracts and allowlisted sources.",
+      "stack": "JavaScript · JSON · IA",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/prompt-contract-lab",
+      "demo": "labs/prompt-contract-lab/"
+    },
+    {
+      "slug": "rag-chunk-planner",
+      "name": "RAG Chunk Planner",
+      "category": "ai",
+      "pt": "Planejamento de segmentos e sobreposição com orçamento de palavras.",
+      "en": "Plan chunks and overlap within a word budget.",
+      "stack": "JavaScript · RAG",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/rag-chunk-planner",
+      "demo": "labs/rag-chunk-planner/"
+    },
+    {
+      "slug": "dependency-review-desk",
+      "name": "Dependency Review Desk",
+      "category": "sec",
+      "pt": "Revisão de versões fixadas e licenças declaradas em dependências fictícias.",
+      "en": "Review pinned versions and declared licenses in a synthetic dependency inventory.",
+      "stack": "JavaScript · Governança · Segurança",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/dependency-review-desk",
+      "demo": "labs/dependency-review-desk/"
+    },
+    {
+      "slug": "capacity-planner",
+      "name": "Capacity Planner",
+      "category": "infra",
+      "pt": "Simulação de capacidade de atendimento e estoque de chamados.",
+      "en": "Simulate support capacity and ticket backlog.",
+      "stack": "JavaScript · Service Desk",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/capacity-planner",
+      "demo": "labs/capacity-planner/"
+    },
+    {
+      "slug": "change-risk-register",
+      "name": "Change Risk Register",
+      "category": "data",
+      "pt": "Avaliação de mudanças de TI, controles de backup, testes e reversão.",
+      "en": "Review IT changes, backup controls, tests and rollback plans.",
+      "stack": "JavaScript · Governança",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/change-risk-register",
+      "demo": "labs/change-risk-register/"
+    }
+  ]
+}
