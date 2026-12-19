@@ -14,10 +14,10 @@ python -m unittest discover -s tests -v
 node --check app.js
 node --test labs/*/*.test.mjs
 ```
-As validações estruturais não equivalem a uma auditoria completa WCAG. Projetos de estudo têm escopo e limitações em seus próprios repositórios. Não são experiência comercial comprovada.
+As validações estruturais não equivalem a uma auditoria completa WCAG. Projetos de estudo têm escopo e limitações em seus próprios repositórios. São exercícios e demonstrações, não sistemas em produção.
 
 ## Autoria e privacidade
-Identidade visual, fotografia e capa FAROL fornecidas e autorizadas por Rafael Marques para esta publicação. Fotos, marca e obra editorial não são oferecidas sob licença de reutilização. O currículo público não contém contatos privados, clientes ou dados de processos. Implementação e documentação elaboradas com assistência de IA e revisão técnica demonstrável; não atribuir autoria exclusivamente humana. Project data are synthetic; no private case data are included.
+Identidade visual, fotografia e capa FAROL fornecidas e autorizadas por Rafael Marques para esta publicação. Fotos, marca e obra editorial não são oferecidas sob licença de reutilização. O currículo público não contém contatos privados, clientes ou dados de processos. A implementação e a documentação contam com assistência de IA. Project data are synthetic; no private case data are included.
 
 English interface: [en.html](en.html). Professional profile: [LinkedIn](https://www.linkedin.com/in/rafaelvsmarques33/).
 
@@ -26,8 +26,6 @@ English interface: [en.html](en.html). Professional profile: [LinkedIn](https://
 - [Access Review Desk](labs/access-review-desk/) — revisão simulada de acesso.
 - [SLO Budget](labs/slo-budget/) — orçamento de erros.
 - [Data Quality Studio](labs/data-quality-studio/) — validação de registros.
-
-[Pesquisa de código aberto](OPEN_SOURCE_RADAR.md): candidatos para aprendizagem, não forks efetuados.
 
 - [Subnet Plan](labs/subnet-plan/) — planejamento IPv4.
 - [CSV Release Guard](labs/csv-release-guard/) — validação de exportações de dados.
@@ -46,12 +44,12 @@ Os três repositórios incluem FastAPI, interface web, testes e documentação; 
 - [Prompt Contract Lab](labs/prompt-contract-lab/) — testes determinísticos de contratos.
 - [RAG Chunk Planner](labs/rag-chunk-planner/) — planejamento de segmentos de texto.
 
-## Evolução V5
+## Segurança, suporte e governança
 - [Dependency Review Desk](labs/dependency-review-desk/) — versões e revisão de licenças fictícias.
 - [Capacity Planner](labs/capacity-planner/) — simulação de capacidade e backlog.
 - [Change Risk Register](labs/change-risk-register/) — revisão de mudanças e controles simulados.
 
-[Auditoria incremental](AUDITORIA_V5.md) · [Estudos históricos hospedados](historico/README.md), sem contagem duplicada.
+[Estudos históricos hospedados](historico/README.md)
 
 ## Interface React — desenvolvimento e manutenção
 
@@ -67,10 +65,6 @@ node --test site-model.test.mjs labs/*/*.test.mjs historico/service-desk/metrics
 
 `frontend/src/catalog.json` é gerado pelo catálogo Python; não editar manualmente. O bundle de produção em `frontend-dist/` é incluído no Pages. React/TypeScript são tecnologias de aprendizagem, não evidência de atuação profissional comercial. A interface mantém os 37 projetos, 14 demos e exercícios históricos, com dados sintéticos.
 
-## Evolução orientada por qualidade / Quality-led evolution
-
-O catálogo evolui por relevância técnica e evidências de aprendizado, sem meta de quantidade. Consulte o [checkpoint V6](EVOLUCAO_V6.md) com pesquisa, decisões, testes e próximos ciclos. / The portfolio prioritizes demonstrated quality and learning, rather than a numeric project target.
-
-## Atualização V12 — interface e avaliação
+## Interface e avaliação
 React 19.3.1, TypeScript 7.1.2, Vite 8.4.4 (Rolldown), Lucide e Simple Icons; dependências travadas em package-lock. Interface com ícones locais, grupos de competências por evidência, seis destaques de projetos, avaliação interativa de respostas simuladas e metadados bilíngues. Nenhum serviço de LLM é chamado pela página. Consulte [avaliação opcional local](tools/README.md) e seu escopo. 
 A ilustração de tecnologias `branding/stack.svg` usa ícones Simple Icons (CC0; marcas pertencem aos titulares) e composição original. Pode ser regenerada com `cd frontend && node make-branding.mjs`.
