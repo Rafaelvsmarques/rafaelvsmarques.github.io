@@ -8980,7 +8980,17 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		["A Era da IA: Machine Learning, LLMs, IA Generativa e Agentes", "The AI era: machine learning, LLMs, generative AI and agents"],
 		["O que são IAs Generativas", "What is generative AI?"],
 		["Técnicas de Engenharia de Prompts", "Prompt engineering techniques"],
-		["Algoritmos de Aprendizado de Máquina", "Machine learning algorithms"],
+		["Algoritmos e Aprendizado de Máquina", "Machine learning algorithms"],
+		["Aplicações Práticas da Inteligência Artificial", "Practical applications of artificial intelligence"],
+		["Ferramentas e Plataformas da Microsoft Essenciais para a Engenharia de Prompts", "Microsoft tools and platforms for prompt engineering"],
+		["Como Funcionam os Serviços de IA em Nuvem", "How cloud AI services work"],
+		["Conceitos de Visão Computacional", "Computer vision concepts"],
+		["Processamento de Linguagem Natural", "Natural language processing"],
+		["Introdução a Computação em Nuvem", "Introduction to cloud computing"],
+		["Tipos de Serviço de Nuvem", "Cloud service types"],
+		["Como a Computação em Nuvem Funciona", "How cloud computing works"],
+		["Configurando uma instância de Banco de Dados na Azure", "Configuring an Azure database instance"],
+		["Desafios de Código: Aperfeiçoe Sua Lógica e Pensamento Computacional", "Coding challenges: logic and computational thinking"],
 		["Formação de Peritos Judiciais", "Judicial expert training"],
 		["O Passo a Passo da Perícia Judicial", "Judicial expertise procedures"],
 		["Formação em Perícia Digital — Computação Forense", "Digital forensic examination"],
@@ -10922,7 +10932,7 @@ function En() {
 								/* @__PURE__ */ k.jsx("ul", { children: b.courses.map(([e, t]) => /* @__PURE__ */ k.jsx("li", { children: hn ? t : e }, e)) }),
 								/* @__PURE__ */ k.jsx("p", {
 									className: "note",
-									children: A("Cursos registrados; não equivalem a certificações profissionais verificadas individualmente.", "Recorded courses; not individually validated professional certifications.")
+									children: A("Cursos e atividades registrados, incluindo dez itens adicionais com conclusão comunicada pela DIO. Não equivalem a certificações profissionais independentes.", "Recorded learning and activities, including ten additional completions confirmed by DIO. They are not independent professional certifications.")
 								})
 							]
 						})

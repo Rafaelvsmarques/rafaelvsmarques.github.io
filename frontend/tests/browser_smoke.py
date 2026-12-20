@@ -34,6 +34,10 @@ with sync_playwright() as p:
         assert page.locator("#avaliacao-ia .eval-panes p[lang=en]").count() == 2
         assert page.locator("#avaliacao-ia pre[lang=en]").count() == 1
     assert_project_accessibility(page)
+    page.locator(".courses-details summary").click()
+    assert page.locator(".courses-details li").count() == len(catalog["courses"]) == 37
+    assert page.get_by_text("Processamento de Linguagem Natural", exact=True).is_visible()
+    page.locator(".courses-details summary").click()
     assert page.get_by_text("Sou formado em Análise e Desenvolvimento de Sistemas, com estudos de pós-graduação em Gestão e Governança de TI.", exact=False).is_visible()
     page.wait_for_function("() => { const image = document.querySelector('img[alt=\"Rafael Marques\"]'); return image && image.complete && image.naturalWidth > 0; }")
     assert page.locator(".project-grid .project-card").count()==9
@@ -90,6 +94,10 @@ with sync_playwright() as p:
     assert page.locator("html").get_attribute("lang")=="en"
     page.get_by_role("button",name=f"Show all {len(projects)} projects").click()
     assert_project_accessibility(page, en=True)
+    page.locator(".courses-details summary").click()
+    assert page.locator(".courses-details li").count() == len(catalog["courses"]) == 37
+    assert page.get_by_text("Natural language processing", exact=True).is_visible()
+    page.locator(".courses-details summary").click()
     assert page.get_by_text("I hold a degree in Systems Analysis and Development and pursue postgraduate studies in IT Management and Governance.", exact=False).is_visible()
     print("Accessibility: project-specific accessible link names and English fixture language in both locales passed.")
     assert not errors,errors

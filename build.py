@@ -77,7 +77,17 @@ courses=[
     ('A Era da IA: Machine Learning, LLMs, IA Generativa e Agentes', 'The AI era: machine learning, LLMs, generative AI and agents'),
     ('O que são IAs Generativas', 'What is generative AI?'),
     ('Técnicas de Engenharia de Prompts', 'Prompt engineering techniques'),
-    ('Algoritmos de Aprendizado de Máquina', 'Machine learning algorithms'),
+    ('Algoritmos e Aprendizado de Máquina', 'Machine learning algorithms'),
+    ("Aplicações Práticas da Inteligência Artificial", "Practical applications of artificial intelligence"),
+    ("Ferramentas e Plataformas da Microsoft Essenciais para a Engenharia de Prompts", "Microsoft tools and platforms for prompt engineering"),
+    ("Como Funcionam os Serviços de IA em Nuvem", "How cloud AI services work"),
+    ("Conceitos de Visão Computacional", "Computer vision concepts"),
+    ("Processamento de Linguagem Natural", "Natural language processing"),
+    ("Introdução a Computação em Nuvem", "Introduction to cloud computing"),
+    ("Tipos de Serviço de Nuvem", "Cloud service types"),
+    ("Como a Computação em Nuvem Funciona", "How cloud computing works"),
+    ("Configurando uma instância de Banco de Dados na Azure", "Configuring an Azure database instance"),
+    ("Desafios de Código: Aperfeiçoe Sua Lógica e Pensamento Computacional", "Coding challenges: logic and computational thinking"),
     ('Formação de Peritos Judiciais', 'Judicial expert training'),
     ('O Passo a Passo da Perícia Judicial', 'Judicial expertise procedures'),
     ('Formação em Perícia Digital — Computação Forense', 'Digital forensic examination'),
@@ -141,7 +151,7 @@ def render(key):
         cards.append(f'<article class="project" data-category="{category}" data-search="{escape(search_text,quote=True)}"><div class="project-top"><span class="type {category}">{tag}</span>'+ (f'<span class="featured">{c["feature"]}</span>' if slug in featured else '')+f'</div><h3>{name}</h3><p>{desc}</p><div class="stack">{escape(tech)}</div><a href="{source}">{c["view"]}<span aria-hidden="true"> ↗</span><span class="sr-only">: {name}</span></a>{demo}</article>')
     course_list="".join(f'<li>{escape(course[ix])}</li>' for course in courses)
     courses_title="Cursos e capacitações" if key=="pt" else "Courses and training"
-    courses_note="27 nomes distintos de cursos registrados no perfil e nos arquivos profissionais. Curso de IA em andamento descrito acima." if key=="pt" else "27 distinct course names from the professional profile and records. Ongoing AI course noted above."
+    courses_note="37 nomes distintos de cursos e atividades registrados; dez itens adicionais têm confirmação de conclusão pela DIO. A lista não equivale a 37 certificações profissionais independentes." if key=="pt" else "37 distinct learning and activity titles; ten additional items have completion confirmation from DIO. This is not a list of 37 independent professional certifications."
     labels=json.dumps({k:c[k] for k in ["resultOne","results","no","pass","fail","undefined"]},ensure_ascii=False).replace("</","<\\/")
     return f'''<!doctype html>
 <html lang="{c['lang']}" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
