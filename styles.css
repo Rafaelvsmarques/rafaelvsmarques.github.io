@@ -17,3 +17,16 @@
 /* Oculta controles que dependem da inicialização do JavaScript. */
 .controls[hidden],.theme[hidden],#lab-unavailable[hidden]{display:none}
 .form-grid input:disabled{opacity:.65;cursor:not-allowed}
+
+/* V14 static fallback maintains the same visual identity. */
+.hero{padding:40px;border-radius:24px;margin-block-start:22px;gap:30px;color:#f2f7ff;background:linear-gradient(90deg,#061322f5,#0a2435d9),url("assets/portfolio-cover.webp") center right/cover no-repeat,#0a1c2f}
+.hero-copy,.portrait-wrap{min-width:0}
+.hero .intro,.hero .eyebrow{color:#e0ebf7}
+.hero .primary{background:#83e5e9;color:#0b2537}
+.hero .secondary,.hero .hero-tags span,.hero .portrait-wrap{color:#f4f8ff;background:#17354d;border-color:#52758a}
+.hero .portrait-caption span{color:#dbe8f3}
+.hero a:focus-visible{outline-color:#83e5e9}
+.project{min-width:0;border-radius:16px}
+@media(max-width:820px){html{scroll-padding-top:155px}.header-inner{flex-wrap:wrap;gap:8px}.header-inner nav{order:3;flex:1 0 100%;flex-wrap:wrap;gap:6px 14px}.header-inner nav a{min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}.hero{padding:28px 24px}}
+@media(max-width:680px){.hero{padding:24px 18px;grid-template-columns:1fr;gap:22px}.hero h1{font-size:clamp(2rem,8vw,3rem)}.portrait-wrap{max-width:270px}}
+@media(max-width:380px){html{scroll-padding-top:190px}.hero{padding:20px 15px}.header-inner nav{gap:3px 12px}.header-inner nav a{font-size:.8rem}}
