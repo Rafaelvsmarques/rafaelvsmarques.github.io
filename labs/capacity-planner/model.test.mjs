@@ -12,3 +12,8 @@ test('conservação de chamados',()=>{
  const r=simulateCapacity(base);assert.equal(base.backlog+base.arrivals*base.days,r.timeline.reduce((s,x)=>s+x.completed,0)+r.finalBacklog);
 });
 test('dados inválidos são rejeitados',()=>{for(const patch of [{days:0},{agents:0},{hours:Infinity},{utilization:101},{arrivals:-1},{handlingMinutes:0},{backlog:1.2}])assert.throws(()=>simulateCapacity({...base,...patch}));});
+
+test('a finite but impractically small handling time cannot yield infinite capacity',()=>{
+ assert.throws(()=>simulateCapacity({...base,handlingMinutes:Number.MIN_VALUE}));
+ assert.throws(()=>simulateCapacity({...base,handlingMinutes:1e-20}));
+});

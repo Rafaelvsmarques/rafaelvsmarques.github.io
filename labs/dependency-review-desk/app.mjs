@@ -1,4 +1,4 @@
-import { reviewDependencies } from './model.mjs';
+import { reviewDependencies } from './model.mjs?v=9b0f0b271515';
 
 const form = document.querySelector('#form');
 const summary = document.querySelector('#summary');

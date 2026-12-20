@@ -13,3 +13,7 @@
 .project .demo-link{color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:7px 12px;text-decoration:none}
 .project .demo-link:hover{background:var(--surface2)}
 @media(max-width:620px){.portrait-wrap{max-width:320px;margin-inline:auto}.portrait{max-width:250px}}
+
+/* Oculta controles que dependem da inicialização do JavaScript. */
+.controls[hidden],.theme[hidden],#lab-unavailable[hidden]{display:none}
+.form-grid input:disabled{opacity:.65;cursor:not-allowed}

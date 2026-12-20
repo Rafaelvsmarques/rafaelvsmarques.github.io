@@ -1,4 +1,4 @@
-import { simulateCapacity } from './model.mjs';
+import { simulateCapacity } from './model.mjs?v=4aaef21eae71';
 
 const form = document.querySelector('#form');
 const summary = document.querySelector('#summary');
@@ -15,6 +15,9 @@ function render() {
     info.textContent = 'Capacidade diária estimada: ' + result.capacity + '. Variação do estoque: ' + result.change + '.';
     const wrapper = document.createElement('div');
     wrapper.className = 'table-wrap';
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute('role','region');
+    wrapper.setAttribute('aria-label','Tabela de capacidade por dia');
     const table = document.createElement('table');
     const head = table.createTHead().insertRow();
     for (const label of ['Dia','Entradas','Concluídos','Pendentes']) {

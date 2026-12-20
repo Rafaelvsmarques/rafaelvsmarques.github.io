@@ -24,8 +24,17 @@ export function planWorkflow(tasks) {
   for(const step of [...ordered].reverse()){
     const task=byId.get(step.id);
     const latestStart=latest.get(step.id)-task.duration;
-    step.critical=step.start===latestStart;
+    // As somas e subtrações de minutos fracionários podem deixar resíduos de arredondamento.
+    // A tolerância relativa à duração e ao número de etapas absorve apenas esse ruído.
+    const slack = Math.abs(step.start - latestStart);
+    step.critical = slack / duration <= 2 * Number.EPSILON * tasks.length;
     for(const parent of task.dependsOn)latest.set(parent,Math.min(latest.get(parent),latestStart));
   }
   return {duration,steps:ordered};
+}
+
+// A interface não precisa exibir os resíduos binários da aritmética de ponto flutuante.
+export function formatMinutes(value) {
+  const notation = value > 0 && value < 0.001 ? 'scientific' : 'standard';
+  return value.toLocaleString('pt-BR', {notation, maximumSignificantDigits: 12});
 }

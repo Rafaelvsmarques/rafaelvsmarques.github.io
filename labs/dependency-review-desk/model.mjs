@@ -1,6 +1,13 @@
 // Política fictícia: não substitui análise jurídica nem pesquisa de vulnerabilidades.
 const licensePolicy = new Set(['MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause']);
-const validName = /^[a-zA-Z0-9][a-zA-Z0-9@/._-]{0,119}$/;
+const validName = /^(?:[a-zA-Z0-9][a-zA-Z0-9@/._-]*|@[a-zA-Z0-9][a-zA-Z0-9._-]*\/[a-zA-Z0-9][a-zA-Z0-9._-]*)$/;
+const explicitVersion = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
+
+function isPinnedVersion(version) {
+  const parsed = explicitVersion.exec(version);
+  // Identificadores numéricos de pré-lançamento não aceitam zeros à esquerda.
+  return Boolean(parsed && !(parsed[1] ?? '').split('.').some(id => /^0\d+$/.test(id)));
+}
 
 export function reviewDependencies(packages) {
   if (!Array.isArray(packages) || !packages.length || packages.length > 300) {
@@ -9,7 +16,7 @@ export function reviewDependencies(packages) {
   const identities = new Set();
   const rows = packages.map(pkg => {
     if (!pkg || typeof pkg !== 'object' || Array.isArray(pkg) ||
-        typeof pkg.name !== 'string' || !validName.test(pkg.name) ||
+        typeof pkg.name !== 'string' || pkg.name.length > 120 || !validName.test(pkg.name) ||
         typeof pkg.version !== 'string' || pkg.version.length > 100 ||
         typeof pkg.license !== 'string' || pkg.license.length > 100 ||
         typeof pkg.direct !== 'boolean') {
@@ -20,7 +27,7 @@ export function reviewDependencies(packages) {
     identities.add(qualified);
     const issues = [];
     // Restringir o exemplo a uma versão semver explícita, sem curingas ou intervalos.
-    if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[A-Za-z0-9.-]+)?(?:\+[A-Za-z0-9.-]+)?$/.test(pkg.version)) {
+    if (!isPinnedVersion(pkg.version)) {
       issues.push('Versão não fixada no formato aceito pelo laboratório');
     }
     if (!licensePolicy.has(pkg.license)) issues.push('Licença requer revisão manual');

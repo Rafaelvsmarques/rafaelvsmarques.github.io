@@ -41,6 +41,33 @@ class StaticFallbackRegression(unittest.TestCase):
                     demo = html.split(f'class="demo-link" href="labs/{slug}/"', 1)[1].split("</a>", 1)[0]
                     self.assertIn(f'<span class="sr-only">: {name}</span>', demo)
 
+class FallbackControlsRegression(unittest.TestCase):
+    def test_search_index_is_bilingual(self):
+        import re
+        from html import unescape
+        for key in ("pt", "en"):
+            html = build.render(key)
+            attrs = re.findall(r'data-search="([^"]+)"', html)
+            search_text = next(unescape(x) for x in attrs if "SupportOps AI" in x)
+            self.assertIn("Triagem de chamados", search_text)
+            self.assertIn("Ticket triage", search_text)
+
+    def test_money_inputs_allow_centavos_and_counts_are_integer(self):
+        import re
+        for key in ("pt", "en"):
+            html = build.render(key)
+            for name, step in (("spend", "0.01"), ("revenue", "0.01"), ("clicks", "1"), ("sales", "1")):
+                tag = re.search(r'<input[^>]+id="'+name+r'"[^>]+>', html).group(0)
+                self.assertIn(f'step="{step}"', tag)
+                self.assertIn('disabled', tag)
+
+    def test_inert_controls_stay_hidden_without_javascript(self):
+        for key in ("pt", "en"):
+            html = build.render(key)
+            self.assertIn('id="project-controls" hidden', html)
+            self.assertIn('id="lab-unavailable"', html)
+            self.assertRegex(html,r'id="theme"[^>]+hidden')
+
 
 if __name__ == "__main__":
     unittest.main()

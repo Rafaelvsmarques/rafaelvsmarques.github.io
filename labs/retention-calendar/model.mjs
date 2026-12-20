@@ -14,10 +14,10 @@ export function assessRetention(records, reference) {
   if (!Array.isArray(records) || records.length > 500) throw new Error('Use uma lista com até 500 registros.');
   const ids = new Set();
   return records.map(row => {
-    if (!row || typeof row !== 'object' || !/^R-[0-9]{1,8}$/.test(row.id)) throw new Error('Identificador deve seguir R-123.');
+    if (!row || typeof row !== 'object' || typeof row.id !== 'string' || !/^R-[0-9]{1,8}$/.test(row.id)) throw new Error('Identificador deve seguir R-123.');
     if (ids.has(row.id)) throw new Error('Identificador duplicado: ' + row.id);
     ids.add(row.id);
-    if (!Object.hasOwn(policies, row.type) || typeof row.hold !== 'boolean') throw new Error('Tipo ou bloqueio inválido: ' + row.id);
+    if (typeof row.type !== 'string' || !Object.hasOwn(policies, row.type) || typeof row.hold !== 'boolean') throw new Error('Tipo ou bloqueio inválido: ' + row.id);
     const closed = parseDate(row.closed);
     if (closed > today) throw new Error('Encerramento no futuro: ' + row.id);
     const due = closed + policies[row.type] * DAY;

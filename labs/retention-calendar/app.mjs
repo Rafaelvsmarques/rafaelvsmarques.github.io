@@ -1,4 +1,4 @@
-import { assessRetention } from './model.mjs';
+import { assessRetention } from './model.mjs?v=43b7f3d2fe64';
 const form = document.querySelector('#form');
 const summary = document.querySelector('#summary');
 const body = document.querySelector('#rows');

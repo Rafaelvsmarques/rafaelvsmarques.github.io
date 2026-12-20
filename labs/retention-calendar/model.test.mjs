@@ -20,3 +20,8 @@ test('rejects inherited policy names and invalid hold flag', () => {
   assert.throws(() => assessRetention([{ ...sample, hold: 'false' }], '2024-04-01'));
 });
 test('duplicates rejected', () => assert.throws(() => assessRetention([sample, sample], '2024-04-01')));
+
+test('array IDs and record types cannot be coerced into permitted strings', () => {
+  assert.throws(() => assessRetention([{ ...sample, id: ['R-1'] }], '2024-04-01'));
+  assert.throws(() => assessRetention([{ ...sample, type: ['ticket'] }], '2024-04-01'));
+});
