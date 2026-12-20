@@ -22,10 +22,24 @@ with sync_playwright() as p:
     page.on("pageerror",lambda err:errors.append(str(err)))
     page.goto(url)
     page.get_by_role("heading",name="Olá, eu sou Rafael. TI, IA e automação.").wait_for()
+    def assert_project_accessibility(page, en=False):
+        code = "Code & docs" if en else "Código e documentação"
+        demo = "Open demo" if en else "Abrir demo"
+        for card in page.locator(".project-card").all():
+            name = card.get_by_role("heading").inner_text()
+            assert card.get_by_role("link", name=f"{code}: {name}", exact=True).count() == 1, name
+            demo_link = card.locator(".card-actions a").nth(1)
+            if demo_link.count():
+                assert card.get_by_role("link", name=f"{demo}: {name}", exact=True).count() == 1, name
+        assert page.locator("#avaliacao-ia .eval-panes p[lang=en]").count() == 2
+        assert page.locator("#avaliacao-ia pre[lang=en]").count() == 1
+    assert_project_accessibility(page)
+    assert page.get_by_text("Sou formado em Análise e Desenvolvimento de Sistemas, com estudos de pós-graduação em Gestão e Governança de TI.", exact=False).is_visible()
     page.wait_for_function("() => { const image = document.querySelector('img[alt=\"Rafael Marques\"]'); return image && image.complete && image.naturalWidth > 0; }")
     assert page.locator(".project-grid .project-card").count()==9
     page.get_by_role("button",name=f"Ver os {len(projects)} projetos").click()
     assert page.locator(".project-grid .project-card").count()==len(projects)
+    assert_project_accessibility(page)
     page.locator("#search").fill("SupportOps")
     assert page.locator(".project-grid .project-card").count()==1
     page.get_by_role("button",name="Segurança e forense").click()
@@ -74,6 +88,10 @@ with sync_playwright() as p:
     page.locator("a.language").click()
     page.get_by_role("heading",name="Hi, I’m Rafael. IT, AI and automation.").wait_for()
     assert page.locator("html").get_attribute("lang")=="en"
+    page.get_by_role("button",name=f"Show all {len(projects)} projects").click()
+    assert_project_accessibility(page, en=True)
+    assert page.get_by_text("I hold a degree in Systems Analysis and Development and pursue postgraduate studies in IT Management and Governance.", exact=False).is_visible()
+    print("Accessibility: project-specific accessible link names and English fixture language in both locales passed.")
     assert not errors,errors
     print("Desktop: search, expand, category, empty state, triage, theme, English, image, no page error, no overflow passed.")
     mobile=browser.new_page(viewport={"width":390,"height":844},device_scale_factor=1,is_mobile=True,has_touch=True)

@@ -10320,13 +10320,13 @@ function dn({ en: e }) {
 				children: [
 					/* @__PURE__ */ k.jsxs("div", { children: [
 						/* @__PURE__ */ k.jsx("h3", { children: t("Pergunta e fonte (exercício em inglês)", "Question and source") }),
-						/* @__PURE__ */ k.jsx("p", { children: i.question }),
+						/* @__PURE__ */ k.jsx("p", { lang: "en", children: i.question }),
 						/* @__PURE__ */ k.jsxs("div", {
 							className: "source-box",
-							children: [/* @__PURE__ */ k.jsx("strong", { children: i.evidence[0].id }), /* @__PURE__ */ k.jsx("p", { children: i.evidence[0].text })]
+							children: [/* @__PURE__ */ k.jsx("strong", { children: i.evidence[0].id }), /* @__PURE__ */ k.jsx("p", { lang: "en", children: i.evidence[0].text })]
 						})
 					] }),
-					/* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsx("h3", { children: t("Contrato de resposta", "Response contract") }), /* @__PURE__ */ k.jsx("pre", { children: JSON.stringify(s, null, 2) })] }),
+					/* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsx("h3", { children: t("Contrato de resposta", "Response contract") }), /* @__PURE__ */ k.jsx("pre", { lang: "en", children: JSON.stringify(s, null, 2) })] }),
 					/* @__PURE__ */ k.jsxs("div", {
 						className: "eval-result " + (c.pass ? "pass" : "fail"),
 						role: "status",
@@ -10429,6 +10429,7 @@ function Sn({ project: e, featured: t = !1 }) {
 					href: e.source,
 					target: "_blank",
 					rel: "noreferrer",
+					"aria-label": A("Código e documentação", "Code & docs") + ": " + e.name,
 					children: [
 						A("Código e documentação", "Code & docs"),
 						" ",
@@ -10442,6 +10443,7 @@ function Sn({ project: e, featured: t = !1 }) {
 					]
 				}), e.demo && /* @__PURE__ */ k.jsxs("a", {
 					href: e.demo,
+					"aria-label": A("Abrir demo", "Open demo") + ": " + e.name,
 					children: [
 						A("Abrir demo", "Open demo"),
 						" ",
@@ -10881,7 +10883,7 @@ function En() {
 								"aria-hidden": "true"
 							}),
 							/* @__PURE__ */ k.jsx("h3", { children: A("Formação e interesses", "Education and interests") }),
-							/* @__PURE__ */ k.jsx("p", { children: A("Sou formado em Análise e Desenvolvimento de Sistemas, com MBA em Gestão e Governança de TI. Busco oportunidades em desenvolvimento, IA aplicada e automação.", "I hold a degree in Systems Analysis and Development and an MBA in IT Management and Governance. I am looking for roles in software development, applied AI and automation.") }),
+							/* @__PURE__ */ k.jsx("p", { children: A("Sou formado em Análise e Desenvolvimento de Sistemas, com estudos de pós-graduação em Gestão e Governança de TI. Busco oportunidades em desenvolvimento, IA aplicada e automação.", "I hold a degree in Systems Analysis and Development and pursue postgraduate studies in IT Management and Governance. I am looking for roles in software development, applied AI and automation.") }),
 							/* @__PURE__ */ k.jsxs("a", {
 								className: "text-link",
 								href: "#avaliacao-ia",
