@@ -30,3 +30,13 @@
 @media(max-width:820px){html{scroll-padding-top:155px}.header-inner{flex-wrap:wrap;gap:8px}.header-inner nav{order:3;flex:1 0 100%;flex-wrap:wrap;gap:6px 14px}.header-inner nav a{min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}.hero{padding:28px 24px}}
 @media(max-width:680px){.hero{padding:24px 18px;grid-template-columns:1fr;gap:22px}.hero h1{font-size:clamp(2rem,8vw,3rem)}.portrait-wrap{max-width:270px}}
 @media(max-width:380px){html{scroll-padding-top:190px}.hero{padding:20px 15px}.header-inner nav{gap:3px 12px}.header-inner nav a{font-size:.8rem}}
+
+
+/* V14.1 — matching colors for the progressive-enhancement fallback. */
+:root{--bg:#101f2b;--surface:#172d3a;--surface2:#203c48;--line:#35515c;--text:#e7f1f3;--muted:#b6cbd1;--accent:#86dacb;--accent-ink:#102d32;--header:#101f2bf2;--page-glow:#183c46;--control-line:#718f99;--shadow:0 12px 32px #07121936}
+[data-theme=light]{--bg:#edf4f5;--surface:#f9fcfc;--surface2:#e6eff0;--line:#cfdee1;--text:#173443;--muted:#44616d;--accent:#086b68;--accent-ink:#fff;--header:#edf4f5f2;--page-glow:#d9eae9;--control-line:#718c95;--shadow:0 12px 32px #173c4810}
+body{background:radial-gradient(ellipse 80% 44rem at 80% 0,var(--page-glow),transparent 100%),var(--bg)}
+.project,.panel,.portrait-wrap{background:var(--surface);box-shadow:var(--shadow)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+:is(input,select,button,.secondary,.language){border-color:var(--control-line)}
+@media(prefers-reduced-motion:no-preference){:is(.primary,.secondary,.filter,.theme){transition:background-color .18s ease,color .18s ease,border-color .18s ease}}
