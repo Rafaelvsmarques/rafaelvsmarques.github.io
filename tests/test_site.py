@@ -76,5 +76,8 @@ class SiteTests(unittest.TestCase):
                     self.assertTrue((base / url.path).exists(), ref)
 
     def test_public_asset_list(self):
-        self.assertEqual({p.name for p in (ROOT/"assets").iterdir()},{"logo.webp","rafael.webp","farol.webp","Curriculo_Publico_Rafael_Marques.pdf"})
+        self.assertEqual({p.name for p in (ROOT/"assets").iterdir()},{"logo.webp","rafael.webp","farol.webp","Curriculo_Publico_Rafael_Marques.pdf","previews","portfolio-social.jpg"})
+        # V14 previews were captured from real, synthetic-data labs.
+        for slug in ("model-router-lab","prompt-contract-lab","rag-chunk-planner"):
+            self.assertGreater((ROOT/"assets"/"previews"/(slug+".jpg")).stat().st_size,0)
 if __name__=="__main__":unittest.main()

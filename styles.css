@@ -17,3 +17,6 @@
 /* Oculta controles que dependem da inicialização do JavaScript. */
 .controls[hidden],.theme[hidden],#lab-unavailable[hidden]{display:none}
 .form-grid input:disabled{opacity:.65;cursor:not-allowed}
+
+/* V14: fallback portrait no longer dominates the page. */
+.portrait-wrap{max-width:240px;justify-self:center}.portrait{width:128px;height:128px;object-fit:cover;border-radius:50%;display:block;margin:0 auto}.portrait-caption{text-align:center}@media(max-width:660px){.portrait-wrap{max-width:100%;display:flex;gap:14px;align-items:center}.portrait{width:64px;height:64px;margin:0}.portrait-caption{text-align:left}}

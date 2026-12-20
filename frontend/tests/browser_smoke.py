@@ -21,7 +21,7 @@ with sync_playwright() as p:
     errors=[]
     page.on("pageerror",lambda err:errors.append(str(err)))
     page.goto(url)
-    page.get_by_role("heading",name="Olá, eu sou Rafael. TI, IA e automação.").wait_for()
+    page.get_by_role("heading",name="Experiência em TI. Próximo passo: IA aplicada.").wait_for()
     page.wait_for_function("() => { const image = document.querySelector('img[alt=\"Rafael Marques\"]'); return image && image.complete && image.naturalWidth > 0; }")
     assert page.locator(".project-grid .project-card").count()==9
     page.get_by_role("button",name=f"Ver os {len(projects)} projetos").click()
@@ -49,13 +49,13 @@ with sync_playwright() as p:
     page.evaluate("window.scrollTo(0,0)")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator("a.language").click()
-    page.get_by_role("heading",name="Hi, I’m Rafael. IT, AI and automation.").wait_for()
+    page.get_by_role("heading",name="IT experience. Next step: applied AI.").wait_for()
     assert page.locator("html").get_attribute("lang")=="en"
     assert not errors,errors
     print("Desktop: search, expand, category, empty state, triage, theme, English, image, no page error, no overflow passed.")
     mobile=browser.new_page(viewport={"width":390,"height":844},device_scale_factor=1,is_mobile=True,has_touch=True)
     mobile.goto(url)
-    mobile.get_by_role("heading",name="Olá, eu sou Rafael. TI, IA e automação.").wait_for()
+    mobile.get_by_role("heading",name="Experiência em TI. Próximo passo: IA aplicada.").wait_for()
     assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
     mobile.get_by_role("button",name="IA e automação").click()
     assert mobile.locator(".project-grid .project-card").count()==sum(p["category"] == "ai" for p in projects)
@@ -83,5 +83,21 @@ with sync_playwright() as p:
         assert not lab_errors, (project["slug"], lab_errors)
         lab.remove_listener("pageerror", on_error)
     print(f"{len(demos)} web labs loaded successfully.")
+    for width in (320, 375, 390, 768, 1024, 1440):
+        for route in ("", "en.html"):
+            responsive = browser.new_page(viewport={"width": width, "height": 900})
+            responsive.goto(url + route)
+            responsive.locator("#react-root main").wait_for()
+            assert responsive.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, route)
+            assert responsive.locator(".identity img").evaluate("(el) => el.getBoundingClientRect().width <= 80")
+            assert responsive.locator(".preview-link img").count() == 3
+            responsive.get_by_role("button", name="Toggle theme" if route else "Alternar tema").click()
+            assert responsive.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, route, "dark")
+            for image in responsive.locator(".preview-link img").all():
+                image.scroll_into_view_if_needed()
+                image.evaluate("(el) => el.decode()")
+                assert image.evaluate("(el) => el.complete && el.naturalWidth > 0")
+            responsive.close()
+    print("Responsive: 6 viewport widths, PT/EN, both themes, preview images and compact portrait.")
     browser.close()
 srv.shutdown()
