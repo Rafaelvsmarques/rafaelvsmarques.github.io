@@ -133,6 +133,16 @@
   ],
   "projects": [
     {
+      "slug": "trilha-mg",
+      "name": "Trilha MG",
+      "category": "ai",
+      "pt": "Quando um chamado precisa de revisão humana? Teste a triagem, confira os custos e acompanhe cada decisão.",
+      "en": "See when a request needs human review, check costs and trace each decision.",
+      "stack": "Python · FastAPI · SQLite",
+      "source": "https://github.com/Rafaelvsmarques/trilha-mg",
+      "demo": null
+    },
+    {
       "slug": "supportops-ai",
       "name": "SupportOps AI",
       "category": "ai",

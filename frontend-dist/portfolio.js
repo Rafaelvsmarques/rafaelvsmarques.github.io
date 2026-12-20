@@ -847,15 +847,15 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function rt(e) {
 		return { current: e };
 	}
-	function T(e) {
+	function it(e) {
 		0 > nt || (e.current = tt[nt], tt[nt] = null, nt--);
 	}
-	function E(e, t) {
+	function T(e, t) {
 		nt++, tt[nt] = e.current, e.current = t;
 	}
-	var it = rt(null), at = rt(null), ot = rt(null), D = rt(null);
-	function st(e, t) {
-		switch (E(ot, t), E(at, e), E(it, null), t.nodeType) {
+	var at = rt(null), ot = rt(null), st = rt(null), ct = rt(null);
+	function lt(e, t) {
+		switch (T(st, t), T(ot, e), T(at, null), t.nodeType) {
 			case 9:
 			case 11:
 				e = (e = t.documentElement) && (e = e.namespaceURI) ? ib(e) : 0;
@@ -871,34 +871,34 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				default: e = 0;
 			}
 		}
-		T(it), E(it, e);
+		it(at), T(at, e);
 	}
-	function O() {
-		T(it), T(at), T(ot);
+	function ut() {
+		it(at), it(ot), it(st);
 	}
-	function ct(e) {
+	function dt(e) {
 		var t = e.memoizedState;
-		t !== null && (_5._currentValue = t.memoizedState, E(D, e)), t = it.current;
+		t !== null && (_5._currentValue = t.memoizedState, T(ct, e)), t = at.current;
 		var n = ab(t, e.type);
-		t !== n && (E(at, e), E(it, n));
+		t !== n && (T(ot, e), T(at, n));
 	}
-	function lt(e) {
-		at.current === e && (T(it), T(at)), D.current === e && (T(D), _5._currentValue = et);
-	}
-	var ut, dt;
 	function ft(e) {
-		if (ut === void 0) try {
+		ot.current === e && (it(at), it(ot)), ct.current === e && (it(ct), _5._currentValue = et);
+	}
+	var pt, E;
+	function D(e) {
+		if (pt === void 0) try {
 			throw Error();
 		} catch (e) {
 			var t = e.stack.trim().match(/\n( *(at )?)/);
-			ut = t && t[1] || "", dt = -1 < e.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < e.stack.indexOf("@") ? "@unknown:0:0" : "";
+			pt = t && t[1] || "", E = -1 < e.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < e.stack.indexOf("@") ? "@unknown:0:0" : "";
 		}
-		return "\n" + ut + e + dt;
+		return "\n" + pt + e + E;
 	}
-	var pt = !1;
+	var O = !1;
 	function mt(e, t) {
-		if (!e || pt) return "";
-		pt = !0;
+		if (!e || O) return "";
+		O = !0;
 		var n = Error.prepareStackTrace;
 		Error.prepareStackTrace = void 0;
 		try {
@@ -969,24 +969,24 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				}
 			}
 		} finally {
-			pt = !1, Error.prepareStackTrace = n;
+			O = !1, Error.prepareStackTrace = n;
 		}
-		return (n = e ? e.displayName || e.name : "") ? ft(n) : "";
+		return (n = e ? e.displayName || e.name : "") ? D(n) : "";
 	}
 	function ht(e, t) {
 		switch (e.tag) {
 			case 26:
 			case 27:
-			case 5: return ft(e.type);
-			case 16: return ft("Lazy");
-			case 13: return e.child !== t && t !== null ? ft("Suspense Fallback") : ft("Suspense");
-			case 19: return ft("SuspenseList");
+			case 5: return D(e.type);
+			case 16: return D("Lazy");
+			case 13: return e.child !== t && t !== null ? D("Suspense Fallback") : D("Suspense");
+			case 19: return D("SuspenseList");
 			case 0:
 			case 15: return mt(e.type, !1);
 			case 11: return mt(e.type.render, !1);
 			case 1: return mt(e.type, !0);
-			case 31: return ft("Activity");
-			case 30: return ft("ViewTransition");
+			case 31: return D("Activity");
+			case 30: return D("ViewTransition");
 			default: return "";
 		}
 	}
@@ -1001,16 +1001,16 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			return "\nError generating stack: " + e.message + "\n" + e.stack;
 		}
 	}
-	var _t = Object.prototype.hasOwnProperty, vt = t.unstable_scheduleCallback, yt = t.unstable_cancelCallback, bt = t.unstable_shouldYield, xt = t.unstable_requestPaint, St = t.unstable_now, Ct = t.unstable_getCurrentPriorityLevel, wt = t.unstable_ImmediatePriority, k = t.unstable_UserBlockingPriority, Tt = t.unstable_NormalPriority, Et = t.unstable_LowPriority, en = t.unstable_IdlePriority, tn = t.log, nn = t.unstable_setDisableYieldValue, rn = null, an = null;
+	var _t = Object.prototype.hasOwnProperty, vt = t.unstable_scheduleCallback, yt = t.unstable_cancelCallback, bt = t.unstable_shouldYield, xt = t.unstable_requestPaint, St = t.unstable_now, Ct = t.unstable_getCurrentPriorityLevel, wt = t.unstable_ImmediatePriority, Tt = t.unstable_UserBlockingPriority, Et = t.unstable_NormalPriority, en = t.unstable_LowPriority, tn = t.unstable_IdlePriority, nn = t.log, rn = t.unstable_setDisableYieldValue, k = null, an = null;
 	function on(e) {
-		if (typeof tn == "function" && nn(e), an && typeof an.setStrictMode == "function") try {
-			an.setStrictMode(rn, e);
+		if (typeof nn == "function" && rn(e), an && typeof an.setStrictMode == "function") try {
+			an.setStrictMode(k, e);
 		} catch {}
 	}
 	var sn = Math.clz32 ? Math.clz32 : function(e) {
 		return (e >>>= 0) == 0 ? 32 : 31 - (cn(e) / ln | 0) | 0;
-	}, cn = Math.log, ln = Math.LN2, A = 256, un = 262144, dn = 4194304;
-	function fn(e) {
+	}, cn = Math.log, ln = Math.LN2, un = 256, dn = 262144, fn = 4194304;
+	function pn(e) {
 		var t = e & 42;
 		if (t !== 0) return t;
 		switch (e & -e) {
@@ -1048,18 +1048,18 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			default: return e;
 		}
 	}
-	function pn(e, t, n) {
+	function mn(e, t, n) {
 		var r = e.pendingLanes;
 		if (r === 0) return 0;
 		var i = 0, a = e.suspendedLanes, o = e.pingedLanes;
 		e = e.warmLanes;
 		var s = r & 0x7ffffff;
-		return s === 0 ? (s = r & ~a) === 0 ? o === 0 ? n || (n = r & ~e) !== 0 && (i = fn(n)) : i = fn(o) : i = fn(s) : (r = s & ~a) === 0 ? (o &= s) === 0 ? n || (n = s & ~e) !== 0 && (i = fn(n)) : i = fn(o) : i = fn(r), i === 0 ? 0 : t !== 0 && t !== i && (t & a) === 0 && (a = i & -i, n = t & -t, a >= n || a === 32 && n & 4194048) ? t : i;
-	}
-	function mn(e, t) {
-		return (e.pendingLanes & ~(e.suspendedLanes & ~e.pingedLanes) & t) === 0;
+		return s === 0 ? (s = r & ~a) === 0 ? o === 0 ? n || (n = r & ~e) !== 0 && (i = pn(n)) : i = pn(o) : i = pn(s) : (r = s & ~a) === 0 ? (o &= s) === 0 ? n || (n = s & ~e) !== 0 && (i = pn(n)) : i = pn(o) : i = pn(r), i === 0 ? 0 : t !== 0 && t !== i && (t & a) === 0 && (a = i & -i, n = t & -t, a >= n || a === 32 && n & 4194048) ? t : i;
 	}
 	function hn(e, t) {
+		return (e.pendingLanes & ~(e.suspendedLanes & ~e.pingedLanes) & t) === 0;
+	}
+	function A(e, t) {
 		t & 8 && (t |= t & 32);
 		var n = e.entangledLanes;
 		if (n !== 0) for (e = e.entanglements, n &= t; 0 < n;) {
@@ -1096,8 +1096,8 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 	}
 	function _n() {
-		var e = dn;
-		return !((dn <<= 1) & 62914560) && (dn = 4194304), e;
+		var e = fn;
+		return !((fn <<= 1) & 62914560) && (fn = 4194304), e;
 	}
 	function vn(e) {
 		for (var t = [], n = 0; 31 > n; n++) t.push(e);
@@ -2140,7 +2140,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function hl(e, t, n, r, a, o) {
 		var s = 0;
 		if (typeof (r = e) == "function") fl(r) && (s = 1);
-		else if (typeof r == "string") s = r5(e, n, it.current) ? 26 : e === "html" || e === "head" || e === "body" ? 27 : 5;
+		else if (typeof r == "string") s = r5(e, n, at.current) ? 26 : e === "html" || e === "head" || e === "body" ? 27 : 5;
 		else e: switch (r) {
 			case _e: return e = dl(31, n, t, a), e.elementType = _e, e.lanes = o, e;
 			case se: return gl(n.children, a, o, t);
@@ -2317,10 +2317,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	var bu = rt(null), xu = null, Su = null;
 	function Cu(e, t, n) {
-		E(bu, t._currentValue), t._currentValue = n;
+		T(bu, t._currentValue), t._currentValue = n;
 	}
 	function wu(e) {
-		e._currentValue = bu.current, T(bu);
+		e._currentValue = bu.current, it(bu);
 	}
 	function Tu(e, t, n) {
 		for (; e !== null;) {
@@ -2378,7 +2378,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					var c = a.type;
 					bs(a.pendingProps.value, s.value) || (e === null ? e = [c] : e.push(c));
 				}
-			} else if (a === D.current) {
+			} else if (a === ct.current) {
 				if ((s = a.alternate) === null) throw Error(i(387));
 				s.memoizedState.memoizedState !== a.memoizedState.memoizedState && (e === null ? e = [_5] : e.push(_5));
 			}
@@ -2517,7 +2517,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return e === null ? G.pooledCache : e;
 	}
 	function Cd(e, t) {
-		t === null ? E(xd, xd.current) : E(xd, t.pool);
+		t === null ? T(xd, xd.current) : T(xd, t.pool);
 	}
 	function wd() {
 		var e = Sd();
@@ -2925,37 +2925,37 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	var np = rt(null), rp = rt(0);
 	function ip(e, t) {
-		e = r2, E(rp, e), E(np, t), r2 = e | t.baseLanes;
+		e = r2, T(rp, e), T(np, t), r2 = e | t.baseLanes;
 	}
 	function ap() {
-		E(rp, r2), E(np, np.current);
+		T(rp, r2), T(np, np.current);
 	}
 	function op() {
-		r2 = rp.current, T(np), T(rp);
+		r2 = rp.current, it(np), it(rp);
 	}
 	var sp = rt(null), cp = null;
 	function lp(e) {
 		var t = e.alternate;
-		E(mp, mp.current & 1), E(sp, e), cp === null && (t === null || np.current !== null || t.memoizedState !== null) && (cp = e);
+		T(mp, mp.current & 1), T(sp, e), cp === null && (t === null || np.current !== null || t.memoizedState !== null) && (cp = e);
 	}
 	function up(e) {
-		E(mp, mp.current), E(sp, e), cp === null && (cp = e);
+		T(mp, mp.current), T(sp, e), cp === null && (cp = e);
 	}
 	function dp(e) {
-		e.tag === 22 ? (E(mp, mp.current), E(sp, e), cp === null && (cp = e)) : fp();
+		e.tag === 22 ? (T(mp, mp.current), T(sp, e), cp === null && (cp = e)) : fp();
 	}
 	function fp() {
-		E(mp, mp.current), E(sp, sp.current);
+		T(mp, mp.current), T(sp, sp.current);
 	}
 	function pp(e) {
-		T(sp), cp === e && (cp = null), T(mp);
+		it(sp), cp === e && (cp = null), it(mp);
 	}
 	var mp = rt(0);
 	function hp(e, t) {
-		E(sp, sp.current), E(mp, t);
+		T(sp, sp.current), T(mp, t);
 	}
 	function gp(e) {
-		T(mp), T(sp), cp === e && (cp = null);
+		it(mp), it(sp), cp === e && (cp = null);
 	}
 	function _p(e) {
 		for (var t = e; t !== null;) {
@@ -4306,14 +4306,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function d1(e, t, n) {
 		switch (t.tag) {
 			case 3:
-				st(t, t.stateNode.containerInfo), Cu(t, P, e.memoizedState.cache), _u();
+				lt(t, t.stateNode.containerInfo), Cu(t, P, e.memoizedState.cache), _u();
 				break;
 			case 27:
 			case 5:
-				ct(t);
+				dt(t);
 				break;
 			case 4:
-				st(t, t.stateNode.containerInfo);
+				lt(t, t.stateNode.containerInfo);
 				break;
 			case 10:
 				Cu(t, t.type, t.memoizedProps.value);
@@ -4381,7 +4381,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			case 1: return r = t.type, a = Cg(r, t.pendingProps), b_(e, t, r, a, n);
 			case 3:
 				e: {
-					if (st(t, t.stateNode.containerInfo), e === null) throw Error(i(387));
+					if (lt(t, t.stateNode.containerInfo), e === null) throw Error(i(387));
 					r = t.pendingProps;
 					var o = t.memoizedState;
 					a = o.element, yf(e, t), Ef(t, r, null, n);
@@ -4410,12 +4410,12 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					t = t.child;
 				}
 				return t;
-			case 26: return __(e, t), e === null ? (n = gx(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : N || (t.stateNode = ob(t.type, t.pendingProps, ot.current, t)) : t.memoizedState = gx(t.type, e.memoizedProps, t.pendingProps, e.memoizedState), null;
-			case 27: return ct(t), e === null && N && (r = t.stateNode = sx(t.type, t.pendingProps, ot.current), lu = t, du = !0, a = M, hb(t.type) ? (rx = a, M = nx(r.firstChild)) : M = a), s_(e, t, t.pendingProps.children, n), __(e, t), e === null && (t.flags |= 4194304), t.child;
-			case 5: return e === null && N && ((a = r = M) && ((r = C8(r, t.type, t.pendingProps, du)) === null ? a = !1 : (t.stateNode = r, lu = t, M = nx(r.firstChild), du = !1, a = !0)), a || pu(t)), ct(t), a = t.type, o = t.pendingProps, s = e === null ? null : e.memoizedProps, r = o.children, sb(a, o) ? r = null : s !== null && sb(a, s) && (t.flags |= 32), t.memoizedState !== null && (a = em(e, t, rm, null, null, n), _5._currentValue = a), __(e, t), s_(e, t, r, n), t.child;
+			case 26: return __(e, t), e === null ? (n = gx(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : N || (t.stateNode = ob(t.type, t.pendingProps, st.current, t)) : t.memoizedState = gx(t.type, e.memoizedProps, t.pendingProps, e.memoizedState), null;
+			case 27: return dt(t), e === null && N && (r = t.stateNode = sx(t.type, t.pendingProps, st.current), lu = t, du = !0, a = M, hb(t.type) ? (rx = a, M = nx(r.firstChild)) : M = a), s_(e, t, t.pendingProps.children, n), __(e, t), e === null && (t.flags |= 4194304), t.child;
+			case 5: return e === null && N && ((a = r = M) && ((r = C8(r, t.type, t.pendingProps, du)) === null ? a = !1 : (t.stateNode = r, lu = t, M = nx(r.firstChild), du = !1, a = !0)), a || pu(t)), dt(t), a = t.type, o = t.pendingProps, s = e === null ? null : e.memoizedProps, r = o.children, sb(a, o) ? r = null : s !== null && sb(a, s) && (t.flags |= 32), t.memoizedState !== null && (a = em(e, t, rm, null, null, n), _5._currentValue = a), __(e, t), s_(e, t, r, n), t.child;
 			case 6: return e === null && N && ((e = n = M) && ((n = w8(n, t.pendingProps, du)) === null ? e = !1 : (t.stateNode = n, lu = t, M = null, e = !0)), e || pu(t)), null;
 			case 13: return T_(e, t, n);
-			case 4: return st(t, t.stateNode.containerInfo), r = t.pendingProps, e === null ? t.child = hf(t, null, r, n) : s_(e, t, r, n), t.child;
+			case 4: return lt(t, t.stateNode.containerInfo), r = t.pendingProps, e === null ? t.child = hf(t, null, r, n) : s_(e, t, r, n), t.child;
 			case 11: return c_(e, t, t.type, t.pendingProps, n);
 			case 7: return r = t.pendingProps, __(e, t), s_(e, t, r, n), t.child;
 			case 8:
@@ -4498,30 +4498,30 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			case 9:
 			case 14:
 			case 1: return V(t), null;
-			case 3: return n = t.stateNode, r = null, e !== null && (r = e.memoizedState.cache), t.memoizedState.cache !== r && (t.flags |= 2048), wu(P), O(), n.pendingContext && (n.context = n.pendingContext, n.pendingContext = null), (e === null || e.child === null) && (gu(t) ? p1(t) : e === null || e.memoizedState.isDehydrated && !(t.flags & 256) || (t.flags |= 1024, vu())), V(t), null;
+			case 3: return n = t.stateNode, r = null, e !== null && (r = e.memoizedState.cache), t.memoizedState.cache !== r && (t.flags |= 2048), wu(P), ut(), n.pendingContext && (n.context = n.pendingContext, n.pendingContext = null), (e === null || e.child === null) && (gu(t) ? p1(t) : e === null || e.memoizedState.isDehydrated && !(t.flags & 256) || (t.flags |= 1024, vu())), V(t), null;
 			case 26:
 				var a = t.type, o = t.memoizedState;
 				return e === null ? (p1(t), o === null ? (V(t), m1(t, a, null, r, n)) : (V(t), h1(t, o))) : o ? o === e.memoizedState ? (V(t), t.flags &= -16777217) : (p1(t), V(t), h1(t, o)) : ((e = e.memoizedProps) !== r && p1(t), V(t), m1(t, a, e, r, n)), null;
 			case 27:
-				if (lt(t), n = ot.current, a = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && p1(t);
+				if (ft(t), n = st.current, a = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && p1(t);
 				else {
 					if (!r) {
 						if (t.stateNode === null) throw Error(i(166));
 						return V(t), t.subtreeFlags &= -33554433, null;
 					}
-					e = it.current, gu(t) ? mu(t, e) : (e = sx(a, r, n), t.stateNode = e, p1(t));
+					e = at.current, gu(t) ? mu(t, e) : (e = sx(a, r, n), t.stateNode = e, p1(t));
 				}
 				return V(t), t.subtreeFlags &= -33554433, null;
 			case 5:
-				if (lt(t), a = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && p1(t);
+				if (ft(t), a = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && p1(t);
 				else {
 					if (!r) {
 						if (t.stateNode === null) throw Error(i(166));
 						return V(t), t.subtreeFlags &= -33554433, null;
 					}
-					if (o = it.current, gu(t)) mu(t, o);
+					if (o = at.current, gu(t)) mu(t, o);
 					else {
-						var s = rb(ot.current);
+						var s = rb(st.current);
 						switch (o) {
 							case 1:
 								o = s.createElementNS("http://www.w3.org/2000/svg", a);
@@ -4579,7 +4579,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				if (e && t.stateNode != null) e.memoizedProps !== r && p1(t);
 				else {
 					if (typeof r != "string" && t.stateNode === null) throw Error(i(166));
-					if (e = ot.current, gu(t)) {
+					if (e = st.current, gu(t)) {
 						if (e = t.stateNode, n = t.memoizedProps, r = null, (a = lu) !== null) switch (a.tag) {
 							case 27:
 							case 5: r = a.memoizedProps;
@@ -4615,7 +4615,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					if (!a) return t.flags & 256 ? (pp(t), t) : (pp(t), null);
 				}
 				return pp(t), t.flags & 128 ? (t.lanes = n, t) : (n = r !== null, e = e !== null && e.memoizedState !== null, n && (r = t.child, a = null, r.alternate !== null && r.alternate.memoizedState !== null && r.alternate.memoizedState.cachePool !== null && (a = r.alternate.memoizedState.cachePool.pool), o = null, r.memoizedState !== null && r.memoizedState.cachePool !== null && (o = r.memoizedState.cachePool.pool), o !== a && (r.flags |= 2048)), n !== e && n && (t.child.flags |= 8192), g1(t, t.updateQueue), V(t), null);
-			case 4: return O(), e === null && d6(t.stateNode.containerInfo), t.flags |= 67108864, V(t), null;
+			case 4: return ut(), e === null && d6(t.stateNode.containerInfo), t.flags |= 67108864, V(t), null;
 			case 10: return wu(t.type), V(t), null;
 			case 19:
 				if (gp(t), (r = t.memoizedState) === null) return V(t), null;
@@ -4651,11 +4651,11 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						}
 						n = !0;
 					}
-					return r.rendering = e, r.tail = e.sibling, r.renderingStartTime = St(), e.sibling = null, o = mp.current, o = a ? o & 1 | 2 : o & 1, r.tailMode === "visible" || r.tailMode === "collapsed" || !n || N ? hp(t, o) : (n = o, E(sp, t), E(mp, n), cp === null && (cp = t)), N && iu(t, r.treeForkCount), e;
+					return r.rendering = e, r.tail = e.sibling, r.renderingStartTime = St(), e.sibling = null, o = mp.current, o = a ? o & 1 | 2 : o & 1, r.tailMode === "visible" || r.tailMode === "collapsed" || !n || N ? hp(t, o) : (n = o, T(sp, t), T(mp, n), cp === null && (cp = t)), N && iu(t, r.treeForkCount), e;
 				}
 				return V(t), null;
 			case 22:
-			case 23: return pp(t), op(), r = t.memoizedState !== null, e === null ? r && (t.flags |= 8192) : e.memoizedState !== null !== r && (t.flags |= 8192), r ? n & 536870912 && !(t.flags & 128) && (V(t), t.subtreeFlags & 6 && (t.flags |= 8192)) : V(t), (n = t.updateQueue) !== null && g1(t, n.retryQueue), n = null, e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (n = e.memoizedState.cachePool.pool), r = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (r = t.memoizedState.cachePool.pool), r !== n && (t.flags |= 2048), e !== null && T(xd), null;
+			case 23: return pp(t), op(), r = t.memoizedState !== null, e === null ? r && (t.flags |= 8192) : e.memoizedState !== null !== r && (t.flags |= 8192), r ? n & 536870912 && !(t.flags & 128) && (V(t), t.subtreeFlags & 6 && (t.flags |= 8192)) : V(t), (n = t.updateQueue) !== null && g1(t, n.retryQueue), n = null, e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (n = e.memoizedState.cachePool.pool), r = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (r = t.memoizedState.cachePool.pool), r !== n && (t.flags |= 2048), e !== null && it(xd), null;
 			case 24: return n = null, e !== null && (n = e.memoizedState.cache), t.memoizedState.cache !== n && (t.flags |= 2048), wu(P), V(t), null;
 			case 25: return null;
 			case 30: return t.flags |= 33554432, V(t), null;
@@ -4665,10 +4665,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function y1(e, t) {
 		switch (su(t), t.tag) {
 			case 1: return (e = t.flags) & 65536 ? (t.flags = e & -65537 | 128, t) : null;
-			case 3: return wu(P), O(), (e = t.flags) & 65536 && !(e & 128) ? (t.flags = e & -65537 | 128, t) : null;
+			case 3: return wu(P), ut(), (e = t.flags) & 65536 && !(e & 128) ? (t.flags = e & -65537 | 128, t) : null;
 			case 26:
 			case 27:
-			case 5: return lt(t), null;
+			case 5: return ft(t), null;
 			case 31:
 				if (t.memoizedState !== null) {
 					if (pp(t), t.alternate === null) throw Error(i(340));
@@ -4682,10 +4682,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				}
 				return (e = t.flags) & 65536 ? (t.flags = e & -65537 | 128, t) : null;
 			case 19: return gp(t), (e = t.flags) & 65536 ? (t.flags = e & -65537 | 128, (e = t.memoizedState) !== null && (e.rendering = null, e.tail = null), t.flags |= 4, t) : null;
-			case 4: return O(), null;
+			case 4: return ut(), null;
 			case 10: return wu(t.type), null;
 			case 22:
-			case 23: return pp(t), op(), e !== null && T(xd), (e = t.flags) & 65536 ? (t.flags = e & -65537 | 128, t) : null;
+			case 23: return pp(t), op(), e !== null && it(xd), (e = t.flags) & 65536 ? (t.flags = e & -65537 | 128, t) : null;
 			case 24: return wu(P), null;
 			default: return null;
 		}
@@ -4693,15 +4693,15 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function b1(e, t) {
 		switch (su(t), t.tag) {
 			case 3:
-				wu(P), O();
+				wu(P), ut();
 				break;
 			case 26:
 			case 27:
 			case 5:
-				lt(t);
+				ft(t);
 				break;
 			case 4:
-				O();
+				ut();
 				break;
 			case 31:
 				t.memoizedState !== null && pp(t);
@@ -4717,7 +4717,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				break;
 			case 22:
 			case 23:
-				pp(t), op(), e !== null && T(xd);
+				pp(t), op(), e !== null && it(xd);
 				break;
 			case 24: wu(P);
 		}
@@ -5302,7 +5302,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	function Sv(e, t, n) {
 		if (an && typeof an.onCommitFiberUnmount == "function") try {
-			an.onCommitFiberUnmount(rn, n);
+			an.onCommitFiberUnmount(k, n);
 		} catch {}
 		switch (n.tag) {
 			case 26:
@@ -5984,8 +5984,8 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function n4() {
 		if (s2 === 0) {
 			if (!(q & 536870912) || N) {
-				var e = un;
-				!((un <<= 1) & 3932160) && (un = 262144), s2 = e;
+				var e = dn;
+				!((dn <<= 1) & 3932160) && (dn = 262144), s2 = e;
 			} else s2 = 536870912;
 		}
 		return (e = sp.current) !== null && (e.flags |= 32), s2;
@@ -6001,7 +6001,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	function a4(e, t, n) {
 		if (W & 6) throw Error(i(327));
-		var r = !n && !(t & 127) && (t & e.expiredLanes) === 0 || mn(e, t), a = r ? y4(e, t) : _4(e, t, !0), o = r;
+		var r = !n && !(t & 127) && (t & e.expiredLanes) === 0 || hn(e, t), a = r ? y4(e, t) : _4(e, t, !0), o = r;
 		do {
 			if (a === 0) {
 				t2 && !r && c4(e, t, 0, !1);
@@ -6050,7 +6050,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 						default: throw Error(i(329));
 					}
 					if ((t & 62914560) === t && (a = f2 + 300 - St(), 10 < a)) {
-						if (c4(r, t, s2, !e2), pn(r, 0, !0) !== 0) break e;
+						if (c4(r, t, s2, !e2), mn(r, 0, !0) !== 0) break e;
 						y2 = t, r.timeoutHandle = lb(o4.bind(null, r, n, u2, h2, d2, t, s2, a2, c2, e2, o, "Throttled", -0, 0), a);
 						break e;
 					}
@@ -6100,7 +6100,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return !0;
 	}
 	function c4(e, t, n, r) {
-		t = hn(e, t), t &= ~o2, t &= ~a2, e.suspendedLanes |= t, e.pingedLanes &= ~t, r && (e.warmLanes |= t), r = e.expirationTimes;
+		t = A(e, t), t &= ~o2, t &= ~a2, e.suspendedLanes |= t, e.pingedLanes &= ~t, r && (e.warmLanes |= t), r = e.expirationTimes;
 		for (var i = t; 0 < i;) {
 			var a = 31 - sn(i), o = 1 << a;
 			r[a] = -1, i &= ~o;
@@ -6120,7 +6120,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}
 	function d4(e, t) {
 		var n = e.timeoutHandle;
-		return n !== -1 && (e.timeoutHandle = -1, ub(n)), (n = e.cancelPendingCommit) !== null && (e.cancelPendingCommit = null, n()), y2 = 0, u4(), G = e, K = n = pl(e.current, null), q = t, J = 0, Ey = null, e2 = !1, t2 = mn(e, t), n2 = !1, c2 = s2 = o2 = a2 = i2 = Y = 0, u2 = l2 = null, d2 = !1, r2 = hn(e, t), rl(), n;
+		return n !== -1 && (e.timeoutHandle = -1, ub(n)), (n = e.cancelPendingCommit) !== null && (e.cancelPendingCommit = null, n()), y2 = 0, u4(), G = e, K = n = pl(e.current, null), q = t, J = 0, Ey = null, e2 = !1, t2 = hn(e, t), n2 = !1, c2 = s2 = o2 = a2 = i2 = Y = 0, u2 = l2 = null, d2 = !1, r2 = A(e, t), rl(), n;
 	}
 	function f4(e, t) {
 		F = null, C.H = hg, t === Td || t === ef ? (t = sf(), J = 3) : t === Ed ? (t = sf(), J = 4) : J = t === o_ ? 8 : typeof t == "object" && t && typeof t.then == "function" ? 6 : 1, Ey = t, K === null && (Y = 1, e_(e, xl(t, e.current)));
@@ -6183,7 +6183,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		var n = W;
 		W |= 2;
 		var r = m4(), a = h4();
-		G !== e || q !== t ? (h2 = null, m2 = St() + 500, d4(e, t)) : t2 = mn(e, t);
+		G !== e || q !== t ? (h2 = null, m2 = St() + 500, d4(e, t)) : t2 = hn(e, t);
 		e: do
 			try {
 				if (J !== 0 && K !== null) {
@@ -6343,7 +6343,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			return e.transitionTypes = null, t;
 		}(e), r = 10262) : (T2 = null, r = 10256), (t.subtreeFlags & r) !== 0 || (t.flags & r) !== 0 ? (e.callbackNode = null, e.callbackPriority = 0, function(e, t) {
 			return vt(e, t);
-		}(Tt, function() {
+		}(Et, function() {
 			return c3(), null;
 		})) : (e.callbackNode = null, e.callbackPriority = 0), f0 = !1, r = !!(t.flags & 13878), t.subtreeFlags & 13878 || r) {
 			r = C.T, C.T = null, i = w.p, w.p = 2, a = W, W |= 4;
@@ -6435,7 +6435,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			C2 = null, xt();
 			var t = _2, n = v2, r = y2, i = S2, a = (r & 335544064) === r ? 10262 : 10256;
 			if ((n.subtreeFlags & a) !== 0 || (n.flags & a) !== 0 ? X = 5 : (X = 0, v2 = _2 = null, o3(t, t.pendingLanes)), (a = t.pendingLanes) === 0 && (g2 = null), Tn(r), n = n.stateNode, an && typeof an.onCommitFiberRoot == "function") try {
-				an.onCommitFiberRoot(rn, n, void 0, (n.current.flags & 128) == 128);
+				an.onCommitFiberRoot(k, n, void 0, (n.current.flags & 128) == 128);
 			} catch {}
 			if (i !== null) {
 				n = C.T, a = w.p, w.p = 2, C.T = null;
@@ -6469,7 +6469,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			if (X = 0, v2 = _2 = null, y2 = 0, W & 6) throw Error(i(331));
 			var c = W;
 			if (W |= 4, xy(o.current), py(o, o.current, s, n), W = c, S3(0, !1), an && typeof an.onPostCommitFiberRoot == "function") try {
-				an.onPostCommitFiberRoot(rn, o);
+				an.onPostCommitFiberRoot(k, o);
 			} catch {}
 			return !0;
 		} finally {
@@ -6554,7 +6554,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 								a = (1 << 31 - sn(42 | e) + 1) - 1, a &= i & ~(o & ~s), a = a & 0xc000095 ? a & 0xc000095 | 1 : a ? a | 2 : 0;
 							}
 							a !== 0 && (n = !0, e6(r, a));
-						} else a = q, !((a = pn(r, r === G ? a : 0, r.cancelPendingCommit !== null || r.timeoutHandle !== -1)) & 3) || mn(r, a) || (n = !0, e6(r, a));
+						} else a = q, !((a = mn(r, r === G ? a : 0, r.cancelPendingCommit !== null || r.timeoutHandle !== -1)) & 3) || hn(r, a) || (n = !0, e6(r, a));
 					}
 					r = r.next;
 				}
@@ -6583,21 +6583,21 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			var o = 31 - sn(a), s = 1 << o, c = i[o];
 			c === -1 ? ((s & n) === 0 || (s & r) !== 0) && (i[o] = gn(s, t)) : c <= t && (e.expiredLanes |= s), a &= ~s;
 		}
-		if (t = G, n = q, n = pn(e, e === t ? n : 0, e.cancelPendingCommit !== null || e.timeoutHandle !== -1), r = e.callbackNode, n === 0 || e === t && (J === 2 || J === 9) || e.cancelPendingCommit !== null) return r !== null && r !== null && yt(r), e.callbackNode = null, e.callbackPriority = 0;
-		if (!(n & 3) || mn(e, n)) {
+		if (t = G, n = q, n = mn(e, e === t ? n : 0, e.cancelPendingCommit !== null || e.timeoutHandle !== -1), r = e.callbackNode, n === 0 || e === t && (J === 2 || J === 9) || e.cancelPendingCommit !== null) return r !== null && r !== null && yt(r), e.callbackNode = null, e.callbackPriority = 0;
+		if (!(n & 3) || hn(e, n)) {
 			if ((t = n & -n) === e.callbackPriority) return t;
 			switch (r !== null && yt(r), Tn(n)) {
 				case 2:
 				case 8:
-					n = k;
-					break;
-				case 32:
 					n = Tt;
 					break;
-				case 268435456:
-					n = en;
+				case 32:
+					n = Et;
 					break;
-				default: n = Tt;
+				case 268435456:
+					n = tn;
+					break;
+				default: n = Et;
 			}
 			return r = E3.bind(null, e), n = vt(n, r), e.callbackPriority = t, e.callbackNode = n, t;
 		}
@@ -6608,7 +6608,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		var n = e.callbackNode;
 		if (s3() && e.callbackNode !== n) return null;
 		var r = q;
-		return (r = pn(e, e === G ? r : 0, e.cancelPendingCommit !== null || e.timeoutHandle !== -1)) === 0 ? null : (a4(e, r, t), T3(e, St()), e.callbackNode != null && e.callbackNode === n ? E3.bind(null, e) : null);
+		return (r = mn(e, e === G ? r : 0, e.cancelPendingCommit !== null || e.timeoutHandle !== -1)) === 0 ? null : (a4(e, r, t), T3(e, St()), e.callbackNode != null && e.callbackNode === n ? E3.bind(null, e) : null);
 	}
 	function e6(e, t) {
 		if (s3()) return null;
@@ -6617,7 +6617,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	function t6() {
 		if (b3 === 0) {
 			var e = hd;
-			e === 0 && (e = A, !((A <<= 1) & 261888) && (A = 256)), b3 = e;
+			e === 0 && (e = un, !((un <<= 1) & 261888) && (un = 256)), b3 = e;
 		}
 		return b3;
 	}
@@ -8271,7 +8271,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 	}
 	function gx(e, t, n, r) {
-		var a = (a = ot.current) ? fx(a) : null;
+		var a = (a = st.current) ? fx(a) : null;
 		if (!a) throw Error(i(446));
 		switch (e) {
 			case "meta":
@@ -8598,7 +8598,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					if (a !== null) switch (a.tag) {
 						case 3:
 							if ((a = a.stateNode).current.memoizedState.isDehydrated) {
-								var o = fn(a.pendingLanes);
+								var o = pn(a.pendingLanes);
 								if (o !== 0) {
 									var s = a;
 									for (s.pendingLanes |= 2, s.entangledLanes |= 2; o;) {
@@ -8719,10 +8719,10 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			case "pointerleave": return 8;
 			case "message": switch (Ct()) {
 				case wt: return 2;
-				case k: return 8;
-				case Tt:
-				case Et: return 32;
-				case en: return 268435456;
+				case Tt: return 8;
+				case Et:
+				case en: return 32;
+				case tn: return 268435456;
 				default: return 32;
 			}
 			default: return 32;
@@ -8943,7 +8943,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ < "u") {
 		var r9 = __REACT_DEVTOOLS_GLOBAL_HOOK__;
 		if (!r9.isDisabled && r9.supportsFiber) try {
-			rn = r9.inject(n9), an = r9;
+			k = r9.inject(n9), an = r9;
 		} catch {}
 	}
 	e.createRoot = function(e, t) {
@@ -8998,6 +8998,16 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		["Montagem e Manutenção de Computadores e Redes", "Computer and network assembly and maintenance"]
 	],
 	projects: [
+		{
+			slug: "trilha-mg",
+			name: "Trilha MG",
+			category: "ai",
+			pt: "Quando um chamado precisa de revisão humana? Teste a triagem, confira os custos e acompanhe cada decisão.",
+			en: "See when a request needs human review, check costs and trace each decision.",
+			stack: "Python · FastAPI · SQLite",
+			source: "https://github.com/Rafaelvsmarques/trilha-mg",
+			demo: null
+		},
 		{
 			slug: "supportops-ai",
 			name: "SupportOps AI",
@@ -9517,8 +9527,44 @@ function he(e, t = [], n = []) {
 	}));
 	return r.name && (i.displayName = ae(r.name)), i;
 }
-// node_modules/lucide-react/dist/esm/icons/book-open.mjs
+// node_modules/lucide-react/dist/esm/icons/arrow-down.mjs
 var ge = {
+	name: "arrow-down",
+	size: 24,
+	node: [["path", {
+		d: "M12 5v14",
+		key: "s699le"
+	}], ["path", {
+		d: "m19 12-7 7-7-7",
+		key: "1idqje"
+	}]]
+};
+ge.node;
+var _e = he(ge), ve = {
+	name: "arrow-right",
+	size: 24,
+	node: [["path", {
+		d: "M5 12h14",
+		key: "1ays0h"
+	}], ["path", {
+		d: "m12 5 7 7-7 7",
+		key: "xquz4c"
+	}]]
+};
+ve.node;
+var ye = he(ve), be = {
+	name: "arrow-up-right",
+	size: 24,
+	node: [["path", {
+		d: "M7 7h10v10",
+		key: "1tivn9"
+	}], ["path", {
+		d: "M7 17 17 7",
+		key: "1vkiza"
+	}]]
+};
+be.node;
+var xe = he(be), Se = {
 	name: "book-open",
 	size: 24,
 	node: [["path", {
@@ -9529,8 +9575,8 @@ var ge = {
 		key: "1hjely"
 	}]]
 };
-ge.node;
-var _e = he(ge), ve = {
+Se.node;
+var Ce = he(Se), we = {
 	name: "brain-circuit",
 	size: 24,
 	node: [
@@ -9596,8 +9642,8 @@ var _e = he(ge), ve = {
 		}]
 	]
 };
-ve.node;
-var ye = he(ve), be = {
+we.node;
+var Te = he(we), Ee = {
 	name: "code-xml",
 	size: 24,
 	node: [
@@ -9616,8 +9662,8 @@ var ye = he(ve), be = {
 	],
 	aliases: ["code-2"]
 };
-be.node;
-var xe = he(be), Se = {
+Ee.node;
+var C = he(Ee), w = {
 	name: "database",
 	size: 24,
 	node: [
@@ -9638,8 +9684,8 @@ var xe = he(be), Se = {
 		}]
 	]
 };
-Se.node;
-var Ce = he(Se), we = {
+w.node;
+var et = he(w), tt = {
 	name: "folder-code",
 	size: 24,
 	node: [
@@ -9657,8 +9703,8 @@ var Ce = he(Se), we = {
 		}]
 	]
 };
-we.node;
-var Te = he(we), Ee = {
+tt.node;
+var nt = he(tt), rt = {
 	name: "map-pin",
 	size: 24,
 	node: [["path", {
@@ -9671,8 +9717,8 @@ var Te = he(we), Ee = {
 		key: "ilqhr7"
 	}]]
 };
-Ee.node;
-var C = he(Ee), w = {
+rt.node;
+var it = he(rt), T = {
 	name: "moon",
 	size: 24,
 	node: [["path", {
@@ -9680,8 +9726,8 @@ var C = he(Ee), w = {
 		key: "kfwtm"
 	}]]
 };
-w.node;
-var et = he(w), tt = {
+T.node;
+var at = he(T), ot = {
 	name: "server",
 	size: 24,
 	node: [
@@ -9719,8 +9765,8 @@ var et = he(w), tt = {
 		}]
 	]
 };
-tt.node;
-var nt = he(tt), rt = {
+ot.node;
+var st = he(ot), ct = {
 	name: "shield-check",
 	size: 24,
 	node: [["path", {
@@ -9731,8 +9777,8 @@ var nt = he(tt), rt = {
 		key: "dzmm74"
 	}]]
 };
-rt.node;
-var T = he(rt), E = {
+ct.node;
+var lt = he(ct), ut = {
 	name: "sun",
 	size: 24,
 	node: [
@@ -9776,8 +9822,8 @@ var T = he(rt), E = {
 		}]
 	]
 };
-E.node;
-var it = he(E), at = {
+ut.node;
+var dt = he(ut), ft = {
 	name: "triangle-exclamation-point",
 	size: 24,
 	node: [
@@ -9796,41 +9842,41 @@ var it = he(E), at = {
 	],
 	aliases: ["alert-triangle", "triangle-alert"]
 };
-at.node;
-var ot = he(at), D = "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>", st = "</title><path d=\"", O = "\"/></svg>", ct = {
+ft.node;
+var pt = he(ft), E = "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>", D = "</title><path d=\"", O = "\"/></svg>", mt = {
 	title: "CSS",
 	slug: "css",
 	get svg() {
-		return D + "CSS" + st + this.path + O;
+		return E + "CSS" + D + this.path + O;
 	},
 	path: "M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63",
 	source: "https://github.com/CSS-Next/logo.css/blob/bacc20878227204b283c68a6b935f8279e06b0cd/css.svg",
 	hex: "663399",
 	guidelines: "https://github.com/CSS-Next/logo.css"
-}, lt = {
+}, ht = {
 	title: "Docker",
 	slug: "docker",
 	get svg() {
-		return D + "Docker" + st + this.path + O;
+		return E + "Docker" + D + this.path + O;
 	},
 	path: "M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z",
 	source: "https://www.docker.com/company/newsroom/media-resources/",
 	hex: "6172FF",
 	guidelines: "https://www.docker.com/company/newsroom/media-resources/"
-}, ut = {
+}, gt = {
 	title: "FastAPI",
 	slug: "fastapi",
 	get svg() {
-		return D + "FastAPI" + st + this.path + O;
+		return E + "FastAPI" + D + this.path + O;
 	},
 	path: "M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896",
 	source: "https://github.com/tiangolo/fastapi/blob/ffb4f77a11f83132b521ba0aac6c95792c19e797/docs/en/docs/img/icon-white.svg",
 	hex: "009688"
-}, dt = {
+}, _t = {
 	title: "Git",
 	slug: "git",
 	get svg() {
-		return D + "Git" + st + this.path + O;
+		return E + "Git" + D + this.path + O;
 	},
 	path: "M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z",
 	source: "https://git-scm.com/community/logos",
@@ -9839,30 +9885,30 @@ var ot = he(at), D = "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www
 		type: "CC-BY-3.0",
 		url: "https://spdx.org/licenses/CC-BY-3.0"
 	}
-}, ft = {
+}, vt = {
 	title: "GitHub",
 	slug: "github",
 	get svg() {
-		return D + "GitHub" + st + this.path + O;
+		return E + "GitHub" + D + this.path + O;
 	},
 	path: "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
 	source: "https://github.com/logos",
 	hex: "181717",
 	guidelines: "https://github.com/logos"
-}, pt = {
+}, yt = {
 	title: "HTML5",
 	slug: "html5",
 	get svg() {
-		return D + "HTML5" + st + this.path + O;
+		return E + "HTML5" + D + this.path + O;
 	},
 	path: "M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z",
 	source: "https://www.w3.org/html/logo/",
 	hex: "E34F26"
-}, mt = {
+}, bt = {
 	title: "JavaScript",
 	slug: "javascript",
 	get svg() {
-		return D + "JavaScript" + st + this.path + O;
+		return E + "JavaScript" + D + this.path + O;
 	},
 	path: "M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z",
 	source: "https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/js.svg",
@@ -9871,92 +9917,92 @@ var ot = he(at), D = "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www
 		type: "MIT",
 		url: "https://spdx.org/licenses/MIT"
 	}
-}, ht = {
+}, xt = {
 	title: "Linux",
 	slug: "linux",
 	get svg() {
-		return D + "Linux" + st + this.path + O;
+		return E + "Linux" + D + this.path + O;
 	},
 	path: "M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z",
 	source: "https://www.linuxfoundation.org/the-linux-mark/",
 	hex: "FCC624"
-}, gt = {
+}, St = {
 	title: "Node.js",
 	slug: "nodedotjs",
 	get svg() {
-		return D + "Node.js" + st + this.path + O;
+		return E + "Node.js" + D + this.path + O;
 	},
 	path: "M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z",
 	source: "https://nodejs.org/en/about/branding",
 	hex: "5FA04E",
 	guidelines: "https://nodejs.org/en/about/branding"
-}, _t = {
+}, Ct = {
 	title: "Ollama",
 	slug: "ollama",
 	get svg() {
-		return D + "Ollama" + st + this.path + O;
+		return E + "Ollama" + D + this.path + O;
 	},
 	path: "M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z",
 	source: "https://github.com/ollama/ollama/issues/2152#issuecomment-1905286922",
 	hex: "000000"
-}, vt = {
+}, wt = {
 	title: "PostgreSQL",
 	slug: "postgresql",
 	get svg() {
-		return D + "PostgreSQL" + st + this.path + O;
+		return E + "PostgreSQL" + D + this.path + O;
 	},
 	path: "M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z",
 	source: "https://wiki.postgresql.org/wiki/Logo",
 	hex: "4169E1",
 	guidelines: "https://www.postgresql.org/about/policies/trademarks/"
-}, yt = {
+}, Tt = {
 	title: "Python",
 	slug: "python",
 	get svg() {
-		return D + "Python" + st + this.path + O;
+		return E + "Python" + D + this.path + O;
 	},
 	path: "M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088",
 	source: "https://www.python.org/community/logos/",
 	hex: "3776AB",
 	guidelines: "https://www.python.org/community/logos/"
-}, bt = {
+}, Et = {
 	title: "React",
 	slug: "react",
 	get svg() {
-		return D + "React" + st + this.path + O;
+		return E + "React" + D + this.path + O;
 	},
 	path: "M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z",
 	source: "https://github.com/facebook/create-react-app/blob/282c03f9525fdf8061ffa1ec50dce89296d916bd/test/fixtures/relative-paths/src/logo.svg",
 	hex: "61DAFB"
-}, xt = {
+}, en = {
 	title: "SQLite",
 	slug: "sqlite",
 	get svg() {
-		return D + "SQLite" + st + this.path + O;
+		return E + "SQLite" + D + this.path + O;
 	},
 	path: "M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z",
 	source: "https://github.com/sqlite/sqlite/blob/43e862723ec680542ca6f608f9963c0993dd7324/art/sqlite370.eps",
 	hex: "003B57"
-}, St = {
+}, tn = {
 	title: "TypeScript",
 	slug: "typescript",
 	get svg() {
-		return D + "TypeScript" + st + this.path + O;
+		return E + "TypeScript" + D + this.path + O;
 	},
 	path: "M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z",
 	source: "https://www.typescriptlang.org/branding",
 	hex: "3178C6",
 	guidelines: "https://www.typescriptlang.org/branding"
-}, Ct = {
+}, nn = {
 	title: "Vite",
 	slug: "vite",
 	get svg() {
-		return D + "Vite" + st + this.path + O;
+		return E + "Vite" + D + this.path + O;
 	},
 	path: "M13.056 23.238a.57.57 0 0 1-1.02-.355v-5.202c0-.63-.512-1.143-1.144-1.143H5.148a.57.57 0 0 1-.464-.903l3.777-5.29c.54-.753 0-1.804-.93-1.804H.57a.574.574 0 0 1-.543-.746.6.6 0 0 1 .08-.157L5.008.78a.57.57 0 0 1 .467-.24h14.589a.57.57 0 0 1 .466.903l-3.778 5.29c-.54.755 0 1.806.93 1.806h5.745c.238 0 .424.138.513.322a.56.56 0 0 1-.063.603z",
 	source: "https://github.com/voidzero-dev/community-design-resources/blob/55902097229cf01cf2a4ceb376f992f5cf306756/brand-assets/vite/vite-icon-color-bracketless.svg",
 	hex: "9135FF"
-}, wt = /* @__PURE__ */ o(((e) => {
+}, rn = /* @__PURE__ */ o(((e) => {
 	var t = Symbol.for("react.transitional.element");
 	function n(e, n, r) {
 		var i = null;
@@ -9972,27 +10018,27 @@ var ot = he(at), D = "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www
 	}
 	e.Fragment = Symbol.for("react.fragment"), e.jsx = n, e.jsxs = n;
 })), k = (/* @__PURE__ */ o(((e, t) => {
-	t.exports = wt();
-})))(), Tt = {
-	Python: yt,
-	SQLite: xt,
-	Git: dt,
-	GitHub: ft,
-	React: bt,
-	TypeScript: St,
-	JavaScript: mt,
-	HTML: pt,
-	CSS: ct,
-	FastAPI: ut,
-	"Node.js": gt,
-	PostgreSQL: vt,
-	Docker: lt,
-	Linux: ht,
-	Ollama: _t,
-	Vite: Ct
+	t.exports = rn();
+})))(), an = {
+	Python: Tt,
+	SQLite: en,
+	Git: _t,
+	GitHub: vt,
+	React: Et,
+	TypeScript: tn,
+	JavaScript: bt,
+	HTML: yt,
+	CSS: mt,
+	FastAPI: gt,
+	"Node.js": St,
+	PostgreSQL: wt,
+	Docker: ht,
+	Linux: xt,
+	Ollama: Ct,
+	Vite: nn
 };
-function Et({ name: e }) {
-	let t = Tt[e];
+function on({ name: e }) {
+	let t = an[e];
 	return /* @__PURE__ */ k.jsxs("span", {
 		className: "tech-chip",
 		children: [t && /* @__PURE__ */ k.jsx("svg", {
@@ -10009,7 +10055,7 @@ function Et({ name: e }) {
 		}), e]
 	});
 }
-var en = [
+var sn = [
 	{
 		title: ["IA aplicada e automação", "Applied AI & automation"],
 		level: ["Foco de aprendizagem", "Learning focus"],
@@ -10022,7 +10068,7 @@ var en = [
 			"Ollama"
 		],
 		tone: "ai",
-		icon: ye
+		icon: Te
 	},
 	{
 		title: ["Desenvolvimento web", "Web development"],
@@ -10039,7 +10085,7 @@ var en = [
 			"GitHub"
 		],
 		tone: "dev",
-		icon: xe
+		icon: C
 	},
 	{
 		title: ["Dados e integração", "Data & integration"],
@@ -10055,7 +10101,7 @@ var en = [
 			"CI"
 		],
 		tone: "data",
-		icon: Ce
+		icon: et
 	},
 	{
 		title: ["TI e infraestrutura", "IT & infrastructure"],
@@ -10070,7 +10116,7 @@ var en = [
 			"IT Support"
 		],
 		tone: "infra",
-		icon: nt
+		icon: st
 	},
 	{
 		title: ["Computação forense", "Digital forensics"],
@@ -10085,7 +10131,7 @@ var en = [
 			"Autopsy"
 		],
 		tone: "sec",
-		icon: T
+		icon: lt
 	},
 	{
 		title: ["Formação contínua", "Continuous education"],
@@ -10098,15 +10144,15 @@ var en = [
 			"OWASP"
 		],
 		tone: "edu",
-		icon: _e
+		icon: Ce
 	}
 ];
-function tn({ en: e }) {
+function cn({ en: e }) {
 	let t = +!!e;
 	return /* @__PURE__ */ k.jsx("section", {
 		className: "skills-grid",
 		"aria-label": e ? "Skills by evidence" : "Competências por evidência",
-		children: en.map((e) => /* @__PURE__ */ k.jsxs("article", {
+		children: sn.map((e) => /* @__PURE__ */ k.jsxs("article", {
 			className: "skill-tile tone-" + e.tone,
 			children: [
 				/* @__PURE__ */ k.jsxs("div", {
@@ -10122,14 +10168,14 @@ function tn({ en: e }) {
 				/* @__PURE__ */ k.jsx("p", { children: e.description[t] }),
 				/* @__PURE__ */ k.jsx("div", {
 					className: "tech-list",
-					children: e.tech.map((e) => /* @__PURE__ */ k.jsx(Et, { name: e }, e))
+					children: e.tech.map((e) => /* @__PURE__ */ k.jsx(on, { name: e }, e))
 				})
 			]
 		}, e.tone))
 	});
 }
 // src/eval-cases.json
-var nn = [
+var ln = [
 	{
 		id: "access",
 		question: "How often should the fictional access audit run?",
@@ -10159,7 +10205,7 @@ var nn = [
 	}
 ];
 // src/eval.ts
-function rn(e, t) {
+function un(e, t) {
 	if (!t || typeof t != "object" || Array.isArray(t)) return {
 		valid: !1,
 		pass: !1,
@@ -10189,8 +10235,8 @@ function rn(e, t) {
 	};
 }
 // src/EvaluationLab.tsx
-function an({ en: e }) {
-	let t = (t, n) => e ? n : t, [n, r] = _.useState(0), i = nn[n], [a, o] = _.useState("grounded"), s = a === "invalid" ? {
+function dn({ en: e }) {
+	let t = (t, n) => e ? n : t, [n, r] = _.useState(0), i = ln[n], [a, o] = _.useState("grounded"), s = a === "invalid" ? {
 		answer: "no evidence",
 		citations: [{ id: "KB-99" }],
 		abstain: !1
@@ -10206,7 +10252,7 @@ function an({ en: e }) {
 		answer: i.expected,
 		citations: [i.evidence[0].id],
 		abstain: !1
-	}, c = rn(i, s), l = {
+	}, c = un(i, s), l = {
 		schema: ["Formato rejeitado", "Schema rejected"],
 		abstention: [c.pass ? "Abstenção correta" : "Abstenção incorreta", c.pass ? "Correct abstention" : "Incorrect abstention"],
 		citation: ["Fonte ausente, inválida ou resposta sem respaldo", "Missing or invalid source, or unsupported answer"],
@@ -10222,7 +10268,7 @@ function an({ en: e }) {
 				className: "section-heading",
 				children: /* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsxs("div", {
 					className: "eval-heading",
-					children: [/* @__PURE__ */ k.jsx(ye, {
+					children: [/* @__PURE__ */ k.jsx(Te, {
 						size: 26,
 						"aria-hidden": "true"
 					}), /* @__PURE__ */ k.jsx("h2", {
@@ -10285,10 +10331,10 @@ function an({ en: e }) {
 						className: "eval-result " + (c.pass ? "pass" : "fail"),
 						role: "status",
 						children: [
-							c.pass ? /* @__PURE__ */ k.jsx(T, {
+							c.pass ? /* @__PURE__ */ k.jsx(lt, {
 								size: 28,
 								"aria-hidden": "true"
-							}) : /* @__PURE__ */ k.jsx(ot, {
+							}) : /* @__PURE__ */ k.jsx(pt, {
 								size: 28,
 								"aria-hidden": "true"
 							}),
@@ -10311,7 +10357,7 @@ function an({ en: e }) {
 	});
 }
 // src/main.tsx
-var on = "https://github.com/Rafaelvsmarques", sn = "https://www.linkedin.com/in/rafaelvsmarques33/", cn = location.pathname.endsWith("en.html") ? "en" : "pt", ln = cn === "en", A = (e, t) => ln ? t : e, un = b.projects, dn = (e) => e === "all" ? A("Todos", "All") : b.categories[e][+!!ln], fn = {
+var fn = "https://github.com/Rafaelvsmarques", pn = "https://www.linkedin.com/in/rafaelvsmarques33/", mn = location.pathname.endsWith("en.html") ? "en" : "pt", hn = mn === "en", A = (e, t) => hn ? t : e, gn = b.projects, _n = (e) => e === "all" ? A("Todos", "All") : b.categories[e][+!!hn], vn = {
 	Documentos: "Documents",
 	Recuperação: "Retrieval",
 	Segurança: "Security",
@@ -10323,27 +10369,27 @@ var on = "https://github.com/Rafaelvsmarques", sn = "https://www.linkedin.com/in
 	Ensino: "Training",
 	Governança: "Governance",
 	IA: "AI"
-}, pn = [
+}, yn = [
+	"trilha-mg",
 	"supportops-ai",
-	"grounded-kb",
 	"agent-guardrails",
 	"retrieval-eval-bench",
 	"api-incident-lab",
 	"workflow-dag-lab"
-], mn = {
-	ai: ye,
-	dev: xe,
-	sec: T,
-	infra: nt,
-	data: Ce
-}, hn = {
-	"supportops-ai": ["Triagem determinística, base lexical e respostas fundamentadas; não é um LLM em produção.", "Deterministic triage, lexical retrieval and grounded guidance; not a production LLM."],
+], bn = {
+	ai: Te,
+	dev: C,
+	sec: lt,
+	infra: st,
+	data: et
+}, xn = {
+	"supportops-ai": ["A prioridade segue regras de atendimento. Cada orientação aponta para a fonte consultada.", "Deterministic triage, lexical retrieval and grounded guidance; not a production LLM."],
 	"grounded-kb": ["Compara BM25 e TF-IDF em perguntas sintéticas. Não utiliza embeddings neurais.", "Compares BM25 and TF-IDF on synthetic questions. No neural embeddings."],
 	"agent-guardrails": ["Validação estrutural e aprovação humana em ferramentas simuladas, sem agente real ou acesso externo.", "Structural validation and human approval for simulated tools; no real agent or external access."],
 	"workflow-dag-lab": ["Demonstração de dependências e caminho crítico, sem executar fluxos reais.", "Dependency and critical path demo without executing real workflows."]
 };
-function gn({ project: e, featured: t = !1 }) {
-	let n = hn[e.slug], r = mn[e.category] ?? Te;
+function Sn({ project: e, featured: t = !1 }) {
+	let n = xn[e.slug], r = bn[e.category] ?? nt;
 	return /* @__PURE__ */ k.jsxs("article", {
 		className: "project-card " + (t ? "featured-card" : ""),
 		children: [
@@ -10359,7 +10405,7 @@ function gn({ project: e, featured: t = !1 }) {
 					}),
 					/* @__PURE__ */ k.jsx("span", {
 						className: "category " + e.category,
-						children: dn(e.category)
+						children: _n(e.category)
 					}),
 					e.demo && /* @__PURE__ */ k.jsx("span", {
 						className: "live-marker",
@@ -10368,14 +10414,14 @@ function gn({ project: e, featured: t = !1 }) {
 				]
 			}),
 			/* @__PURE__ */ k.jsx("h3", { children: e.name }),
-			/* @__PURE__ */ k.jsx("p", { children: e[cn] }),
+			/* @__PURE__ */ k.jsx("p", { children: e[mn] }),
 			n && /* @__PURE__ */ k.jsx("p", {
 				className: "note",
-				children: n[+!!ln]
+				children: n[+!!hn]
 			}),
 			/* @__PURE__ */ k.jsx("div", {
 				className: "tags",
-				children: e.stack.split(" · ").map((e) => /* @__PURE__ */ k.jsx("span", { children: ln ? fn[e] ?? e : e }, e))
+				children: e.stack.split(" · ").map((e) => /* @__PURE__ */ k.jsx("span", { children: hn ? vn[e] ?? e : e }, e))
 			}),
 			/* @__PURE__ */ k.jsxs("div", {
 				className: "card-actions",
@@ -10388,7 +10434,10 @@ function gn({ project: e, featured: t = !1 }) {
 						" ",
 						/* @__PURE__ */ k.jsx("span", {
 							"aria-hidden": "true",
-							children: "↗"
+							children: /* @__PURE__ */ k.jsx(xe, {
+								size: 16,
+								"aria-hidden": "true"
+							})
 						})
 					]
 				}), e.demo && /* @__PURE__ */ k.jsxs("a", {
@@ -10398,7 +10447,10 @@ function gn({ project: e, featured: t = !1 }) {
 						" ",
 						/* @__PURE__ */ k.jsx("span", {
 							"aria-hidden": "true",
-							children: "→"
+							children: /* @__PURE__ */ k.jsx(ye, {
+								size: 16,
+								"aria-hidden": "true"
+							})
 						})
 					]
 				})]
@@ -10406,7 +10458,7 @@ function gn({ project: e, featured: t = !1 }) {
 		]
 	});
 }
-function _n() {
+function Cn() {
 	let [e, t] = _.useState(() => {
 		try {
 			return localStorage.getItem("rm-theme") === "dark";
@@ -10424,16 +10476,16 @@ function _n() {
 		onClick: () => t(!e),
 		"aria-label": A("Alternar tema", "Toggle theme"),
 		"aria-pressed": e,
-		children: e ? /* @__PURE__ */ k.jsx(it, {
+		children: e ? /* @__PURE__ */ k.jsx(dt, {
 			size: 19,
 			"aria-hidden": "true"
-		}) : /* @__PURE__ */ k.jsx(et, {
+		}) : /* @__PURE__ */ k.jsx(at, {
 			size: 19,
 			"aria-hidden": "true"
 		})
 	});
 }
-function vn() {
+function wn() {
 	let [e, t] = _.useState("api"), [n, r] = _.useState("team"), i = function(e, t) {
 		return {
 			priority: e === "critical" ? "P1" : e === "team" ? "P2" : "P3",
@@ -10474,7 +10526,7 @@ function vn() {
 						children: [
 							/* @__PURE__ */ k.jsx("option", {
 								value: "api",
-								children: A("API com erro", "API error")
+								children: A("Falha em uma API", "API error")
 							}),
 							/* @__PURE__ */ k.jsx("option", {
 								value: "access",
@@ -10525,13 +10577,20 @@ function vn() {
 			}),
 			/* @__PURE__ */ k.jsxs("a", {
 				className: "text-link",
-				href: on + "/supportops-ai",
-				children: [A("Explorar o projeto original", "Explore the original project"), " ↗"]
+				href: fn + "/supportops-ai",
+				children: [
+					A("Explorar o projeto original", "Explore the original project"),
+					" ",
+					/* @__PURE__ */ k.jsx(xe, {
+						size: 16,
+						"aria-hidden": "true"
+					})
+				]
 			})
 		]
 	});
 }
-function yn() {
+function Tn() {
 	let [e, t] = _.useState("#ffffff"), [n, r] = _.useState("#102c40"), [i, a] = _.useState(ne("100", !0)), [o, s] = _.useState(ne("350", !0)), [c, l] = _.useState(ne("200", !0)), [u, d] = _.useState(ne("12", !0)), f = te(e, n), p = x(i.value, o.value, c.value, u.value);
 	return /* @__PURE__ */ k.jsxs("section", {
 		id: "labs",
@@ -10543,14 +10602,21 @@ function yn() {
 			}),
 			/* @__PURE__ */ k.jsx("div", {
 				className: "lab-links",
-				children: un.filter((e) => e.demo).map((e) => /* @__PURE__ */ k.jsxs("a", {
+				children: gn.filter((e) => e.demo).map((e) => /* @__PURE__ */ k.jsxs("a", {
 					href: e.demo,
 					children: [
 						/* @__PURE__ */ k.jsx("strong", { children: e.name }),
-						/* @__PURE__ */ k.jsx("span", { children: e[cn] }),
+						/* @__PURE__ */ k.jsx("span", { children: e[mn] }),
 						/* @__PURE__ */ k.jsxs("span", {
 							className: "text-link",
-							children: [A("Experimentar", "Try it"), " →"]
+							children: [
+								A("Experimentar", "Try it"),
+								" ",
+								/* @__PURE__ */ k.jsx(ye, {
+									size: 16,
+									"aria-hidden": "true"
+								})
+							]
 						})
 					]
 				}, e.slug))
@@ -10662,7 +10728,7 @@ function yn() {
 		]
 	});
 }
-function bn() {
+function En() {
 	let [e, t] = _.useState(""), [n, r] = _.useState("all"), [i, a] = _.useState(!1), o = _.useMemo(() => function(e, t, n) {
 		let r = ee(t);
 		return e.filter((e) => (n === "all" || e.category === n) && ee([
@@ -10672,7 +10738,7 @@ function bn() {
 			e.stack,
 			e.slug
 		].join(" ")).includes(r));
-	}(un, e, n), [e, n]), s = i || e || n !== "all" ? o : o.slice(0, 9);
+	}(gn, e, n), [e, n]), s = i || e || n !== "all" ? o : o.slice(0, 9);
 	return /* @__PURE__ */ k.jsxs(k.Fragment, { children: [
 		/* @__PURE__ */ k.jsx("a", {
 			className: "skip",
@@ -10684,7 +10750,7 @@ function bn() {
 			children: [
 				/* @__PURE__ */ k.jsxs("a", {
 					className: "brand",
-					href: ln ? "en.html" : "index.html",
+					href: hn ? "en.html" : "index.html",
 					children: [/* @__PURE__ */ k.jsx("img", {
 						className: "brandmark",
 						src: "assets/logo.webp",
@@ -10722,10 +10788,10 @@ function bn() {
 					className: "nav-actions",
 					children: [/* @__PURE__ */ k.jsx("a", {
 						className: "language",
-						lang: ln ? "pt-BR" : "en",
-						href: ln ? "index.html" : "en.html",
-						children: ln ? "PT" : "EN"
-					}), /* @__PURE__ */ k.jsx(_n, {})]
+						lang: hn ? "pt-BR" : "en",
+						href: hn ? "index.html" : "en.html",
+						children: hn ? "PT" : "EN"
+					}), /* @__PURE__ */ k.jsx(Cn, {})]
 				})
 			]
 		}) }),
@@ -10741,7 +10807,7 @@ function bn() {
 							/* @__PURE__ */ k.jsxs("div", {
 								className: "hero-status",
 								children: [
-									/* @__PURE__ */ k.jsx(C, {
+									/* @__PURE__ */ k.jsx(it, {
 										size: 16,
 										"aria-hidden": "true"
 									}),
@@ -10754,92 +10820,79 @@ function bn() {
 								/* @__PURE__ */ k.jsx("br", {}),
 								/* @__PURE__ */ k.jsx("span", { children: A("TI, IA e automação.", "IT, AI and automation.") })
 							] }),
-							/* @__PURE__ */ k.jsx("p", { children: A("Trabalho com tecnologia e investigação digital. Hoje, quero levar essa experiência para a IA aplicada e a automação. Desenvolvo projetos para praticar Python, APIs e desenvolvimento web com React.", "I work in IT and digital forensics. I'm now exploring how that experience can help me build applied AI and automation solutions. I practise Python, APIs and web development with React through projects.") }),
+							/* @__PURE__ */ k.jsx("p", { children: A("Atuo com perícia digital e desenvolvo software. No Trilha MG, uni essas duas experiências para registrar como a IA é usada no atendimento público.", "I work in digital forensics and build software. My project Trilha MG brings both together to trace how AI is used in public services.") }),
 							/* @__PURE__ */ k.jsxs("div", {
 								className: "hero-actions",
 								children: [
 									/* @__PURE__ */ k.jsxs("a", {
 										href: "#projetos",
 										className: "primary",
-										children: [A("Explorar projetos", "Explore projects"), " ↓"]
+										children: [
+											A("Ver projetos", "View projects"),
+											" ",
+											/* @__PURE__ */ k.jsx(_e, {
+												size: 17,
+												"aria-hidden": "true"
+											})
+										]
 									}),
-									/* @__PURE__ */ k.jsx("a", {
-										href: sn,
+									/* @__PURE__ */ k.jsxs("a", {
+										href: pn,
 										className: "secondary",
-										children: "LinkedIn ↗"
+										children: ["LinkedIn ", /* @__PURE__ */ k.jsx(xe, {
+											size: 16,
+											"aria-hidden": "true"
+										})]
 									}),
 									/* @__PURE__ */ k.jsxs("a", {
 										href: "assets/Curriculo_Publico_Rafael_Marques.pdf",
 										className: "text-link",
-										children: [A("Currículo PDF", "Résumé PDF (Portuguese)"), " ↗"]
-									})
-								]
-							}),
-							/* @__PURE__ */ k.jsx("div", {
-								className: "hero-stack",
-								children: [
-									"Python",
-									"React",
-									"TypeScript",
-									"FastAPI",
-									"GitHub"
-								].map((e) => /* @__PURE__ */ k.jsx(Et, { name: e }, e))
-							}),
-							/* @__PURE__ */ k.jsxs("div", {
-								className: "hero-proof",
-								children: [
-									/* @__PURE__ */ k.jsxs("a", {
-										href: "#projetos",
-										children: [/* @__PURE__ */ k.jsx("strong", { children: un.length }), /* @__PURE__ */ k.jsx("span", { children: A("projetos de aprendizagem", "learning projects") })]
-									}),
-									/* @__PURE__ */ k.jsxs("a", {
-										href: "#labs",
-										children: [/* @__PURE__ */ k.jsx("strong", { children: un.filter((e) => e.demo).length }), /* @__PURE__ */ k.jsx("span", { children: A("laboratórios web", "web labs") })]
-									}),
-									/* @__PURE__ */ k.jsxs("a", {
-										href: "#avaliacao-ia",
-										children: [/* @__PURE__ */ k.jsx("strong", { children: /* @__PURE__ */ k.jsx(T, {
-											size: 25,
-											"aria-hidden": "true"
-										}) }), /* @__PURE__ */ k.jsx("span", { children: A("Avaliação de IA", "AI evaluation") })]
+										children: [
+											A("Currículo PDF", "Résumé (PT)"),
+											" ",
+											/* @__PURE__ */ k.jsx(xe, {
+												size: 16,
+												"aria-hidden": "true"
+											})
+										]
 									})
 								]
 							})
 						]
-					}), /* @__PURE__ */ k.jsxs("div", {
-						className: "profile-card",
-						children: [/* @__PURE__ */ k.jsx("img", {
+					}), /* @__PURE__ */ k.jsx("div", {
+						className: "portrait",
+						children: /* @__PURE__ */ k.jsx("img", {
 							src: "./assets/rafael.webp",
 							alt: "Rafael Marques",
 							width: "640",
 							height: "640",
 							fetchPriority: "high"
-						}), /* @__PURE__ */ k.jsxs("div", {
-							className: "profile-info",
-							children: [
-								/* @__PURE__ */ k.jsx("strong", { children: "Rafael Vitor Silva Marques" }),
-								/* @__PURE__ */ k.jsx("span", { children: A("Analista de TI · Estudos em IA e automação", "IT analyst · Studying AI and automation") }),
-								/* @__PURE__ */ k.jsx("small", { children: A("Português nativo · inglês intermediário 1", "Native Portuguese · intermediate English (level 1)") })
-							]
-						})]
+						})
 					})]
 				}),
 				/* @__PURE__ */ k.jsxs("section", {
 					id: "sobre",
 					className: "section about",
-					children: [/* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsx("h2", { children: A("O caminho até aqui", "The journey so far") }), /* @__PURE__ */ k.jsx("p", { children: A("Minha formação é em Análise e Desenvolvimento de Sistemas, com estudos de pós-graduação em Gestão e Governança de TI. Já trabalhei com suporte N1/N2, infraestrutura, consultoria, ensino de informática e perícia judicial. Gosto de entender como um problema acontece e encontrar maneiras de tornar a solução mais simples.", "I studied Systems Analysis and Development and pursued postgraduate studies in IT Management and Governance. My experience includes L1/L2 support, infrastructure, consulting, teaching and digital forensic examinations for court cases. I enjoy understanding how problems happen and making solutions simpler.") })] }), /* @__PURE__ */ k.jsxs("div", {
+					children: [/* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsx("h2", { children: A("O caminho até aqui", "The journey so far") }), /* @__PURE__ */ k.jsx("p", { children: A("No suporte aos usuários do TRF6, aprendi a registrar incidentes para que outra pessoa pudesse retomar o atendimento. Hoje, como perito judicial em informática, uso esse mesmo cuidado ao analisar arquivos e explicar minhas conclusões.", "Supporting users at the Brazilian federal court TRF6 taught me to document incidents so another analyst could pick up where I left off. I take the same care when examining digital evidence and explaining my findings in court reports.") })] }), /* @__PURE__ */ k.jsxs("div", {
 						className: "about-aside",
 						children: [
-							/* @__PURE__ */ k.jsx(_e, {
+							/* @__PURE__ */ k.jsx(Ce, {
 								size: 25,
 								"aria-hidden": "true"
 							}),
-							/* @__PURE__ */ k.jsx("h3", { children: A("Formação e próximos passos", "Education & next steps") }),
-							/* @__PURE__ */ k.jsx("p", { children: A("IA aplicada e automação são meu foco. Busco oportunidades júnior e mantenho meus estudos, cursos e práticas documentados.", "Applied AI and automation are my focus. I am seeking junior roles and documenting my studies, courses and practical work.") }),
+							/* @__PURE__ */ k.jsx("h3", { children: A("Formação e interesses", "Education and interests") }),
+							/* @__PURE__ */ k.jsx("p", { children: A("Sou formado em Análise e Desenvolvimento de Sistemas, com MBA em Gestão e Governança de TI. Busco oportunidades em desenvolvimento, IA aplicada e automação.", "I hold a degree in Systems Analysis and Development and an MBA in IT Management and Governance. I am looking for roles in software development, applied AI and automation.") }),
 							/* @__PURE__ */ k.jsxs("a", {
-								href: "#competencias",
 								className: "text-link",
-								children: [A("Ver competências por evidência", "See skills by evidence"), " →"]
+								href: "#avaliacao-ia",
+								children: [
+									A("Testar o laboratório de IA", "Try the AI lab"),
+									" ",
+									/* @__PURE__ */ k.jsx(ye, {
+										size: 16,
+										"aria-hidden": "true"
+									})
+								]
 							})
 						]
 					})]
@@ -10852,7 +10905,7 @@ function bn() {
 							className: "section-heading",
 							children: /* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsx("h2", { children: A("Competências e aprendizagem", "Skills & learning") }), /* @__PURE__ */ k.jsx("p", { children: A("Experiência profissional, ferramentas usadas em análise técnica e tecnologias em estudo.", "Professional experience, technical analysis tools and technologies under study.") })] })
 						}),
-						/* @__PURE__ */ k.jsx(tn, { en: ln }),
+						/* @__PURE__ */ k.jsx(cn, { en: hn }),
 						/* @__PURE__ */ k.jsxs("details", {
 							className: "courses-details",
 							children: [
@@ -10864,7 +10917,7 @@ function bn() {
 									A("nomes distintos", "distinct names"),
 									")"
 								] }),
-								/* @__PURE__ */ k.jsx("ul", { children: b.courses.map(([e, t]) => /* @__PURE__ */ k.jsx("li", { children: ln ? t : e }, e)) }),
+								/* @__PURE__ */ k.jsx("ul", { children: b.courses.map(([e, t]) => /* @__PURE__ */ k.jsx("li", { children: hn ? t : e }, e)) }),
 								/* @__PURE__ */ k.jsx("p", {
 									className: "note",
 									children: A("Cursos registrados; não equivalem a certificações profissionais verificadas individualmente.", "Recorded courses; not individually validated professional certifications.")
@@ -10879,29 +10932,36 @@ function bn() {
 					children: [
 						/* @__PURE__ */ k.jsxs("div", {
 							className: "section-heading",
-							children: [/* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsx("h2", { children: A("Projetos selecionados", "Selected projects") }), /* @__PURE__ */ k.jsx("p", { children: A("Estes são alguns dos projetos em que estou praticando IA, automação e desenvolvimento. São laboratórios de aprendizagem, com documentação e dados fictícios.", "A few of the projects I use to practise AI, automation and development. They are learning labs with documentation and synthetic data.") })] }), /* @__PURE__ */ k.jsxs("a", {
+							children: [/* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsx("h2", { children: A("Projetos selecionados", "Selected projects") }), /* @__PURE__ */ k.jsx("p", { children: A("Escolhi seis projetos para mostrar como trabalho. Usei dados fictícios para que você possa repetir os testes.", "A few of the projects I use to practise AI, automation and development. They are learning labs with documentation and synthetic data.") })] }), /* @__PURE__ */ k.jsxs("a", {
 								className: "text-link",
-								href: on,
-								children: [A("Ver GitHub", "View GitHub"), " ↗"]
+								href: fn,
+								children: [
+									A("Ver GitHub", "View GitHub"),
+									" ",
+									/* @__PURE__ */ k.jsx(xe, {
+										size: 16,
+										"aria-hidden": "true"
+									})
+								]
 							})]
 						}),
 						/* @__PURE__ */ k.jsx("div", {
 							className: "featured-grid",
-							children: pn.map((e) => /* @__PURE__ */ k.jsx(gn, {
-								project: un.find((t) => t.slug === e),
+							children: yn.map((e) => /* @__PURE__ */ k.jsx(Sn, {
+								project: gn.find((t) => t.slug === e),
 								featured: !0
 							}, e))
 						}),
-						/* @__PURE__ */ k.jsx(vn, {}),
-						/* @__PURE__ */ k.jsx(an, { en: ln }),
+						/* @__PURE__ */ k.jsx(wn, {}),
+						/* @__PURE__ */ k.jsx(dn, { en: hn }),
 						/* @__PURE__ */ k.jsx("div", {
 							className: "section-heading catalog-head",
 							children: /* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsx("h2", { children: A("Todos os projetos", "All projects") }), /* @__PURE__ */ k.jsxs("p", { children: [
-								un.length,
+								gn.length,
 								" ",
 								A("projetos para explorar, incluindo laboratórios web:", "projects to explore, including web labs:"),
 								" ",
-								un.filter((e) => e.demo).length
+								gn.filter((e) => e.demo).length
 							] })] })
 						}),
 						/* @__PURE__ */ k.jsxs("div", {
@@ -10931,7 +10991,7 @@ function bn() {
 										onClick: () => {
 											r(e), a(!1);
 										},
-										children: dn(e)
+										children: _n(e)
 									}, e))
 								})
 							]
@@ -10947,11 +11007,20 @@ function bn() {
 						}),
 						/* @__PURE__ */ k.jsx("div", {
 							className: "project-grid",
-							children: s.map((e) => /* @__PURE__ */ k.jsx(gn, { project: e }, e.slug))
+							children: s.map((e) => /* @__PURE__ */ k.jsx(Sn, { project: e }, e.slug))
 						}),
-						o.length === 0 && /* @__PURE__ */ k.jsx("div", {
+						o.length === 0 && /* @__PURE__ */ k.jsxs("div", {
 							className: "empty",
-							children: A("Nenhum projeto corresponde à busca. Tente outro termo.", "No matching projects. Try another term.")
+							children: [/* @__PURE__ */ k.jsx("p", {
+								role: "status",
+								children: A("Não encontrei projetos com esses filtros.", "No projects match these filters.")
+							}), /* @__PURE__ */ k.jsx("button", {
+								className: "secondary",
+								onClick: () => {
+									t(""), r("all"), a(!1), document.getElementById("search")?.focus();
+								},
+								children: A("Limpar filtros", "Clear filters")
+							})]
 						}),
 						!e && n === "all" && o.length > 9 && /* @__PURE__ */ k.jsx("button", {
 							className: "secondary show-more",
@@ -10960,7 +11029,7 @@ function bn() {
 						})
 					]
 				}),
-				/* @__PURE__ */ k.jsx(yn, {}),
+				/* @__PURE__ */ k.jsx(Tn, {}),
 				/* @__PURE__ */ k.jsxs("section", {
 					className: "section",
 					children: [/* @__PURE__ */ k.jsx("div", {
@@ -10988,7 +11057,14 @@ function bn() {
 							href: "historico/" + e + "/",
 							children: [/* @__PURE__ */ k.jsx("strong", { children: A(t, n) }), /* @__PURE__ */ k.jsxs("span", {
 								className: "text-link",
-								children: [A("Abrir demonstração", "Open demo"), " →"]
+								children: [
+									A("Abrir demonstração", "Open demo"),
+									" ",
+									/* @__PURE__ */ k.jsx(ye, {
+										size: 16,
+										"aria-hidden": "true"
+									})
+								]
 							})]
 						}, e))
 					})]
@@ -10998,14 +11074,20 @@ function bn() {
 					className: "contact section",
 					children: [/* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsx("h2", { children: A("Vamos conversar?", "Let’s connect.") }), /* @__PURE__ */ k.jsx("p", { children: A("Estou aberto a vagas júnior em IA aplicada, automação e desenvolvimento, no Brasil ou em equipes internacionais. Para suporte técnico, busco oportunidades remotas.", "I’m open to junior opportunities in applied AI, automation and development in Brazil and with international teams. For technical support, I’m looking for remote roles.") })] }), /* @__PURE__ */ k.jsxs("div", {
 						className: "contact-actions",
-						children: [/* @__PURE__ */ k.jsx("a", {
+						children: [/* @__PURE__ */ k.jsxs("a", {
 							className: "primary",
-							href: sn,
-							children: "LinkedIn ↗"
-						}), /* @__PURE__ */ k.jsx("a", {
+							href: pn,
+							children: ["LinkedIn ", /* @__PURE__ */ k.jsx(xe, {
+								size: 16,
+								"aria-hidden": "true"
+							})]
+						}), /* @__PURE__ */ k.jsxs("a", {
 							className: "secondary",
-							href: on,
-							children: "GitHub ↗"
+							href: fn,
+							children: ["GitHub ", /* @__PURE__ */ k.jsx(xe, {
+								size: 16,
+								"aria-hidden": "true"
+							})]
 						})]
 					})]
 				})
@@ -11017,19 +11099,26 @@ function bn() {
 				/* @__PURE__ */ k.jsx("span", { children: "© 2026 Rafael Marques" }),
 				/* @__PURE__ */ k.jsx("span", { children: A("Projetos educacionais com assistência de IA documentada.", "Educational projects with documented AI assistance.") }),
 				/* @__PURE__ */ k.jsxs("a", {
-					href: on + "/rafaelvsmarques.github.io",
-					children: [A("Código do site", "Website source"), " ↗"]
+					href: fn + "/rafaelvsmarques.github.io",
+					children: [
+						A("Código do site", "Website source"),
+						" ",
+						/* @__PURE__ */ k.jsx(xe, {
+							size: 16,
+							"aria-hidden": "true"
+						})
+					]
 				})
 			]
 		})
 	] });
 }
-var xn = document.getElementById("react-root"), Sn = document.getElementById("legacy-shell");
-if (xn) try {
-	if (v.flushSync(() => y.createRoot(xn).render(/* @__PURE__ */ k.jsx(bn, {}))), xn.querySelector("main")) {
+var er = document.getElementById("react-root"), tr = document.getElementById("legacy-shell");
+if (er) try {
+	if (v.flushSync(() => y.createRoot(er).render(/* @__PURE__ */ k.jsx(En, {}))), er.querySelector("main")) {
 		document.getElementById("react-style")?.removeAttribute("media");
 		let e = document.getElementById("legacy-style");
-		e && (e.disabled = !0), Sn?.remove(), xn.hidden = !1;
+		e && (e.disabled = !0), tr?.remove(), er.hidden = !1;
 		let t = "";
 		try {
 			t = decodeURIComponent(location.hash.slice(1));

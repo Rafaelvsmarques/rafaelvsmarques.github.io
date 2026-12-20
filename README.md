@@ -1,6 +1,6 @@
 # Rafael Marques — Portfólio profissional
 
-Portfólio bilíngue, responsivo, com interface React e TypeScript (Vite) e versão HTML estática de segurança, hospedável no GitHub Pages. Inclui catálogo de 37 projetos educacionais (23 repositórios independentes e 14 laboratórios web independentes neste repositório), pesquisa, filtros, tema claro/escuro, verificador de contraste WCAG e calculadora demonstrativa FAROL.
+Portfólio bilíngue, responsivo, com interface React e TypeScript (Vite) e versão HTML estática de segurança, hospedável no GitHub Pages. Inclui catálogo de 38 projetos educacionais (24 repositórios independentes e 14 laboratórios web independentes neste repositório), pesquisa, filtros, tema claro/escuro, verificador de contraste WCAG e calculadora demonstrativa FAROL.
 
 ## Executar localmente
 ```sh
@@ -74,7 +74,7 @@ python -m unittest discover -s tests -v
 node --test site-model.test.mjs labs/*/*.test.mjs historico/service-desk/metrics.test.mjs
 ```
 
-`frontend/src/catalog.json` é gerado pelo catálogo Python; não editar manualmente. O bundle de produção em `frontend-dist/` é incluído no Pages. React/TypeScript são tecnologias de aprendizagem, não evidência de atuação profissional comercial. A interface mantém os 37 projetos, 14 demos e exercícios históricos, com dados sintéticos.
+`frontend/src/catalog.json` é gerado pelo catálogo Python; não editar manualmente. O bundle de produção em `frontend-dist/` é incluído no Pages. React/TypeScript são tecnologias de aprendizagem, não evidência de atuação profissional comercial. A interface mantém os 38 projetos, 14 demos e exercícios históricos, com dados sintéticos.
 
 ## Interface e avaliação
 React 19.3.1, TypeScript 7.1.2, Vite 8.4.4 (Rolldown), Lucide e Simple Icons; dependências travadas em package-lock. Interface com ícones locais, grupos de competências por evidência, seis destaques de projetos, avaliação interativa de respostas simuladas e metadados bilíngues. Nenhum serviço de LLM é chamado pela página. Consulte [avaliação opcional local](tools/README.md) e seu escopo. 

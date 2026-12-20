@@ -97,3 +97,36 @@
  .metric-inputs{grid-template-columns:1fr}
  .contact-actions{width:100%}
 }
+
+/* Tipografia local e capa */
+@font-face{font-family:Manrope;src:url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+#react-root{font-family:Manrope,system-ui,sans-serif}
+#react-root .hero{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,31%);align-items:center;
+ padding:clamp(32px,5vw,68px);gap:4%;border:0;border-radius:26px;
+ background:linear-gradient(108deg,#081c31 10%,#0b293ff7 51%,#146062bf),url("/assets/portfolio-cover.webp") center/cover;
+ box-shadow:0 12px 32px #102e4814
+}
+.hero h1{font-weight:800;letter-spacing:-.05em;line-height:1.09}
+#react-root .hero h1 span{color:#8de5d3}
+#react-root .hero-copy>p{font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.65;max-width:49ch;color:#e0edf2}
+#react-root .hero-status{color:#bceae2;font-weight:600}
+#react-root .hero .primary{background:#90ead7;color:#0a2635;border-color:transparent}
+#react-root .hero .secondary{background:#ffffff09;border-color:#88a3b8}
+#react-root .hero .text-link{color:#e7f3fb}
+#react-root a svg{vertical-align:middle;flex-shrink:0}
+#react-root a:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.portrait{width:min(100%,300px);justify-self:center;position:relative;border-radius:50%;padding:8px;border:1px solid #96e2d6a6}
+.portrait:before,.portrait:after{content:"";position:absolute;inset:-8%;border-radius:50%;border:1px solid #abf2e54d;pointer-events:none}
+.portrait:after{inset:-17%;border-color:#abf2e528}
+.portrait img{width:100%;height:auto;border-radius:50%;display:block}
+#react-root .about-aside{box-shadow:none}
+#react-root .hero-actions{gap:14px;flex-wrap:wrap}
+@media(max-width:760px){
+ #react-root .hero{grid-template-columns:1fr;gap:26px;padding:30px 24px}
+ .portrait{grid-row:1;width:96px;justify-self:start;padding:4px;margin-left:6px}
+ #react-root .hero-actions{gap:12px}
+ #react-root .hero h1{font-size:clamp(1.62rem,7.6vw,3.1rem)}
+ #react-root .hero-actions a{font-size:.9rem}
+ #react-root .hero-actions .primary,#react-root .hero-actions .secondary{padding:10px 12px}
+}
