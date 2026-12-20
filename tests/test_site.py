@@ -51,8 +51,8 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="legacy-shell"',h)
             self.assertIn(build.enhancement_tags(),h)
     def test_course_list(self):
-        self.assertEqual(len(build.courses),27)
-        self.assertEqual(len({p[0] for p in build.courses}),27)
+        self.assertEqual(len(build.courses),37)
+        self.assertEqual(len({p[0] for p in build.courses}),37)
     def test_labs(self):
         for slug in build.interactive:
             base=ROOT/"labs"/slug
