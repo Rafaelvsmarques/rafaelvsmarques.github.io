@@ -1,6 +1,16 @@
 # Rafael Marques — Portfólio profissional
 
-Portfólio bilíngue, responsivo, com interface React e TypeScript (Vite) e versão HTML estática de segurança, hospedável no GitHub Pages. Inclui catálogo de 38 projetos educacionais (24 repositórios independentes e 14 laboratórios web independentes neste repositório), pesquisa, filtros, tema claro/escuro, verificador de contraste WCAG e calculadora demonstrativa FAROL.
+[Visitar o portfólio](https://rafaelvsmarques.github.io/) · [English](https://rafaelvsmarques.github.io/en.html) · [Laboratórios](labs/) · [Testes](tests/)
+
+Organizei meus projetos em torno de problemas que encontro em suporte, desenvolvimento e perícia digital. Use a busca do site para explorar um tema ou comece por uma destas perguntas.
+
+| Pergunta | Projeto |
+| --- | --- |
+| Como investigar uma integração instável? | [API Incident Lab](https://github.com/Rafaelvsmarques/api-incident-lab) |
+| Como acompanhar a custódia de um arquivo? | [Evidence Ledger](https://github.com/Rafaelvsmarques/evidence-ledger) |
+| Quando encaminhar um chamado para revisão humana? | [Trilha MG](https://github.com/Rafaelvsmarques/trilha-mg) |
+
+A interface usa React, TypeScript e Vite. As páginas em HTML mantêm o conteúdo acessível quando o JavaScript está desativado.
 
 ## Executar localmente
 ```sh
