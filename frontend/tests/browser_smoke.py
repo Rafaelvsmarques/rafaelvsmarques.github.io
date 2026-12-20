@@ -46,6 +46,25 @@ with sync_playwright() as p:
     page.get_by_role("combobox", name="Resposta simulada").select_option("grounded")
     page.get_by_role("combobox", name="Caso sintético").select_option("2")
     assert page.get_by_text("Abstenção correta",exact=True).is_visible()
+    # A calculadora FAROL não pode transformar valor inválido em resultado numérico.
+    clicks = page.get_by_role("spinbutton", name="Cliques", exact=True)
+    conversions = page.get_by_role("spinbutton", name="Conversões", exact=True)
+    spend = page.get_by_role("spinbutton", name="Investimento", exact=True)
+    roas, rate = page.locator(".metric-results output").all()
+    clicks.fill("15.5")
+    assert rate.inner_text() == "—"
+    clicks.fill("200")
+    conversions.fill("")
+    assert conversions.input_value() == "" and rate.inner_text() == "—"
+    conversions.fill("-1")
+    assert rate.inner_text() == "—"
+    conversions.fill("0")
+    assert rate.inner_text() == "0.0%"
+    spend.fill("100.50")
+    assert spend.evaluate("(element) => element.validity.valid")
+    assert roas.inner_text() == "3.48×"
+    spend.fill("")
+    assert spend.input_value() == "" and roas.inner_text() == "—"
     page.evaluate("window.scrollTo(0,0)")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator("a.language").click()
@@ -67,7 +86,22 @@ with sync_playwright() as p:
     fallback.goto(url)
     assert fallback.locator("#legacy-shell .project").count()==len(projects)
     assert fallback.locator('a[href^="historico/"]').count()==3
-    print(f"Static fallback: {len(projects)} projects and historical exercises preserved.")
+    assert fallback.locator("#project-controls").is_hidden()
+    assert fallback.locator("#spend").is_disabled()
+    assert fallback.locator("#lab-unavailable").is_visible()
+    # Simula somente a indisponibilidade do bundle React, mantendo o fallback funcional.
+    static = browser.new_page()
+    static.route("**/frontend-dist/portfolio.js*", lambda route: route.abort())
+    static.goto(url)
+    static.locator("#project-controls").wait_for(state="visible")
+    static.locator("#search").fill("Ticket triage")
+    assert static.get_by_role("heading", name="SupportOps AI", exact=True).is_visible()
+    static.locator("#spend").fill("100.50")
+    assert static.locator("#roas").inner_text() == "3.48×"
+    static.locator("#clicks").fill("15.5")
+    assert static.locator("#rate").inner_text() == "Não calculável"
+    assert static.locator("#lab-unavailable").is_hidden()
+    print(f"Static fallback: {len(projects)} projects, bilingual search and validated inputs; inert controls hidden without JS.")
 
     # Abra cada demo do catálogo e confira se os recursos carregam, sem dados reais.
     lab = browser.new_page()
