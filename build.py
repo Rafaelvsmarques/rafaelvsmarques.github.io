@@ -5,6 +5,9 @@ import json
 import hashlib
 ROOT=Path(__file__).resolve().parent
 
+def legacy_version():
+    return hashlib.sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:12]
+
 def app_version():
     # O identificador muda junto com o código para evitar cache antigo na implantação.
     return hashlib.sha256((ROOT / "app.js").read_bytes() + (ROOT / "site-model.mjs").read_bytes()).hexdigest()[:12]
@@ -156,7 +159,7 @@ def render(key):
     return f'''<!doctype html>
 <html lang="{c['lang']}" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rafael Marques | {"IA aplicada, automação e TI" if key=="pt" else "Applied AI, automation and IT"}</title><meta name="description" content="{escape(c['lead'],quote=True)}">
-{metadata}<meta name="color-scheme" content="dark light"><link rel="icon" href="assets/logo.webp"><link id="legacy-style" rel="stylesheet" href="styles.css"><script type="application/json" id="labels">{labels}</script><script type="module" src="app.js?v={app_version()}"></script>{enhancement_tags()}</head>
+{metadata}<meta name="color-scheme" content="dark light"><link rel="icon" href="assets/logo.webp"><link id="legacy-style" rel="stylesheet" href="styles.css?v={legacy_version()}"><script type="application/json" id="labels">{labels}</script><script type="module" src="app.js?v={app_version()}"></script>{enhancement_tags()}</head>
 <body><div id="legacy-shell"><a class="skip" href="#main">{c['skip']}</a>
 <header class="site-header"><div class="shell header-inner"><a class="brand" href="{'index.html' if key=='pt' else 'en.html'}"><img src="assets/logo.webp" width="48" height="48" alt="RM"><span>Rafael Marques<small>{'Tecnologia da informação' if key=='pt' else 'Information technology'}</small></span></a><nav aria-label="{'Navegação principal' if key=='pt' else 'Main navigation'}">{nav}</nav><div class="header-actions"><a class="language" href="{c['otherlink']}" lang="{'en' if key=='pt' else 'pt-BR'}">{c['other']}</a><button class="theme" id="theme" type="button" hidden aria-pressed="false" aria-label="{c['theme']}" title="{c['theme']}">◐</button></div></div></header>
 <main id="main"><section class="hero shell" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow">{c['eyebrow']}</p><h1 id="hero-title">{c['headline']}</h1><p class="intro">{c['lead']}</p><div class="hero-tags"><span>{'IA aplicada' if key=='pt' else 'Applied AI'}</span><span>Python / APIs</span><span>{'React em estudo' if key=='pt' else 'Learning React'}</span><span>{'Computação forense' if key=='pt' else 'Digital forensics'}</span></div><div class="actions"><a class="primary" href="#projetos">{c['cta']} ↓</a><a class="secondary" href="assets/Curriculo_Publico_Rafael_Marques.pdf">{c['cv']}</a></div></div><div class="portrait-wrap"><img class="portrait" src="assets/rafael.webp" width="640" height="640" alt="Rafael Vitor Silva Marques"><div class="portrait-caption"><strong>Rafael Vitor Silva Marques</strong><span>{'Analista de TI' if key=='pt' else 'IT analyst'}</span></div></div></section>
@@ -172,3 +175,4 @@ if __name__=="__main__":
     export_catalog()
     (ROOT/"index.html").write_text(render("pt"),encoding="utf-8")
     (ROOT/"en.html").write_text(render("en"),encoding="utf-8")
+

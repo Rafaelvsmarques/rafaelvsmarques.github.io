@@ -147,21 +147,58 @@ with sync_playwright() as p:
         assert not lab_errors, (project["slug"], lab_errors)
         lab.remove_listener("pageerror", on_error)
     print(f"{len(demos)} web labs loaded successfully.")
-    # V14: responsive checks in both languages, including narrow and tablet widths.
+    # V14.1: both themes, both languages, seven viewport widths, palette and keyboard.
+    def assert_palette(visual):
+        result=visual.evaluate("""() => {
+          const css=getComputedStyle(document.documentElement);
+          const read=name=>css.getPropertyValue('--'+name).trim();
+          const lum=value=>{
+            let hex=value.replace('#','');
+            if(hex.length===3) hex=hex.split('').map(x=>x+x).join('');
+            if(!/^[0-9a-f]{6}$/i.test(hex)) throw Error(value);
+            const channels=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255)
+                .map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4);
+            return channels[0]*.2126+channels[1]*.7152+channels[2]*.0722;
+          };
+          const pairs=[['ink','bg',4.5],['muted','bg',4.5],['muted','page-glow',4.5],
+            ['muted','surface',4.5],['muted','soft',4.5],['accent','bg',4.5],
+            ['accent','surface',4.5],['accent','accent-bg',4.5],['white','accent',4.5],
+            ['control-line','surface',3],['control-line','bg',3],['focus','bg',3]];
+          for(const tone of ['ai','dev','data','infra','sec','edu'])
+            pairs.push(['tone-'+tone+'-ink','tone-'+tone+'-bg',4.5]);
+          return pairs.map(([fg,bg,min])=> {
+            const a=lum(read(fg)),b=lum(read(bg));
+            return {fg,bg,min,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+          });
+        }""")
+        assert all(r["ratio"] >= r["min"] for r in result), result
     for locale in ("index.html", "en.html"):
         for width in (320, 390, 680, 768, 820, 1024, 1440):
-            visual = browser.new_page(viewport={"width":width,"height":900})
+            visual = browser.new_page(viewport={"width":width,"height":900},reduced_motion="reduce")
             visual.goto(url + locale)
             visual.locator("#react-root .hero").wait_for()
-            assert visual.evaluate("document.documentElement.scrollWidth <= innerWidth"), (locale,width)
-            assert visual.locator(".hero").evaluate("(el) => getComputedStyle(el).backgroundImage.includes('portfolio-cover.webp')"), (locale,width)
-            nav = visual.locator(".navbar nav")
-            assert nav.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), (locale,width)
-            for link in visual.locator(".navbar nav a").all():
-                assert link.evaluate("(el) => {const r=el.getBoundingClientRect();return r.width>0 && r.left>=-1 && r.right<=innerWidth+1;}"), (locale,width)
+            theme = visual.locator(".icon-button")
+            for mode in ("light","dark"):
+                if mode=="dark":
+                    theme.click()
+                assert visual.locator("html").get_attribute("data-theme")==mode, (locale,width,mode)
+                assert visual.evaluate("document.documentElement.scrollWidth <= innerWidth"), (locale,width,mode)
+                assert visual.locator(".hero").evaluate("(el) => getComputedStyle(el).backgroundImage.includes('portfolio-cover.webp')"), (locale,width,mode)
+                assert_palette(visual)
+                nav = visual.locator(".navbar nav")
+                assert nav.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), (locale,width,mode)
+                for link in visual.locator(".navbar nav a").all():
+                    assert link.evaluate("(el) => {const r=el.getBoundingClientRect();return r.width>0 && r.left>=-1 && r.right<=innerWidth+1;}"), (locale,width,mode)
+                # Real keyboard navigation and visible focus after tabbing from the theme control.
+                theme.focus()
+                visual.keyboard.press("Tab")
+                assert visual.evaluate("() => {const e=document.activeElement,s=getComputedStyle(e);return e.matches(':focus-visible') && s.outlineStyle==='solid' && parseFloat(s.outlineWidth)>=3;}"), (locale,width,mode)
+                assert theme.evaluate("(e)=>getComputedStyle(e).transitionDuration.split(',').every(t=>parseFloat(t)===0)"), (locale,width,mode)
             visual.close()
+    print("V14.1: color contrast pairs, keyboard focus, reduced motion, cover and layout — 28 PT/EN/theme/width combinations passed.")
     cover = page.request.get(url + "assets/portfolio-cover.webp")
     assert cover.ok and cover.headers.get("content-type","").startswith("image/"), "cover asset missing"
     print("V14: PT/EN at seven widths, navigation, cover and horizontal layout assertions passed.")
     browser.close()
 srv.shutdown()
+

@@ -130,3 +130,67 @@
  #react-root .hero-actions a{font-size:.9rem}
  #react-root .hero-actions .primary,#react-root .hero-actions .secondary{padding:10px 12px}
 }
+
+
+/* V14.1 — a coherent ocean palette. Category hues are supporting accents, not backgrounds for the page. */
+:root{
+ --bg:#edf4f5;--surface:#f9fcfc;--ink:#173443;--muted:#44616d;
+ --line:#cfdee1;--soft:#e6eff0;--accent:#086b68;--accent-bg:#d8eeeb;--white:#fff;
+ --control-line:#718c95;--focus:#086b68;--page-glow:#d9eae9;
+ --shadow:0 12px 32px #173c4810;
+ --danger:#a52f38;--warning:#895210;
+ --tone-ai:#45988f;--tone-dev:#5a819b;--tone-data:#7887a9;--tone-infra:#ad9067;--tone-sec:#568c79;--tone-edu:#9b8298;
+ --tone-ai-bg:#deefeb;--tone-dev-bg:#e0ebf1;--tone-data-bg:#e9ecf4;--tone-infra-bg:#f3ede2;--tone-sec-bg:#e3eee9;--tone-edu-bg:#f0e8ef;
+ --tone-ai-ink:#21605a;--tone-dev-ink:#395e76;--tone-data-ink:#4a587c;--tone-infra-ink:#76562d;--tone-sec-ink:#365e4e;--tone-edu-ink:#72566e;
+}
+:root[data-theme="dark"]{
+ --bg:#101f2b;--surface:#172d3a;--ink:#e7f1f3;--muted:#b6cbd1;
+ --line:#35515c;--soft:#203c48;--accent:#86dacb;--accent-bg:#254c50;--white:#102d32;
+ --control-line:#718f99;--focus:#a3e8d9;--page-glow:#183c46;
+ --shadow:0 12px 32px #07121936;
+ --danger:#ffb3b8;--warning:#f1c188;
+ --tone-ai:#70c2b5;--tone-dev:#7ba5bb;--tone-data:#98a5c7;--tone-infra:#c6ad85;--tone-sec:#88b7a1;--tone-edu:#c2a7bd;
+ --tone-ai-bg:#254b4b;--tone-dev-bg:#294552;--tone-data-bg:#343e52;--tone-infra-bg:#443b30;--tone-sec-bg:#2c493e;--tone-edu-bg:#43394a;
+ --tone-ai-ink:#a1e4d8;--tone-dev-ink:#b5d5e5;--tone-data-ink:#c4cfea;--tone-infra-ink:#eddbb8;--tone-sec-ink:#bde0cf;--tone-edu-ink:#e6cce1;
+}
+body{background:radial-gradient(ellipse 80% 44rem at 80% 0,var(--page-glow),transparent 100%),var(--bg)}
+#react-root header{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+#react-root .hero{
+ background:linear-gradient(108deg,#102c3deF 8%,#123c48ec 52%,#20575bd0 100%),url("/assets/portfolio-cover.webp") center/cover;
+ box-shadow:0 16px 38px #173d4424;
+}
+#react-root .hero h1 span{color:#a4eadb}
+#react-root .hero-copy>p{color:#e9f3f3}
+#react-root .hero .primary{background:#a4eadb;color:#123d42;border-color:#a4eadb}
+#react-root .hero .secondary{background:#183c49;border-color:#9ababc;color:#f0f8f8}
+#react-root .hero .text-link{color:#e0f5f0}
+#react-root .hero .portrait{border-color:#97d3ca}
+#react-root .section{border-bottom-color:var(--line)}
+#react-root .about-aside,#react-root .project-card.featured-card{
+ background:linear-gradient(140deg,var(--surface) 40%,var(--soft) 100%);
+}
+#react-root .skill-tile,#react-root .project-card,#react-root .lab-links>a,#react-root .utility,#react-root .demo-shell,#react-root .eval-lab{box-shadow:var(--shadow)}
+.tone-ai{--tone:var(--tone-ai);--tone-bg:var(--tone-ai-bg);--tone-dark:var(--tone-ai-ink)}
+.tone-dev{--tone:var(--tone-dev);--tone-bg:var(--tone-dev-bg);--tone-dark:var(--tone-dev-ink)}
+.tone-data{--tone:var(--tone-data);--tone-bg:var(--tone-data-bg);--tone-dark:var(--tone-data-ink)}
+.tone-infra{--tone:var(--tone-infra);--tone-bg:var(--tone-infra-bg);--tone-dark:var(--tone-infra-ink)}
+.tone-sec{--tone:var(--tone-sec);--tone-bg:var(--tone-sec-bg);--tone-dark:var(--tone-sec-ink)}
+.tone-edu{--tone:var(--tone-edu);--tone-bg:var(--tone-edu-bg);--tone-dark:var(--tone-edu-ink)}
+.project-card:has(.tone-ai){--tone:var(--tone-ai)}
+.project-card:has(.tone-dev){--tone:var(--tone-dev)}
+.project-card:has(.tone-data){--tone:var(--tone-data)}
+.project-card:has(.tone-infra){--tone:var(--tone-infra)}
+.project-card:has(.tone-sec){--tone:var(--tone-sec)}
+#react-root :is(select,input[type=number],input[type=search],input[type=color],.icon-button,.language,.filters button,.secondary){border-color:var(--control-line)}
+#react-root .hero .secondary{border-color:#9ababc}
+#react-root .filters button.active{border-color:var(--accent)}
+#react-root :is(a,button,input,select,summary):focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+#react-root .hero :is(a,button):focus-visible{outline-color:#bbf3e8}
+#react-root .priority.p1{color:var(--danger)}
+#react-root .eval-result.fail svg{color:var(--warning)}
+@media(prefers-reduced-motion:no-preference){
+ #react-root :is(.primary,.secondary,.filters button,.language,.icon-button,.lab-links>a){transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+}
+@media(prefers-reduced-motion:reduce){
+ #react-root :is(a,button,input,select,summary){transition:none!important;animation:none!important}
+}
