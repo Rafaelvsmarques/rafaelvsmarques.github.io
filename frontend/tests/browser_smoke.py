@@ -117,5 +117,21 @@ with sync_playwright() as p:
         assert not lab_errors, (project["slug"], lab_errors)
         lab.remove_listener("pageerror", on_error)
     print(f"{len(demos)} web labs loaded successfully.")
+    # V14: responsive checks in both languages, including narrow and tablet widths.
+    for locale in ("index.html", "en.html"):
+        for width in (320, 390, 680, 768, 820, 1024, 1440):
+            visual = browser.new_page(viewport={"width":width,"height":900})
+            visual.goto(url + locale)
+            visual.locator("#react-root .hero").wait_for()
+            assert visual.evaluate("document.documentElement.scrollWidth <= innerWidth"), (locale,width)
+            assert visual.locator(".hero").evaluate("(el) => getComputedStyle(el).backgroundImage.includes('portfolio-cover.webp')"), (locale,width)
+            nav = visual.locator(".navbar nav")
+            assert nav.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), (locale,width)
+            for link in visual.locator(".navbar nav a").all():
+                assert link.evaluate("(el) => {const r=el.getBoundingClientRect();return r.width>0 && r.left>=-1 && r.right<=innerWidth+1;}"), (locale,width)
+            visual.close()
+    cover = page.request.get(url + "assets/portfolio-cover.webp")
+    assert cover.ok and cover.headers.get("content-type","").startswith("image/"), "cover asset missing"
+    print("V14: PT/EN at seven widths, navigation, cover and horizontal layout assertions passed.")
     browser.close()
 srv.shutdown()
