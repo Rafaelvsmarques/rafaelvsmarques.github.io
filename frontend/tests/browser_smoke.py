@@ -130,6 +130,8 @@ with sync_playwright() as p:
     static_light = static_hero.evaluate("(e) => [getComputedStyle(e).backgroundImage,getComputedStyle(e.querySelector('h1')).color,getComputedStyle(e.querySelector('.primary')).backgroundColor]")
     static_theme.click()
     static.wait_for_function("document.documentElement.dataset.theme === 'dark'")
+    # The fallback CTA has a real 180 ms color transition. Require its final dark color.
+    static.wait_for_function("""() => getComputedStyle(document.querySelector('#legacy-shell .hero .primary')).backgroundColor === 'rgb(164, 234, 219)'""")
     static_dark = static_hero.evaluate("(e) => [getComputedStyle(e).backgroundImage,getComputedStyle(e.querySelector('h1')).color,getComputedStyle(e.querySelector('.primary')).backgroundColor]")
     assert all(a != b for a,b in zip(static_light,static_dark)), (static_light,static_dark)
     static_theme.click()
