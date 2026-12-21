@@ -8,9 +8,9 @@ function initFallback(legacy) {
   function initialTheme() {
     try {
       const saved = localStorage.getItem("rm-theme");
-      return ["dark", "light"].includes(saved) ? saved : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      return ["dark", "light"].includes(saved) ? saved : "light";
     }
-    catch { return "dark"; }
+    catch { return "light"; }
   }
   root.dataset.theme = initialTheme();
   const themeButton = legacy.querySelector("#theme");

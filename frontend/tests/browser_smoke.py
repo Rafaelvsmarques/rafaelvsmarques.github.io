@@ -124,6 +124,18 @@ with sync_playwright() as p:
     static.route("**/frontend-dist/portfolio.js*", lambda route: route.abort())
     static.goto(url)
     static.locator("#project-controls").wait_for(state="visible")
+    # V15.1: the static fallback must also participate in the saved theme.
+    static_theme = static.locator("#theme")
+    static_hero = static.locator("#legacy-shell .hero")
+    static_light = static_hero.evaluate("(e) => [getComputedStyle(e).backgroundImage,getComputedStyle(e.querySelector('h1')).color,getComputedStyle(e.querySelector('.primary')).backgroundColor]")
+    static_theme.click()
+    static.wait_for_function("document.documentElement.dataset.theme === 'dark'")
+    # The fallback CTA has a real 180 ms color transition. Require its final dark color.
+    static.wait_for_function("""() => getComputedStyle(document.querySelector('#legacy-shell .hero .primary')).backgroundColor === 'rgb(164, 234, 219)'""")
+    static_dark = static_hero.evaluate("(e) => [getComputedStyle(e).backgroundImage,getComputedStyle(e.querySelector('h1')).color,getComputedStyle(e.querySelector('.primary')).backgroundColor]")
+    assert all(a != b for a,b in zip(static_light,static_dark)), (static_light,static_dark)
+    static_theme.click()
+    static.wait_for_function("document.documentElement.dataset.theme === 'light'")
     static.locator("#search").fill("Ticket triage")
     assert static.get_by_role("heading", name="SupportOps AI", exact=True).is_visible()
     static.locator("#spend").fill("100.50")
@@ -208,11 +220,24 @@ with sync_playwright() as p:
                 assert theme.evaluate("(e)=>getComputedStyle(e).transitionDuration.split(',').every(t=>parseFloat(t)===0)"), (locale,width,mode)
             assert len(hero_styles)==2
             assert all(hero_styles[0][k]!=hero_styles[1][k] for k in hero_styles[0]), (locale,width,hero_styles)
+            # V15.1: sticky navigation leaves content unobscured; locale switch keeps section.
+            # Reduced-motion control above makes anchor jumps deterministic.
+            visual.locator('header nav a[href="#projetos"]').click()
+            visual.wait_for_function("""() => {
+                const h=document.querySelector('#react-root header');
+                const s=document.querySelector('#projetos');
+                return h.querySelector('a[aria-current="location"]')?.hash==='#projetos' &&
+                       s.getBoundingClientRect().top >= h.getBoundingClientRect().bottom-1;
+            }""")
+            assert visual.locator('header nav a[aria-current="location"]').count()==1
+            assert visual.locator('header .language').get_attribute('href').endswith('#projetos')
+            assert visual.locator('#search').get_attribute('aria-controls')=='project-results'
+            assert visual.locator('.filters button').first.get_attribute('aria-controls')=='project-results'
             visual.close()
     print("V15: theme-aware hero, color contrast pairs, keyboard focus, reduced motion, cover and layout — 28 PT/EN/theme/width combinations passed.")
     cover = page.request.get(url + "assets/portfolio-cover.webp")
     assert cover.ok and cover.headers.get("content-type","").startswith("image/"), "cover asset missing"
-    print("V14: PT/EN at seven widths, navigation, cover and horizontal layout assertions passed.")
+    print("V14/V15.1: PT/EN seven widths, active navigation, anchor clearance, language section, accessible filters and cover passed.")
     browser.close()
 srv.shutdown()
 
