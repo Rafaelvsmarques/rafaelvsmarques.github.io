@@ -235,6 +235,81 @@ with sync_playwright() as p:
             assert visual.locator('.filters button').first.get_attribute('aria-controls')=='project-results'
             visual.close()
     print("V15: theme-aware hero, color contrast pairs, keyboard focus, reduced motion, cover and layout — 28 PT/EN/theme/width combinations passed.")
+    # V15.2: actually follow the locale link, including during a smooth anchor transition.
+    # Test each direction at a compact and wide width, both motion preferences.
+    def project_anchor_visible():
+        return """() => {
+            const header = document.querySelector('#react-root header');
+            const target = document.querySelector('#react-root #projetos');
+            if (!header || !target) return false;
+            const top=target.getBoundingClientRect().top;
+            const bottom=header.getBoundingClientRect().bottom;
+            return top >= bottom-2 && top <= Math.min(bottom+48, innerHeight/2) &&
+                  header.querySelector('a[aria-current="location"]')?.hash === '#projetos';
+        }"""
+    for motion in ("no-preference","reduce"):
+        for width in (390,1440):
+            switch = browser.new_page(viewport={"width":width,"height":900},reduced_motion=motion)
+            switch_errors=[]
+            switch.on("pageerror",lambda error:switch_errors.append(str(error)))
+            switch.goto(url+"index.html")
+            switch.locator("#react-root header").wait_for(state="visible")
+            switch.locator('#react-root header nav a[href="#projetos"]').click()
+            switch.wait_for_url("**/index.html#projetos")
+            switch.wait_for_function("document.querySelector('#react-root .language')?.hash==='#projetos'")
+            # Deliberately click during the transition where possible: focus may scroll.
+            switch.locator("#react-root .language").click()
+            switch.wait_for_url("**/en.html#projetos")
+            switch.wait_for_function(project_anchor_visible())
+            assert switch.locator("html").get_attribute("lang")=="en"
+            switch.locator("#react-root .language").click()
+            switch.wait_for_url("**/index.html#projetos")
+            switch.wait_for_function(project_anchor_visible())
+            assert switch.locator("html").get_attribute("lang")=="pt-BR"
+            # Let direct-anchor restoration finish before pressing a realistic scroll key.
+            # A transient match during smooth scrolling is not evidence of a settled page.
+            switch.wait_for_function("""() => new Promise(resolve => {
+                let y=window.scrollY, frames=0, still=0;
+                const tick=()=>{
+                    const current=window.scrollY;
+                    still=Math.abs(current-y)<.5 ? still+1 : 0;
+                    y=current;
+                    if(still>=10 || ++frames>=180) resolve(still>=10);
+                    else requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+            })""")
+            assert switch.evaluate("window.scrollY>50"), (motion,width,"anchor not scrolled")
+            switch.evaluate("""() => {
+                window.__manualEvidence=[];
+                for (const type of ['keydown','wheel','scroll']) {
+                    window.addEventListener(type,e=>{
+                        if (type!=='scroll' || window.__manualEvidence.length<12)
+                            window.__manualEvidence.push({type,key:e.key||'',y:window.scrollY});
+                    },{passive:true});
+                }
+                document.querySelector('#react-root .language').focus({preventScroll:true});
+            }""")
+            # Home on the focused header link is a real, keyboard-driven page scroll.
+            # It must release the explicit destination and restore the natural scrollspy.
+            switch.keyboard.press("Home")
+            try:
+                switch.wait_for_function("""() => window.scrollY<3 &&
+                    document.querySelector('#react-root .language')?.hash==='' &&
+                    !document.querySelector('#react-root header nav [aria-current="location"]')""", timeout=10000)
+            except Exception as error:
+                state=switch.evaluate("""() => ({
+                    y:window.scrollY, url:location.href,
+                    language:document.querySelector('#react-root .language')?.hash,
+                    current:document.querySelector('#react-root header nav [aria-current="location"]')?.hash,
+                    focus:document.activeElement?.outerHTML.slice(0,160),
+                    events:window.__manualEvidence
+                })""")
+                raise AssertionError(("manual Home scroll",motion,width,state)) from error
+            assert not switch_errors, (motion,width,switch_errors)
+            switch.close()
+    print("V15.2 actual PT→EN→PT section anchor, viewport clearance and manual scroll: both motion preferences and 390/1440 widths passed.")
+
     cover = page.request.get(url + "assets/portfolio-cover.webp")
     assert cover.ok and cover.headers.get("content-type","").startswith("image/"), "cover asset missing"
     print("V14/V15.1: PT/EN seven widths, active navigation, anchor clearance, language section, accessible filters and cover passed.")
