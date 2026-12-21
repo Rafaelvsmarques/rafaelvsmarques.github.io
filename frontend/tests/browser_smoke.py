@@ -163,7 +163,10 @@ with sync_playwright() as p:
           const pairs=[['ink','bg',4.5],['muted','bg',4.5],['muted','page-glow',4.5],
             ['muted','surface',4.5],['muted','soft',4.5],['accent','bg',4.5],
             ['accent','surface',4.5],['accent','accent-bg',4.5],['white','accent',4.5],
-            ['control-line','surface',3],['control-line','bg',3],['focus','bg',3]];
+            ['control-line','surface',3],['control-line','bg',3],['focus','bg',3],
+            ['hero-ink','hero-worst',4.5],['hero-sub','hero-worst',4.5],['hero-accent','hero-worst',4.5],
+            ['hero-status','hero-worst',4.5],['hero-primary-ink','hero-primary',4.5],
+            ['hero-secondary-ink','hero-secondary',4.5],['hero-focus','hero-worst',3]];
           for(const tone of ['ai','dev','data','infra','sec','edu'])
             pairs.push(['tone-'+tone+'-ink','tone-'+tone+'-bg',4.5]);
           return pairs.map(([fg,bg,min])=> {
@@ -178,6 +181,7 @@ with sync_playwright() as p:
             visual.goto(url + locale)
             visual.locator("#react-root .hero").wait_for()
             theme = visual.locator(".icon-button")
+            hero_styles = []
             for mode in ("light","dark"):
                 if mode=="dark":
                     theme.click()
@@ -185,6 +189,14 @@ with sync_playwright() as p:
                 assert visual.evaluate("document.documentElement.scrollWidth <= innerWidth"), (locale,width,mode)
                 assert visual.locator(".hero").evaluate("(el) => getComputedStyle(el).backgroundImage.includes('portfolio-cover.webp')"), (locale,width,mode)
                 assert_palette(visual)
+                hero_styles.append(visual.locator(".hero").evaluate("""el => ({
+                    image: getComputedStyle(el).backgroundImage,
+                    title: getComputedStyle(el.querySelector("h1")).color,
+                    accent: getComputedStyle(el.querySelector("h1 span")).color,
+                    primary: getComputedStyle(el.querySelector(".primary")).backgroundColor,
+                    secondary: getComputedStyle(el.querySelector(".secondary")).backgroundColor,
+                    portrait: getComputedStyle(el.querySelector(".portrait")).borderColor
+                })"""))
                 nav = visual.locator(".navbar nav")
                 assert nav.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), (locale,width,mode)
                 for link in visual.locator(".navbar nav a").all():
@@ -194,8 +206,10 @@ with sync_playwright() as p:
                 visual.keyboard.press("Tab")
                 assert visual.evaluate("() => {const e=document.activeElement,s=getComputedStyle(e);return e.matches(':focus-visible') && s.outlineStyle==='solid' && parseFloat(s.outlineWidth)>=3;}"), (locale,width,mode)
                 assert theme.evaluate("(e)=>getComputedStyle(e).transitionDuration.split(',').every(t=>parseFloat(t)===0)"), (locale,width,mode)
+            assert len(hero_styles)==2
+            assert all(hero_styles[0][k]!=hero_styles[1][k] for k in hero_styles[0]), (locale,width,hero_styles)
             visual.close()
-    print("V14.1: color contrast pairs, keyboard focus, reduced motion, cover and layout — 28 PT/EN/theme/width combinations passed.")
+    print("V15: theme-aware hero, color contrast pairs, keyboard focus, reduced motion, cover and layout — 28 PT/EN/theme/width combinations passed.")
     cover = page.request.get(url + "assets/portfolio-cover.webp")
     assert cover.ok and cover.headers.get("content-type","").startswith("image/"), "cover asset missing"
     print("V14: PT/EN at seven widths, navigation, cover and horizontal layout assertions passed.")

@@ -194,3 +194,36 @@ body{background:radial-gradient(ellipse 80% 44rem at 80% 0,var(--page-glow),tran
 @media(prefers-reduced-motion:reduce){
  #react-root :is(a,button,input,select,summary){transition:none!important;animation:none!important}
 }
+
+/* V15: the introduction participates in the theme instead of remaining permanently dark. */
+:root{
+ --hero-wash:linear-gradient(108deg,#f6fbfafb 8%,#e7f3f0f7 52%,#cae6e1ef 100%);
+ --hero-worst:#bdD7D2;
+ --hero-ink:#163744;--hero-sub:#385963;--hero-accent:#075a56;--hero-status:#315d60;
+ --hero-primary:#0a6964;--hero-primary-ink:#fff;--hero-secondary:#f1f8f7;
+ --hero-secondary-ink:#163744;--hero-border:#698b8a;--hero-ring:#61938e;
+ --hero-ring-soft:#61938e55;--hero-ring-faint:#61938e28;--hero-focus:#086b68;
+}
+:root[data-theme="dark"]{
+ --hero-wash:linear-gradient(108deg,#102c3df5 8%,#123c48f0 52%,#20575bec 100%);
+ --hero-worst:#326569;
+ --hero-ink:#f4f8ff;--hero-sub:#e9f3f3;--hero-accent:#a4eadb;--hero-status:#bceae2;
+ --hero-primary:#a4eadb;--hero-primary-ink:#123d42;--hero-secondary:#183c49;
+ --hero-secondary-ink:#f0f8f8;--hero-border:#9ababc;--hero-ring:#97d3ca;
+ --hero-ring-soft:#abf2e54d;--hero-ring-faint:#abf2e528;--hero-focus:#bbf3e8;
+}
+#react-root .hero{
+ background:var(--hero-wash),url("/assets/portfolio-cover.webp") center/cover;
+ color:var(--hero-ink);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+#react-root .hero h1{color:var(--hero-ink)}
+#react-root .hero h1 span{color:var(--hero-accent)}
+#react-root .hero-copy>p{color:var(--hero-sub)}
+#react-root .hero-status{color:var(--hero-status)}
+#react-root .hero .primary{background:var(--hero-primary);color:var(--hero-primary-ink);border-color:var(--hero-primary)}
+#react-root .hero .secondary{background:var(--hero-secondary);color:var(--hero-secondary-ink);border-color:var(--hero-border)}
+#react-root .hero .text-link{color:var(--hero-accent)}
+#react-root .hero .portrait{border-color:var(--hero-ring)}
+#react-root .hero .portrait:before{border-color:var(--hero-ring-soft)}
+#react-root .hero .portrait:after{border-color:var(--hero-ring-faint)}
+#react-root .hero :is(a,button):focus-visible{outline-color:var(--hero-focus)}
