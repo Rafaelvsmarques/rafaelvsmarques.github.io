@@ -9,6 +9,7 @@ Organizei meus projetos em torno de problemas que encontro em suporte, desenvolv
 | Como investigar uma integração instável? | [API Incident Lab](https://github.com/Rafaelvsmarques/api-incident-lab) |
 | Como acompanhar a custódia de um arquivo? | [Evidence Ledger](https://github.com/Rafaelvsmarques/evidence-ledger) |
 | Quando encaminhar um chamado para revisão humana? | [Trilha MG](https://github.com/Rafaelvsmarques/trilha-mg) |
+| Como organizar mudanças de TI e validar critérios de aceite? | [Mudança em Fluxo](https://rafaelvsmarques.github.io/mudanca-em-fluxo/) · [Código](https://github.com/Rafaelvsmarques/mudanca-em-fluxo) |
 
 A interface usa React, TypeScript e Vite. As páginas em HTML mantêm o conteúdo acessível quando o JavaScript está desativado.
 
