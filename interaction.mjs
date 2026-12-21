@@ -1,6 +1,8 @@
 // Small progressive interaction layer for both the React and static portfolio.
 // Native navigation and filtering remain usable when this module is unavailable.
-export function currentSection(sections, offset, atEnd) {
+export function currentSection(sections, offset, atEnd, explicit = "") {
+  // A section explicitly requested by the user is stable throughout smooth/focus scrolling.
+  if (explicit && sections.some(section => section.id === explicit)) return explicit;
   if (atEnd) return sections.at(-1)?.id || '';
   return sections.filter(section => section.top <= offset).at(-1)?.id || '';
 }
@@ -13,6 +15,20 @@ function setup() {
   const root = document.documentElement;
   let header, nav, language, localePath, navLinks = [], sections = [];
   let scheduled = false;
+  let explicitSection = '';
+  function remember(id) {
+    explicitSection = sections.some(section => section.id === id) ? id : '';
+  }
+  function rememberHash() {
+    try { remember(decodeURIComponent(location.hash.slice(1))); }
+    catch { remember(''); }
+  }
+  function release() {
+    if (explicitSection) {
+      explicitSection = '';
+      schedule();
+    }
+  }
   function update() {
     scheduled = false;
     if (!header?.isConnected) return;
@@ -22,7 +38,7 @@ function setup() {
     header.classList.toggle('is-scrolled', window.scrollY > 16);
     const atEnd = window.innerHeight + window.scrollY >= root.scrollHeight - 4;
     const entries = sections.map(section => ({id: section.id, top: section.getBoundingClientRect().top}));
-    const current = currentSection(entries, clearance + 18, atEnd && window.scrollY > 0);
+    const current = currentSection(entries, clearance + 18, atEnd && window.scrollY > 0, explicitSection);
     for (const [link, id] of navLinks) {
       if (id === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -51,6 +67,8 @@ function setup() {
       // Document order matters: Skills precedes Projects in React, and the reverse in the menu.
       const ids = new Set(navLinks.map(entry => entry[1]));
       sections = Array.from(active.querySelectorAll('[id]')).filter(el => ids.has(el.id));
+      // Direct visits and PT/EN links already contain the intentional destination.
+      rememberHash();
       resize?.observe(header);
       if (active.querySelector('main')) resize?.observe(active.querySelector('main'));
       // Apply the measured clearance before any first-frame anchor scrolling.
@@ -67,7 +85,30 @@ function setup() {
   }
   window.addEventListener('scroll', schedule, {passive:true});
   window.addEventListener('resize', schedule, {passive:true});
-  window.addEventListener('hashchange', schedule);
+  window.addEventListener('hashchange', () => {
+    rememberHash();
+    update();
+  });
+  // Mark explicit navigation synchronously, before the hashchange and smooth scroll.
+  // Scrollspy resumes on real scrolling input, not a link's focus/auto-scroll.
+  document.addEventListener('click', event => {
+    const anchor = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+    if (!anchor || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    try { remember(decodeURIComponent(anchor.hash.slice(1))); }
+    catch { remember(''); }
+    update();
+  }, true);
+  window.addEventListener('wheel', release, {passive:true});
+  window.addEventListener('touchmove', release, {passive:true});
+  window.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target instanceof Element && event.target.closest('input,textarea,select,button,[contenteditable="true"],[role="slider"]')) return;
+    if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)) release();
+  });
+  // A click in the native scrollbar gutter is also a manual scrolling intention.
+  window.addEventListener('pointerdown', event => {
+    if (event.clientX >= root.clientWidth && root.clientWidth < innerWidth) release();
+  }, {passive:true});
   // React deliberately replaces the static shell after loading. Rebind to the new shell
   // and refresh filter controls when React replaces nodes, without polling or re-rendering.
   new MutationObserver(refresh).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['hidden']});
