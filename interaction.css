@@ -87,3 +87,27 @@
     animation: none !important;
   }
 }
+
+/* V16.1 — real professional-practice route next to existing section links. */
+#react-root header nav a[data-route="forensics"],
+#legacy-shell header nav a[data-route="forensics"] {
+  color: var(--accent);
+  font-weight: 750;
+}
+:is(#react-root, #legacy-shell) .forensic-cta {
+  color: var(--accent);font-size:.91rem;font-weight:700;
+  display:inline-flex;align-items:center;min-height:44px;line-height:1.35;
+}
+#legacy-shell .forensic-cta {margin-top:8px}
+@media (max-width:980px) {
+  #react-root .navbar, #legacy-shell .header-inner {flex-wrap:wrap;gap:8px}
+  #react-root .navbar nav, #legacy-shell .header-inner nav {
+    order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;justify-content:flex-start;
+    overflow:visible;gap:0 14px;padding:0;
+  }
+  #react-root .navbar nav a, #legacy-shell .header-inner nav a {white-space:nowrap;min-height:40px}
+}
+@media (max-width:380px) {
+  #react-root .navbar nav, #legacy-shell .header-inner nav {gap:0 12px}
+  #react-root .navbar nav a, #legacy-shell .header-inner nav a {font-size:.8rem}
+}
