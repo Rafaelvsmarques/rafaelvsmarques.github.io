@@ -98,6 +98,17 @@ function setup() {
     catch { remember(''); }
     update();
   }, true);
+  // Keyboard focus may move the viewport without a wheel or scroll key. Follow
+  // the section reached by that focus, but do not let focus on the sticky
+  // language control invalidate the explicitly requested anchor.
+  document.addEventListener('focusin', event => {
+    const target = event.target;
+    if (!(target instanceof Element) || !target.matches(':focus-visible') ||
+        !target.closest('main')) return;
+    const section = sections.find(item => item.contains(target));
+    remember(section?.id || '');
+    schedule();
+  });
   window.addEventListener('wheel', release, {passive:true});
   window.addEventListener('touchmove', release, {passive:true});
   window.addEventListener('keydown', event => {

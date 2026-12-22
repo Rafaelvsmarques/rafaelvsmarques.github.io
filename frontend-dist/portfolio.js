@@ -11084,7 +11084,7 @@ function En() {
 				/* @__PURE__ */ k.jsxs("section", {
 					id: "contato",
 					className: "contact section",
-					children: [/* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsx("h2", { children: A("Vamos conversar?", "Let’s connect.") }), /* @__PURE__ */ k.jsx("p", { children: A("Estou aberto a vagas júnior em IA aplicada, automação e desenvolvimento, no Brasil ou em equipes internacionais. Para suporte técnico, busco oportunidades remotas.", "I’m open to junior opportunities in applied AI, automation and development in Brazil and with international teams. For technical support, I’m looking for remote roles.") })] }), /* @__PURE__ */ k.jsxs("div", {
+					children: [/* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsx("h2", { children: A("Vamos conversar?", "Let’s connect.") }), /* @__PURE__ */ k.jsx("p", { children: A("Estou aberto a vagas júnior em IA aplicada, automação e desenvolvimento, no Brasil ou em equipes internacionais. Disponibilidade presencial, híbrida e remota em Belo Horizonte e região metropolitana; nas demais localidades, exclusivamente remota.", "I’m open to junior opportunities in applied AI, automation and development in Brazil and with international teams. Available for on-site, hybrid and remote work in Belo Horizonte and its metropolitan area; remote only elsewhere.") })] }), /* @__PURE__ */ k.jsxs("div", {
 						className: "contact-actions",
 						children: [/* @__PURE__ */ k.jsxs("a", {
 							className: "primary",
