@@ -310,6 +310,38 @@ with sync_playwright() as p:
             switch.close()
     print("V15.2 actual PT→EN→PT section anchor, viewport clearance and manual scroll: both motion preferences and 390/1440 widths passed.")
 
+    # V15.3: a keyboard user who tabs across sections can change language
+    # without unexpectedly returning to the old, explicit anchor.
+    for locale in ("index.html", "en.html"):
+        keyboard = browser.new_page(viewport={"width":390,"height":844},reduced_motion="reduce")
+        keyboard.goto(url+locale)
+        keyboard.locator("#react-root header").wait_for()
+        keyboard.locator('#react-root header nav a[href="#projetos"]').click()
+        keyboard.wait_for_function(project_anchor_visible())
+        for _ in range(160):
+            keyboard.keyboard.press("Tab")
+            if keyboard.evaluate("!!document.activeElement?.closest('#labs')"):
+                break
+        else:
+            raise AssertionError(("Tab did not reach labs",locale))
+        keyboard.wait_for_function("""() => document.querySelector('#react-root header nav a[aria-current="location"]')?.hash === '#labs' &&
+             document.querySelector('#react-root .language')?.hash === '#labs'""")
+        assert keyboard.evaluate("document.activeElement.matches(':focus-visible')")
+        keyboard.locator("#react-root .language").click()
+        keyboard.wait_for_url("**/" + ("en.html" if locale=="index.html" else "index.html") + "#labs")
+        keyboard.close()
+    print("V15.3: Tab from Projects into Labs retains the new section on the language link in both directions.")
+    for locale, phrase in (("index.html","Disponibilidade presencial, híbrida e remota em Belo Horizonte e região metropolitana; nas demais localidades, exclusivamente remota."),
+                           ("en.html","Available for on-site, hybrid and remote work in Belo Horizonte and its metropolitan area; remote only elsewhere.")):
+        for js in (True,False):
+            contact = browser.new_page(java_script_enabled=js)
+            contact.goto(url+locale)
+            root = "#react-root" if js else "#legacy-shell"
+            contact.locator(root+" #contato").get_by_text(phrase,exact=False).wait_for(state="visible")
+            contact.close()
+    print("V15.3: contact geography in both locales and React/static shells passed.")
+
+
     cover = page.request.get(url + "assets/portfolio-cover.webp")
     assert cover.ok and cover.headers.get("content-type","").startswith("image/"), "cover asset missing"
     print("V14/V15.1: PT/EN seven widths, active navigation, anchor clearance, language section, accessible filters and cover passed.")
