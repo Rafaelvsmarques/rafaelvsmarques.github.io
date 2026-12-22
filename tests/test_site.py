@@ -34,6 +34,32 @@ class SiteTests(unittest.TestCase):
     def test_generated_html(self):
         self.assertEqual((ROOT/"index.html").read_text(),build.render("pt"))
         self.assertEqual((ROOT/"en.html").read_text(),build.render("en"))
+    def test_forensic_routes(self):
+        from forensic_pages import render_forensics
+        for key,name,lang,home,other in (("pt","forense.html","pt-BR","index.html","forensics.html"),
+                                         ("en","forensics.html","en","en.html","forense.html")):
+            with self.subTest(name=name):
+                source=(ROOT/name).read_text()
+                self.assertEqual(source,render_forensics(key))
+                parser=Parser();parser.feed(source)
+                self.assertEqual(parser.lang,lang)
+                self.assertEqual(len(parser.ids),len(set(parser.ids)))
+                self.assertIn(f'href="{name}" aria-current="page"',source)
+                self.assertIn(other,parser.refs)
+                self.assertIn(f'{home}#projetos',parser.refs)
+                self.assertIn('assets/rafael.webp',parser.refs)
+                self.assertIn('assets/Curriculo_Publico_Rafael_Marques.pdf',parser.refs)
+                self.assertIn('https://github.com/Rafaelvsmarques/evidence-ledger',parser.refs)
+                self.assertIn(f'data-route="forensics" href="{name}"',(ROOT/home).read_text())
+                for ref in parser.refs:
+                    u=urlparse(ref)
+                    if u.scheme:continue
+                    target=ROOT/u.path if u.path else ROOT/name
+                    self.assertTrue(target.exists(),ref)
+                    if u.fragment:
+                        target_parser=Parser()
+                        target_parser.feed(target.read_text())
+                        self.assertIn(u.fragment,target_parser.ids,ref)
     def test_cache_version(self):
         for name in ("index.html", "en.html"):
             self.assertIn("app.js?v=" + build.app_version(), (ROOT / name).read_text())

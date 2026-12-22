@@ -1,0 +1,57 @@
+/* A professional-practice page in the same ocean palette as the portfolio. */
+.practice-page .site-header{background:var(--bg);backdrop-filter:none}
+.practice-page .brand img{width:40px;height:40px}
+.practice-page .header-inner nav{flex-wrap:wrap}
+.practice-page .header-inner nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.practice-page .header-inner nav a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.practice-page .header-actions{flex-shrink:0}
+.practice-page .header-actions .theme,.practice-page .header-actions .language{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--control-line);border-radius:10px;background:var(--surface);color:var(--text);text-decoration:none}
+.practice-page .header-actions .theme[hidden]{display:none}
+.practice-main h1,.practice-main h2,.practice-main h3,.practice-main p{margin:0}
+.practice-main h1{font-size:clamp(2rem,4.5vw,3.65rem);line-height:1.1;letter-spacing:-.045em;font-weight:800;color:var(--text)}
+.practice-main h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;letter-spacing:-.025em}
+.practice-main h3{font-size:1.12rem;line-height:1.3}
+.practice-main .practice-intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);align-items:center;gap:clamp(22px,5vw,64px);padding:clamp(34px,6vw,76px) 0}
+.practice-main .practice-location{font-size:.84rem;font-weight:650;margin-bottom:12px;color:var(--accent)}
+.practice-main .intro{margin-top:20px;font-size:1.1rem;line-height:1.65;max-width:62ch}
+.practice-main p{color:var(--muted);line-height:1.6}
+.practice-main .practice-profile{display:flex;flex-direction:column;gap:16px;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,32px);background:var(--surface);box-shadow:var(--shadow)}
+.practice-profile img{width:132px;height:132px;object-fit:cover;border-radius:50%;border:4px solid var(--surface2)}
+.practice-profile h2{font-size:1.1rem;letter-spacing:0;margin-bottom:4px}
+.practice-profile p{font-size:.95rem}
+.practice-section{border-top:1px solid var(--line);padding:clamp(28px,4vw,46px) 0}
+.practice-method,.practice-career{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin:22px 0 0;padding:0;list-style:none}
+.practice-method{counter-reset:method}
+.practice-method li{counter-increment:method;padding:0 0 0 44px;position:relative;min-width:0}
+.practice-method li:before{content:counter(method,decimal-leading-zero);position:absolute;left:0;top:0;color:var(--accent);font-weight:750;font-size:.95rem;line-height:1.5}
+.practice-method li p,.practice-career dd{margin:8px 0 0;color:var(--muted);font-size:.95rem;line-height:1.6}
+.practice-career div{border-left:2px solid var(--accent);padding-left:16px}
+.practice-career dt{font-weight:750;color:var(--text)}
+.practice-page .practice-note{margin:12px 0 20px;max-width:70ch}
+.practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.practice-card{border:1px solid var(--line);background:var(--surface);padding:20px;border-radius:14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.practice-card p{font-size:.92rem}
+.practice-card a,.practice-more{font-weight:650;font-size:.93rem;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.practice-card a{margin-top:auto}
+.practice-more{margin-top:16px}
+.practice-contact{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.practice-contact p{margin-top:8px;max-width:60ch}
+.practice-contact .actions{margin-top:0;flex-shrink:0}
+.practice-page .primary,.practice-page .secondary{min-height:44px}
+@media(max-width:980px){
+ .practice-page .header-inner{flex-wrap:wrap;gap:8px}
+ .practice-page .header-inner nav{order:3;flex:1 0 100%;justify-content:flex-start;gap:0 15px}
+}
+@media(max-width:760px){
+ .practice-main .practice-intro{grid-template-columns:minmax(0,1fr)}
+ .practice-main .practice-profile{flex-direction:row;align-items:center}
+ .practice-profile img{width:92px;height:92px;flex-shrink:0}
+ .practice-method,.practice-career,.practice-grid{grid-template-columns:minmax(0,1fr)}
+ .practice-contact{flex-direction:column;align-items:flex-start}
+ .practice-contact .actions{margin-top:0}
+}
+@media(max-width:380px){
+ .practice-page .header-inner nav{gap:0 12px}
+ .practice-profile img{width:72px;height:72px}
+ .practice-main .practice-profile{padding:15px;gap:12px}
+}

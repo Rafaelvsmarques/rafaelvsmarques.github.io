@@ -342,6 +342,68 @@ with sync_playwright() as p:
     print("V15.3: contact geography in both locales and React/static shells passed.")
 
 
+    # V16.1: standalone forensic routes, navigation in both renders,
+    # actual language switching and persistent visual theme across pages.
+    for width in (320,768,1440):
+        for home,route,alternate,target_home in (("index.html","forense.html","forensics.html","en.html"),
+                                                  ("en.html","forensics.html","forense.html","index.html")):
+            practice=browser.new_page(viewport={"width":width,"height":900},reduced_motion="reduce")
+            practice_errors=[]
+            practice.on("pageerror",lambda error:practice_errors.append(str(error)))
+            practice.goto(url+home)
+            practice.locator("#react-root header").wait_for(state="visible")
+            forensic_link=practice.locator('#react-root nav a[data-route="forensics"]')
+            forensic_link.wait_for(state="visible")
+            assert practice.locator('#react-root #sobre a.forensic-cta').get_attribute('href')==route
+            assert practice.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            practice.locator("#react-root .icon-button").click()
+            practice.wait_for_function("document.documentElement.dataset.theme==='dark'")
+            forensic_link.click()
+            practice.wait_for_url("**/"+route)
+            practice.locator("#practice-title").wait_for(state="visible")
+            assert practice.locator("nav a[aria-current=page]").get_attribute("href")==route
+            assert practice.locator("html").get_attribute("data-theme")=="dark"
+            practice.wait_for_function("""() => {
+              const img=document.querySelector('.practice-profile img');
+              return img?.complete && img.naturalWidth>0;
+            }""")
+            dark_bg=practice.locator("body").evaluate("e => getComputedStyle(e).backgroundColor")
+            assert practice.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            practice.locator("#practice-theme").click()
+            light_bg=practice.locator("body").evaluate("e => getComputedStyle(e).backgroundColor")
+            assert dark_bg != light_bg
+            assert practice.locator("html").get_attribute("data-theme")=="light"
+            assert practice.locator("#practice-theme").get_attribute("aria-pressed")=="false"
+            assert practice.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            for link in practice.locator("header nav a").all():
+                assert link.evaluate("e=> {const r=e.getBoundingClientRect();return r.width>0 && r.left>=-1 && r.right<=innerWidth+1;}")
+            practice.locator("header a.language").click()
+            practice.wait_for_url("**/"+alternate)
+            practice.locator("#practice-title").wait_for(state="visible")
+            assert practice.locator("html").get_attribute("lang")==("en" if alternate=="forensics.html" else "pt-BR")
+            assert practice.locator("html").get_attribute("data-theme")=="light"
+            assert practice.locator("nav a[aria-current=page]").get_attribute("href")==alternate
+            assert practice.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            practice.locator("header nav a[href='"+target_home+"#projetos']").click()
+            practice.wait_for_url("**/"+target_home+"#projetos")
+            practice.locator("#react-root #projetos").wait_for(state="visible")
+            practice.wait_for_function(project_anchor_visible())
+            assert practice.locator("html").get_attribute("data-theme")=="light"
+            assert not practice_errors, (home,width,practice_errors)
+            practice.close()
+    # Without JS, the same real routes remain accessible from the original HTML shell.
+    for home,route,alternate in (("index.html","forense.html","forensics.html"),("en.html","forensics.html","forense.html")):
+        nojs=browser.new_page(java_script_enabled=False,viewport={"width":390,"height":844})
+        nojs.goto(url+home)
+        nojs.locator('#legacy-shell nav a[data-route="forensics"]').click()
+        nojs.wait_for_url("**/"+route)
+        assert nojs.locator("#practice-title").is_visible()
+        nojs.locator("header a.language").click()
+        nojs.wait_for_url("**/"+alternate)
+        assert nojs.locator("#practice-title").is_visible()
+        assert nojs.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        nojs.close()
+    print("V16.1: six PT/EN route flows at 320/768/1440, both themes, photo, no overflow, locale navigation, home anchor return, fallback without JS passed.")
     cover = page.request.get(url + "assets/portfolio-cover.webp")
     assert cover.ok and cover.headers.get("content-type","").startswith("image/"), "cover asset missing"
     print("V14/V15.1: PT/EN seven widths, active navigation, anchor clearance, language section, accessible filters and cover passed.")

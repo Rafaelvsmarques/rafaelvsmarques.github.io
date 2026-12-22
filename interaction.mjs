@@ -74,6 +74,26 @@ function setup() {
       // Apply the measured clearance before any first-frame anchor scrolling.
       update();
     }
+    // Static markup already exposes the route. Reapply its real link when
+    // React replaces the fallback, just as we rebind navigation and ARIA.
+    // This keeps the existing compiled app and its project data untouched.
+    const en = document.documentElement.lang === 'en';
+    const forensicFile = en ? 'forensics.html' : 'forense.html';
+    if (nav && !nav.querySelector('[data-route="forensics"]')) {
+      const link = document.createElement('a');
+      link.href = forensicFile;
+      link.dataset.route = 'forensics';
+      link.textContent = en ? 'Forensics' : 'Forense';
+      nav.insertBefore(link, nav.querySelector('a[href="#projetos"]'));
+    }
+    const about = active.querySelector('#sobre .about-aside');
+    if (about && !about.querySelector('.forensic-cta')) {
+      const link = document.createElement('a');
+      link.href = forensicFile;
+      link.className = 'forensic-cta';
+      link.textContent = en ? 'Explore my digital forensics practice →' : 'Conheça minha atuação em computação forense →';
+      about.append(link);
+    }
     const grid = active.querySelector('.project-grid, .projects');
     if (grid) {
       grid.id ||= 'project-results';
