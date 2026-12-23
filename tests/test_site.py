@@ -110,7 +110,7 @@ class SiteTests(unittest.TestCase):
                     self.assertTrue((base / url.path).exists(), ref)
 
     def test_public_asset_list(self):
-        self.assertEqual({p.name for p in (ROOT/"assets").iterdir()},{"logo.webp","rafael.webp","farol.webp","Curriculo_Publico_Rafael_Marques.pdf","portfolio-cover.webp"})
+        self.assertEqual({p.name for p in (ROOT/"assets").iterdir()},{"logo.webp","rafael.webp","farol.webp","Curriculo_Publico_Rafael_Marques.pdf","portfolio-cover.webp","favicon.png","apple-touch-icon.png"})
     def test_visual_cover_metadata(self):
         cover=ROOT/"assets"/"portfolio-cover.webp"
         self.assertLess(cover.stat().st_size, 200000)

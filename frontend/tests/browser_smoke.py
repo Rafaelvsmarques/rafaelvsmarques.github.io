@@ -411,6 +411,54 @@ with sync_playwright() as p:
         assert nojs.evaluate("document.documentElement.scrollWidth <= innerWidth")
         nojs.close()
     print("V16.1: six PT/EN route flows at 320/768/1440, both themes, photo, no overflow, locale navigation, home anchor return, fallback without JS passed.")
+    # V16.3: all real catalog routes, direct links, filtering and keyboard access.
+    for home,project_route,lab_route,skill_route in (
+        ("index.html","projetos.html","laboratorios.html","competencias.html"),
+        ("en.html","projects.html","labs.html","skills.html")):
+        for width in (320,768,1440):
+            explore=browser.new_page(viewport={"width":width,"height":850},reduced_motion="reduce")
+            route_errors=[]
+            explore.on("pageerror",lambda err:route_errors.append(str(err)))
+            explore.goto(url+home)
+            explore.locator("#react-root .launch-grid").wait_for()
+            assert explore.locator("#react-root .launch-card").count()==4
+            explore.locator(f"#react-root .launch-card[href='{project_route}']").click()
+            explore.wait_for_url("**/"+project_route)
+            assert explore.locator(".explore-card").count()==len(projects)
+            assert explore.locator("nav a[aria-current=page]").get_attribute("href")==project_route
+            assert explore.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            explore.locator("#explore-search").fill("Trilha MG")
+            assert explore.locator(".explore-card:visible").count()==1
+            explore.locator("#explore-reset").click()
+            assert explore.locator(".explore-card:visible").count()==len(projects)
+            explore.locator("#explore-category").select_option("ai")
+            assert explore.locator(".explore-card:visible").count()==sum(p["category"]=="ai" for p in projects)
+            explore.locator("#explore-theme").click()
+            assert explore.locator("html").get_attribute("data-theme")=="dark"
+            explore.locator(f"nav a[href='{lab_route}']").click()
+            explore.wait_for_url("**/"+lab_route)
+            assert explore.locator(".explore-card").count()==len(demos)
+            assert explore.locator("html").get_attribute("data-theme")=="dark"
+            assert explore.locator(".explore-card a[href='labs/trilha-mg/']").count()==1
+            assert explore.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            explore.locator(f"nav a[href='{skill_route}']").click()
+            explore.wait_for_url("**/"+skill_route)
+            assert explore.locator(".course-grid li").count()==len(catalog["courses"])
+            assert explore.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            explore.locator("header .language").click()
+            assert explore.locator("html").get_attribute("lang")==("en" if home=="index.html" else "pt-BR")
+            assert explore.locator(".course-grid li").count()==len(catalog["courses"])
+            assert not route_errors,route_errors
+            explore.close()
+        nojs=browser.new_page(java_script_enabled=False,viewport={"width":390,"height":844})
+        nojs.goto(url+home)
+        nojs.locator(f"#legacy-shell .launch-card[href='{project_route}']").click()
+        assert nojs.locator(".explore-card").count()==len(projects)
+        assert nojs.locator(".explore-controls").is_hidden()
+        nojs.locator(f"nav a[href='{lab_route}']").click()
+        assert nojs.locator(".explore-card").count()==len(demos)
+        nojs.close()
+    print("V16.3: six independent PT/EN page flows, search/category, theme continuity, language switch and no-JS links passed.")
     cover = page.request.get(url + "assets/portfolio-cover.webp")
     assert cover.ok and cover.headers.get("content-type","").startswith("image/"), "cover asset missing"
     print("V14/V15.1: PT/EN seven widths, active navigation, anchor clearance, language section, accessible filters and cover passed.")

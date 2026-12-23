@@ -1,6 +1,6 @@
 # Rafael Marques — Portfólio profissional
 
-[Visitar o portfólio](https://rafaelvsmarques.github.io/) · [English](https://rafaelvsmarques.github.io/en.html) · [Laboratórios](labs/) · [Testes](tests/)
+[Visitar o portfólio](https://rafaelvsmarques.github.io/) · [English](https://rafaelvsmarques.github.io/en.html) · [Projetos](https://rafaelvsmarques.github.io/projetos.html) · [Laboratórios](https://rafaelvsmarques.github.io/laboratorios.html) · [Competências](https://rafaelvsmarques.github.io/competencias.html) · [Testes](tests/)
 
 Organizei meus projetos em torno de problemas que encontro em suporte, desenvolvimento e perícia digital. Use a busca do site para explorar um tema ou comece por uma destas perguntas.
 
@@ -11,7 +11,7 @@ Organizei meus projetos em torno de problemas que encontro em suporte, desenvolv
 | Quando encaminhar um chamado para revisão humana? | [Trilha MG](https://github.com/Rafaelvsmarques/trilha-mg) |
 | Como organizar mudanças de TI e validar critérios de aceite? | [Mudança em Fluxo](https://rafaelvsmarques.github.io/mudanca-em-fluxo/) · [Código](https://github.com/Rafaelvsmarques/mudanca-em-fluxo) |
 
-A interface usa React, TypeScript e Vite. As páginas em HTML mantêm o conteúdo acessível quando o JavaScript está desativado.
+A página inicial usa React, TypeScript e Vite. O catálogo, os laboratórios e as competências também têm páginas HTML independentes em português e inglês, geradas do mesmo catálogo, com navegação acessível sem JavaScript. A busca e o tema são aprimoramentos locais, sem serviços externos. Os links anteriores para seções da página inicial permanecem funcionando.
 
 ## Executar localmente
 ```sh
