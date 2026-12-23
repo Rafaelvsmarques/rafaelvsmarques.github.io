@@ -9016,7 +9016,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			en: "See when a request needs human review, check costs and trace each decision.",
 			stack: "Python · FastAPI · SQLite",
 			source: "https://github.com/Rafaelvsmarques/trilha-mg",
-			demo: null
+			demo: "labs/trilha-mg/"
 		},
 		{
 			slug: "supportops-ai",
