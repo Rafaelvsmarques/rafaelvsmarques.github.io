@@ -34,9 +34,9 @@ class StaticFallbackRegression(unittest.TestCase):
             with self.subTest(language=key):
                 html = build.render(key)
                 self.assertEqual(html.count('class="project"'), len(build.projects))
-                self.assertEqual(html.count('class="demo-link"'), len(build.interactive))
+                self.assertEqual(html.count('class="demo-link"'), len(build.demo_projects))
                 for slug, name, *_ in build.projects:
-                    if slug not in build.interactive:
+                    if slug not in build.demo_projects:
                         continue
                     demo = html.split(f'class="demo-link" href="labs/{slug}/"', 1)[1].split("</a>", 1)[0]
                     self.assertIn(f'<span class="sr-only">: {name}</span>', demo)

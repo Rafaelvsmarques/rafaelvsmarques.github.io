@@ -67,7 +67,7 @@ class SiteTests(unittest.TestCase):
     def test_react_catalog_parity(self):
         catalog=json.loads((ROOT/"frontend/src/catalog.json").read_text())
         self.assertEqual([p["slug"] for p in catalog["projects"]],[p[0] for p in build.projects])
-        self.assertEqual({p["slug"] for p in catalog["projects"] if p["demo"]},build.interactive)
+        self.assertEqual({p["slug"] for p in catalog["projects"] if p["demo"]},build.demo_projects)
         self.assertEqual(catalog["courses"],[list(c) for c in build.courses])
         self.assertTrue((ROOT/"frontend-dist/portfolio.js").stat().st_size>0)
         self.assertTrue((ROOT/"frontend-dist/portfolio.css").stat().st_size>0)
@@ -76,6 +76,14 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="react-root" hidden',h)
             self.assertIn('id="legacy-shell"',h)
             self.assertIn(build.enhancement_tags(),h)
+    def test_independent_project_demo(self):
+        catalog=json.loads((ROOT/"frontend/src/catalog.json").read_text())
+        project=next(p for p in catalog["projects"] if p["slug"]=="trilha-mg")
+        self.assertEqual(project["source"],"https://github.com/Rafaelvsmarques/trilha-mg")
+        self.assertEqual(project["demo"],"labs/trilha-mg/")
+        self.assertTrue((ROOT/project["demo"]/"index.html").exists())
+        for key in ("pt","en"):
+            self.assertIn('class="demo-link" href="labs/trilha-mg/"',build.render(key))
     def test_course_list(self):
         self.assertEqual(len(build.courses),37)
         self.assertEqual(len({p[0] for p in build.courses}),37)

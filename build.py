@@ -69,6 +69,8 @@ projects.extend([
 ])
 # Projects deployed under Pages have independent code, tests and README.
 interactive={"workflow-dag-lab","access-review-desk","slo-budget","data-quality-studio","subnet-plan","csv-release-guard","retention-calendar","accessible-service-form","model-router-lab","prompt-contract-lab","rag-chunk-planner","dependency-review-desk","capacity-planner","change-risk-register"}
+# Independent project demos are hosted here, but their source and tests live in their own repositories.
+demo_projects=interactive|{"trilha-mg"}
 courses=[
     ('Fundamentos da IA generativa', 'Generative AI fundamentals'),
     ('Benefícios da Computação em Nuvem', 'Benefits of cloud computing'),
@@ -119,7 +121,7 @@ def export_catalog():
     catalog={"categories":CATEGORIES,"courses":courses,"projects":[
         {"slug":slug,"name":name,"category":category,"pt":pt,"en":en,"stack":tech,
          "source":OWNER+slug if slug not in interactive else OWNER+"rafaelvsmarques.github.io/tree/main/labs/"+slug,
-         "demo":"labs/"+slug+"/" if slug in interactive or slug=="trilha-mg" else None}
+         "demo":"labs/"+slug+"/" if slug in demo_projects else None}
         for slug,name,category,pt,en,tech in projects]}
     dist.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
@@ -163,7 +165,7 @@ def render(key):
         if key=="en":
             tech=english_tech
         source=OWNER+slug if slug not in interactive else OWNER+"rafaelvsmarques.github.io/tree/main/labs/"+slug
-        demo=(f'<a class="demo-link" href="labs/{slug}/">{"Experimentar agora" if key=="pt" else "Try live demo"}<span aria-hidden="true"> →</span><span class="sr-only">: {escape(name)}</span></a>') if slug in interactive or slug=="trilha-mg" else ""
+        demo=(f'<a class="demo-link" href="labs/{slug}/">{"Experimentar agora" if key=="pt" else "Try live demo"}<span aria-hidden="true"> →</span><span class="sr-only">: {escape(name)}</span></a>') if slug in demo_projects else ""
         cards.append(f'<article class="project" data-category="{category}" data-search="{escape(search_text,quote=True)}"><div class="project-top"><span class="type {category}">{tag}</span>'+ (f'<span class="featured">{c["feature"]}</span>' if slug in featured else '')+f'</div><h3>{name}</h3><p>{desc}</p><div class="stack">{escape(tech)}</div><a href="{source}">{c["view"]}<span aria-hidden="true"> ↗</span><span class="sr-only">: {name}</span></a>{demo}</article>')
     course_list="".join(f'<li>{escape(course[ix])}</li>' for course in courses)
     courses_title="Cursos e capacitações" if key=="pt" else "Courses and training"
