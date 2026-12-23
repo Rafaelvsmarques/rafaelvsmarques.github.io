@@ -4,7 +4,6 @@ from html import escape
 import json
 import hashlib
 from forensic_pages import render_forensics
-from explore_pages import ROUTES, render_explore, quick_links, icon_links
 ROOT=Path(__file__).resolve().parent
 
 def legacy_version():
@@ -125,7 +124,6 @@ def export_catalog():
          "demo":"labs/"+slug+"/" if slug in demo_projects else None}
         for slug,name,category,pt,en,tech in projects]}
     dist.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    return catalog
 
 def interaction_tags():
     # One cache key for the small standalone layer, loaded after both layouts.
@@ -150,7 +148,6 @@ def render(key):
     schema=json.dumps({"@context":"https://schema.org","@type":"ProfilePage","url":url,"inLanguage":c["lang"],"mainEntity":{"@type":"Person","name":"Rafael Vitor Silva Marques","url":"https://rafaelvsmarques.github.io/","sameAs":[OWNER.rstrip("/"),LINKEDIN],"image":"https://rafaelvsmarques.github.io/assets/rafael.webp","jobTitle":"IT analyst" if key=="en" else "Analista de TI"}},ensure_ascii=False).replace("</","<\\/")
     metadata=f'<link rel="canonical" href="{url}"><link rel="alternate" hreflang="pt-BR" href="https://rafaelvsmarques.github.io/"><link rel="alternate" hreflang="en" href="https://rafaelvsmarques.github.io/en.html"><link rel="alternate" hreflang="x-default" href="https://rafaelvsmarques.github.io/"><meta property="og:type" content="profile"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(c["lead"],quote=True)}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://rafaelvsmarques.github.io/assets/portfolio-cover.webp"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="533"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{schema}</script>' 
     nav="".join(f'<a href="#{id}">{label}</a>' for id,label in zip(["sobre","projetos","competencias","labs","contato"],c["nav"]))
-    nav += f'<a class="catalog-route" href="{ROUTES[key]["projects"]}">{"Explorar" if key=="pt" else "Explore"}</a>'
     forensic_file="forense.html" if key=="pt" else "forensics.html"
     forensic_label="Forense" if key=="pt" else "Forensics"
     forensic_cta="Conheça minha atuação em computação forense" if key=="pt" else "Explore my digital forensics practice"
@@ -177,11 +174,10 @@ def render(key):
     return f'''<!doctype html>
 <html lang="{c['lang']}" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rafael Marques | {"IA aplicada, automação e TI" if key=="pt" else "Applied AI, automation and IT"}</title><meta name="description" content="{escape(c['lead'],quote=True)}">
-{metadata}<meta name="color-scheme" content="dark light"><script>try{{document.documentElement.dataset.theme=localStorage.getItem("rm-theme")==="dark"?"dark":"light"}}catch{{document.documentElement.dataset.theme="light"}}</script>{icon_links()}<link id="legacy-style" rel="stylesheet" href="styles.css?v={legacy_version()}"><script type="application/json" id="labels">{labels}</script><script type="module" src="app.js?v={app_version()}"></script>{enhancement_tags()}{interaction_tags()}</head>
+{metadata}<meta name="color-scheme" content="dark light"><script>try{{document.documentElement.dataset.theme=localStorage.getItem("rm-theme")==="dark"?"dark":"light"}}catch{{document.documentElement.dataset.theme="light"}}</script><link rel="icon" href="assets/logo.webp"><link id="legacy-style" rel="stylesheet" href="styles.css?v={legacy_version()}"><script type="application/json" id="labels">{labels}</script><script type="module" src="app.js?v={app_version()}"></script>{enhancement_tags()}{interaction_tags()}</head>
 <body><div id="legacy-shell"><a class="skip" href="#main">{c['skip']}</a>
 <header class="site-header"><div class="shell header-inner"><a class="brand" href="{'index.html' if key=='pt' else 'en.html'}"><img src="assets/logo.webp" width="48" height="48" alt="RM"><span>Rafael Marques<small>{'Tecnologia da informação' if key=='pt' else 'Information technology'}</small></span></a><nav aria-label="{'Navegação principal' if key=='pt' else 'Main navigation'}">{nav}</nav><div class="header-actions"><a class="language" href="{c['otherlink']}" lang="{'en' if key=='pt' else 'pt-BR'}">{c['other']}</a><button class="theme" id="theme" type="button" hidden aria-pressed="false" aria-label="{c['theme']}" title="{c['theme']}">◐</button></div></div></header>
-<main id="main"><section class="hero shell" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow">{c['eyebrow']}</p><h1 id="hero-title">{c['headline']}</h1><p class="intro">{c['lead']}</p><div class="hero-tags"><span>{'IA aplicada' if key=='pt' else 'Applied AI'}</span><span>Python / APIs</span><span>{'React em estudo' if key=='pt' else 'Learning React'}</span><span>{'Computação forense' if key=='pt' else 'Digital forensics'}</span></div><div class="actions"><a class="primary" href="{ROUTES[key]['projects']}">{c['cta']} →</a><a class="secondary" href="assets/Curriculo_Publico_Rafael_Marques.pdf">{c['cv']}</a></div></div><div class="portrait-wrap"><img class="portrait" src="assets/rafael.webp" width="640" height="640" alt="Rafael Vitor Silva Marques"><div class="portrait-caption"><strong>Rafael Vitor Silva Marques</strong><span>{'Analista de TI' if key=='pt' else 'IT analyst'}</span></div></div></section>
-{quick_links(key,len(projects),len(demo_projects))}
+<main id="main"><section class="hero shell" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow">{c['eyebrow']}</p><h1 id="hero-title">{c['headline']}</h1><p class="intro">{c['lead']}</p><div class="hero-tags"><span>{'IA aplicada' if key=='pt' else 'Applied AI'}</span><span>Python / APIs</span><span>{'React em estudo' if key=='pt' else 'Learning React'}</span><span>{'Computação forense' if key=='pt' else 'Digital forensics'}</span></div><div class="actions"><a class="primary" href="#projetos">{c['cta']} ↓</a><a class="secondary" href="assets/Curriculo_Publico_Rafael_Marques.pdf">{c['cv']}</a></div></div><div class="portrait-wrap"><img class="portrait" src="assets/rafael.webp" width="640" height="640" alt="Rafael Vitor Silva Marques"><div class="portrait-caption"><strong>Rafael Vitor Silva Marques</strong><span>{'Analista de TI' if key=='pt' else 'IT analyst'}</span></div></div></section>
 <section id="sobre" class="shell section"><div class="section-head"><h2>{c['about']}</h2><p>{c['aboutdesc']}</p></div><div class="split"><article class="panel"><h3>{c['experience']}</h3><p>{c['experiencebody']}</p><a class="forensic-cta" href="{forensic_file}">{forensic_cta} <span aria-hidden="true">→</span></a></article><article class="panel"><h3>{c['formation']}</h3><p>{c['education']}</p></article></div><div class="skills" id="competencias"><h3>{c['current']}</h3><div class="split"><div><h4>{c['applied']}</h4><ul class="chips"><li>Python</li><li>SQLite</li><li>Windows / Linux</li><li>Git / GitHub</li><li>FFmpeg / ffprobe</li><li>Poppler</li><li>Guymager / Autopsy</li><li>SHA-256</li></ul></div><div><h4>{c['learning']}</h4><ul class="chips"><li>HTML / CSS / JavaScript</li><li>TypeScript / React</li><li>FastAPI / Node.js</li><li>PostgreSQL</li><li>Ollama / RAG</li><li>Docker / CI</li><li>WCAG / OWASP</li></ul></div></div></div><article class="panel courses"><h3>{courses_title}</h3><p>{courses_note}</p><ul class="chips">{course_list}</ul></article></section>
 <section id="projetos" class="shell section catalog"><div class="section-head"><h2>{c['catalog']} <span class="count">{len(projects)}</span></h2><p>{c['catalogdesc']}</p></div><div class="controls" id="project-controls" hidden><label for="search" class="sr-only">{c['search']}</label><input type="search" id="search" placeholder="{c['search']}" autocomplete="off"><div class="filters" role="group" aria-label="{c['catalog']}">{filters}</div></div><p id="results" class="results" role="status" aria-live="polite">{len(projects)} {c['results']}</p><div class="projects">{''.join(cards)}</div></section>
 <section id="avaliacao-ia" class="shell section"><div class="section-head"><h2>{'Avaliação de respostas de IA' if key=='pt' else 'AI response evaluation'}</h2><p>{'Demonstração interativa quando JavaScript está disponível; avaliação opcional com modelo local conforme documentação.' if key=='pt' else 'Interactive demo when JavaScript is available; optional local-model evaluation is documented.'}</p><a href="https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/tools">{'Ver código e instruções' if key=='pt' else 'View code and instructions'}</a></div></section>
@@ -191,13 +187,9 @@ def render(key):
 </main><footer class="shell footer"><span>© 2026 Rafael Marques</span><span>{c['foot']}</span><a href="{OWNER}rafaelvsmarques.github.io">{c['repo']} · source</a></footer>
 </div><div id="react-root" hidden></div></body></html>'''
 if __name__=="__main__":
-    catalog=export_catalog()
+    export_catalog()
     (ROOT/"index.html").write_text(render("pt"),encoding="utf-8")
     (ROOT/"en.html").write_text(render("en"),encoding="utf-8")
 
     (ROOT/"forense.html").write_text(render_forensics("pt"),encoding="utf-8")
     (ROOT/"forensics.html").write_text(render_forensics("en"),encoding="utf-8")
-
-    for lang in ROUTES:
-        for tab in ("projects","labs","skills"):
-            (ROOT/ROUTES[lang][tab]).write_text(render_explore(lang,tab,catalog,COPY[lang]),encoding="utf-8")

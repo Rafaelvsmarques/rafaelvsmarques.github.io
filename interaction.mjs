@@ -16,6 +16,7 @@ function setup() {
   let header, nav, language, localePath, navLinks = [], sections = [];
   let scheduled = false;
   let explicitSection = '';
+  let pendingTab = '';
   function remember(id) {
     explicitSection = sections.some(section => section.id === id) ? id : '';
   }
@@ -24,6 +25,7 @@ function setup() {
     catch { remember(''); }
   }
   function release() {
+    pendingTab = '';
     if (explicitSection) {
       explicitSection = '';
       schedule();
@@ -42,6 +44,20 @@ function setup() {
     for (const [link, id] of navLinks) {
       if (id === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
+    }
+    // Animate only a menu destination when its content reaches the viewport.
+    // Native anchors, layout and scrollspy continue to work without animation.
+    if (pendingTab) {
+      const target = sections.find(section => section.id === pendingTab);
+      if (!target || matchMedia('(prefers-reduced-motion: reduce)').matches) pendingTab = '';
+      else {
+        const rect = target.getBoundingClientRect();
+        if (rect.top <= Math.min(clearance + 96, window.innerHeight * .8) && rect.bottom > clearance) {
+          pendingTab = '';
+          target.classList.add('rm-tab-arrival');
+          target.addEventListener('animationend', () => target.classList.remove('rm-tab-arrival'), {once:true});
+        }
+      }
     }
     // Switching languages keeps the visible section; the existing PT/EN URLs stay canonical.
     if (language && localePath) language.setAttribute('href', localeHref(localePath, current));
@@ -116,6 +132,7 @@ function setup() {
     if (!anchor || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     try { remember(decodeURIComponent(anchor.hash.slice(1))); }
     catch { remember(''); }
+    pendingTab = anchor.closest('header nav') ? explicitSection : '';
     update();
   }, true);
   // Keyboard focus may move the viewport without a wheel or scroll key. Follow

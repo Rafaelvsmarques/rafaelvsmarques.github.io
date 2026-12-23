@@ -2,7 +2,6 @@
 from pathlib import Path
 from html import escape
 import hashlib
-from explore_pages import icon_links
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://rafaelvsmarques.github.io/"
@@ -99,7 +98,7 @@ def render_forensics(key):
 <link rel="canonical" href="{SITE+c["file"]}"><link rel="alternate" hreflang="pt-BR" href="{SITE}forense.html"><link rel="alternate" hreflang="en" href="{SITE}forensics.html"><meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website"><meta property="og:title" content="{title} | Rafael Marques"><meta property="og:description" content="{escape(c["intro"],quote=True)}"><meta property="og:url" content="{SITE+c["file"]}"><meta property="og:image" content="{SITE}assets/rafael.webp">
 <script>try{{document.documentElement.dataset.theme=localStorage.getItem("rm-theme")==="dark"?"dark":"light"}}catch{{}}</script>
-{icon_links()}<link rel="stylesheet" href="styles.css?v={base_version}"><link rel="stylesheet" href="forensics.css?v={version}"><script type="module" src="forensics.mjs?v={version}"></script></head>
+<link rel="icon" href="assets/logo.webp"><link rel="stylesheet" href="styles.css?v={base_version}"><link rel="stylesheet" href="forensics.css?v={version}"><script type="module" src="forensics.mjs?v={version}"></script></head>
 <body class="practice-page"><a class="skip" href="#main">{c["skip"]}</a>
 <header class="site-header"><div class="shell header-inner"><a class="brand" href="{c["home"]}"><img src="assets/logo.webp" alt="" width="40" height="40"><span>Rafael Marques</span></a><nav aria-label="{c["nav_label"]}">{nav}</nav><div class="header-actions"><a class="language" href="{c["other"]}" lang="{c["other_lang"]}" hreflang="{c["other_lang"]}">{c["other_label"]}</a><button id="practice-theme" class="theme" type="button" hidden aria-label="{c["mode"]}" aria-pressed="false"><span aria-hidden="true">◐</span></button></div></div></header>
 <main id="main" class="shell practice-main">
