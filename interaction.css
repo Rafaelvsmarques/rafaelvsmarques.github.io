@@ -111,53 +111,9 @@
   #react-root .navbar nav, #legacy-shell .header-inner nav {gap:0 12px}
   #react-root .navbar nav a, #legacy-shell .header-inner nav a {font-size:.8rem}
 }
-/* V16.3 — visual wayfinding: distinct, real pages with shared editorial identity. */
-:root{
- --launch-dev:#e3ebff;--launch-dev-ink:#25488e;
- --launch-ai:#d7f1e5;--launch-ai-ink:#176357;
- --launch-infra:#ffedc4;--launch-infra-ink:#855015;
- --launch-sec:#f5e0f4;--launch-sec-ink:#74437e;
- --hero-wash:linear-gradient(110deg,#fff4ddfc 8%,#f9e7dff5 55%,#cdece5f2 100%);
- --hero-worst:#c9dfd5;--hero-ink:#23354c;--hero-sub:#384c5e;--hero-accent:#8d3927;--hero-status:#315d60;
- --hero-primary:#116c60;--hero-primary-ink:#fff;--hero-secondary:#fff6e8;--hero-secondary-ink:#263c50;
- --hero-border:#7a8a83;--hero-ring:#ac694c;--hero-ring-soft:#ce936457;--hero-ring-faint:#329b9a30;--hero-focus:#a33e24;
-}
-:root[data-theme="dark"]{
- --launch-dev:#293f71;--launch-dev-ink:#ccd9ff;
- --launch-ai:#254942;--launch-ai-ink:#a3f2dc;
- --launch-infra:#59441f;--launch-infra-ink:#ffe0a4;
- --launch-sec:#543959;--launch-sec-ink:#efd0f5;
- --hero-wash:linear-gradient(110deg,#16263ff8 7%,#243b55f7 50%,#233e53ed 100%);
- --hero-worst:#3f5364;--hero-ink:#fff3df;--hero-sub:#e9edf8;--hero-accent:#ffc98d;--hero-status:#bceae2;
- --hero-primary:#a4eadb;--hero-primary-ink:#123d42;--hero-secondary:#263950;--hero-secondary-ink:#f5f1e7;
- --hero-border:#a9a6b0;--hero-ring:#ddb078;--hero-ring-soft:#cda06c60;--hero-ring-faint:#85c4d44d;--hero-focus:#ffcf85;
-}
-#react-root .hero,#legacy-shell .hero{background:var(--hero-wash),url("assets/portfolio-cover.webp") center/cover;border-top:5px solid transparent;background-clip:padding-box,border-box;position:relative;isolation:isolate}
-#react-root .hero::before,#legacy-shell .hero::before{content:"";position:absolute;left:5%;right:5%;top:0;height:5px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#ebac5b 0 25%,#cf7558 25% 50%,#319b8f 50% 75%,#6484d5 75%);pointer-events:none}
-#legacy-shell{--legacy-hero-ink:var(--hero-ink);--legacy-hero-sub:var(--hero-sub);--legacy-hero-primary:var(--hero-primary);--legacy-hero-primary-ink:var(--hero-primary-ink);--legacy-hero-secondary:var(--hero-secondary);--legacy-hero-secondary-ink:var(--hero-secondary-ink);--legacy-hero-border:var(--hero-border);--legacy-hero-focus:var(--hero-focus)}
-#react-root .portrait{border-width:3px;transform:rotate(-2deg);background:var(--hero-secondary);padding:8px;border-radius:32px;box-shadow:12px 12px 0 var(--launch-dev)}
-#react-root .portrait img{border-radius:24px;transform:rotate(2deg)}
-#react-root .portrait:before,#react-root .portrait:after{border-radius:40px;inset:-5%;border-style:dashed}
-#react-root .portrait:after{inset:-12%;border-style:solid}
-#react-root .hero .hero-copy>p{max-width:53ch}
-.launch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-block:18px 8px}
-.launch-card{--launch-tint:var(--launch-dev);--launch-ink:var(--launch-dev-ink);position:relative;display:flex;align-items:center;gap:10px;min-height:108px;min-width:0;border:1px solid color-mix(in srgb,var(--launch-ink) 24%,transparent);border-radius:16px;background:var(--launch-tint);padding:15px;color:var(--launch-ink);text-decoration:none;box-shadow:0 6px 16px #26354a0a}
-.launch-ai{--launch-tint:var(--launch-ai);--launch-ink:var(--launch-ai-ink)}
-.launch-infra{--launch-tint:var(--launch-infra);--launch-ink:var(--launch-infra-ink)}
-.launch-sec{--launch-tint:var(--launch-sec);--launch-ink:var(--launch-sec-ink)}
-.launch-symbol{width:38px;height:38px;flex:none;display:grid;place-items:center;font-size:1.3rem;font-weight:800;border-radius:10px;background:var(--launch-ink);color:var(--launch-tint)}
-.launch-card strong,.launch-card small{display:block;color:var(--launch-ink)}
-.launch-card strong{font-size:1rem;line-height:1.2}
-.launch-card small{font-size:.78rem;line-height:1.35;margin-top:5px}
-.launch-arrow{margin-left:auto;align-self:flex-start;font-weight:800;line-height:1}
-.launch-card:hover{text-decoration:none;box-shadow:0 8px 20px #26354a20}
-#react-root .launch-card:focus-visible,#legacy-shell .launch-card:focus-visible{outline:3px solid var(--hero-focus)}
-@media(max-width:960px){.launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.launch-grid{gap:8px}.launch-card{min-height:88px;padding:11px;gap:8px;align-items:flex-start}.launch-symbol{width:28px;height:28px;font-size:1rem}.launch-card strong{font-size:.85rem}.launch-card small{font-size:.73rem}.launch-arrow{display:none}}
-@media(prefers-reduced-motion:no-preference){.launch-card{transition:transform .18s ease,box-shadow .18s ease}.launch-card:focus-within{transform:translateY(-3px)}@media(hover:hover){.launch-card:hover{transform:translateY(-3px)}}}
-@media(prefers-reduced-motion:reduce){.launch-card{transition:none!important}}
-:is(#react-root,#legacy-shell) header nav a.catalog-route{font-weight:800;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-@media(min-width:821px) and (max-width:1000px){
- #react-root .navbar,#legacy-shell .header-inner{flex-wrap:wrap;gap:6px 16px}
- #react-root .navbar nav,#legacy-shell .header-inner nav{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 18px}
+
+/* Transição discreta das abas: sem alterar cores, dimensões ou posicionamento. */
+@keyframes rm-tab-arrival { from { opacity: .78; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  :is(#react-root,#legacy-shell) .rm-tab-arrival { animation: rm-tab-arrival .24s ease-out; }
 }
