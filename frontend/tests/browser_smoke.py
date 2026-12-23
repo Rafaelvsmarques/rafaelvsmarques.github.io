@@ -154,8 +154,15 @@ with sync_playwright() as p:
         lab.on("pageerror", on_error)
         response = lab.goto(url + project["demo"])
         assert response and response.ok, project["slug"]
-        assert lab.get_by_role("heading", name=project["name"], exact=True).is_visible(), project["slug"]
-        assert lab.locator("form button[type=submit]").count() == 1, project["slug"]
+        if project["slug"] == "trilha-mg":
+            # Independent governance dashboard has its own heading and role-specific forms.
+            assert lab.get_by_role("heading", name="Central de governança de IA", exact=True).is_visible()
+            lab.locator("#query button[type=submit]").click()
+            lab.locator("#history h4").first.wait_for(state="visible")
+            assert "Escolha um exemplo" not in lab.locator("#result").inner_text()
+        else:
+            assert lab.get_by_role("heading", name=project["name"], exact=True).is_visible(), project["slug"]
+            assert lab.locator("form button[type=submit]").count() == 1, project["slug"]
         assert not lab_errors, (project["slug"], lab_errors)
         lab.remove_listener("pageerror", on_error)
     print(f"{len(demos)} web labs loaded successfully.")
