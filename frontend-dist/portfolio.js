@@ -9387,6 +9387,36 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			stack: "JavaScript · Governança",
 			source: "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/change-risk-register",
 			demo: "labs/change-risk-register/"
+		},
+		{
+			slug: "web-development-labs",
+			name: "Web Development Labs",
+			category: "dev",
+			pt: "Sete laboratórios independentes de frontend e backend, com exercícios documentados e testes.",
+			en: "Seven independent frontend and backend labs with documented exercises and tests.",
+			stack: "JavaScript · React · Angular · Vue · Django",
+			source: "https://github.com/Rafaelvsmarques/web-development-labs",
+			demo: null
+		},
+		{
+			slug: "Javascrpit",
+			name: "JavaScript — 2024",
+			category: "dev",
+			pt: "Exercícios de JavaScript preservados desde 2024, com laboratório de Service Desk acrescentado posteriormente.",
+			en: "JavaScript exercises preserved since 2024, with a Service Desk lab added later.",
+			stack: "JavaScript · HTML/CSS",
+			source: "https://github.com/Rafaelvsmarques/Javascrpit",
+			demo: null
+		},
+		{
+			slug: "CRUDemPHPeMysql",
+			name: "CRUD PHP/MySQL — 2025",
+			category: "dev",
+			pt: "Projeto acadêmico legado de 2025, modernizado com consultas parametrizadas, validação e testes.",
+			en: "Legacy 2025 learning project, modernized with parameterized queries, validation and tests.",
+			stack: "PHP · MySQL · SQL",
+			source: "https://github.com/Rafaelvsmarques/CRUDemPHPeMysql",
+			demo: null
 		}
 	]
 }, ee = (e) => e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -10131,7 +10161,7 @@ var sn = [
 	{
 		title: ["Computação forense", "Digital forensics"],
 		level: ["Experiência profissional", "Professional experience"],
-		description: ["Integridade de arquivos, evidências digitais e laudos, com confidencialidade.", "File integrity, digital evidence and technical reports, with confidentiality."],
+		description: ["Integridade de arquivos, evidências digitais e laudos, com confidencialidade. Formação complementar no Curso Beta (jan.–fev. 2026).", "File integrity, digital evidence and technical reports, with confidentiality. Additional training at Curso Beta (Jan–Feb 2026)."],
 		tech: [
 			"SHA-256",
 			"FFmpeg",
@@ -10381,11 +10411,11 @@ var fn = "https://github.com/Rafaelvsmarques", pn = "https://www.linkedin.com/in
 	IA: "AI"
 }, yn = [
 	"trilha-mg",
-	"supportops-ai",
-	"agent-guardrails",
-	"retrieval-eval-bench",
-	"api-incident-lab",
-	"workflow-dag-lab"
+	"web-development-labs",
+	"evidence-ledger",
+	"infrawatch",
+	"Javascrpit",
+	"CRUDemPHPeMysql"
 ], bn = {
 	ai: Te,
 	dev: C,
@@ -10944,7 +10974,7 @@ function En() {
 					children: [
 						/* @__PURE__ */ k.jsxs("div", {
 							className: "section-heading",
-							children: [/* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsx("h2", { children: A("Projetos selecionados", "Selected projects") }), /* @__PURE__ */ k.jsx("p", { children: A("Escolhi seis projetos para mostrar como trabalho. Usei dados fictícios para que você possa repetir os testes.", "A few of the projects I use to practise AI, automation and development. They are learning labs with documentation and synthetic data.") })] }), /* @__PURE__ */ k.jsxs("a", {
+							children: [/* @__PURE__ */ k.jsxs("div", { children: [/* @__PURE__ */ k.jsx("h2", { children: A("Projetos selecionados", "Selected projects") }), /* @__PURE__ */ k.jsx("p", { children: A("Quatro projetos recentes e dois estudos históricos mostram minha evolução em desenvolvimento, IA, infraestrutura e segurança. Os laboratórios usam dados fictícios.", "Four recent projects and two historical studies show my progression in development, AI, infrastructure and security. The labs use synthetic data.") })] }), /* @__PURE__ */ k.jsxs("a", {
 								className: "text-link",
 								href: fn,
 								children: [

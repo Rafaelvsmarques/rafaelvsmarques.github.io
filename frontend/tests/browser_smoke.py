@@ -52,6 +52,9 @@ with sync_playwright() as p:
     assert page.locator("#search").input_value()==""
     assert page.locator(".project-grid .project-card").count()==9
     assert page.locator('.featured-grid a[href="https://github.com/Rafaelvsmarques/trilha-mg"]').count()==1
+    assert page.locator(".featured-grid .project-card").count()==6
+    for repo in ['trilha-mg', 'web-development-labs', 'evidence-ledger', 'infrawatch', 'Javascrpit', 'CRUDemPHPeMysql']:
+        assert page.locator(f'.featured-grid a[href="https://github.com/Rafaelvsmarques/{repo}"]').count()==1
     page.get_by_role("button",name="Todos",exact=True).click()
     page.locator("#search").fill("")
     page.get_by_role("combobox", name="Impacto", exact=True).select_option("critical")

@@ -18,12 +18,12 @@ class Parser(HTMLParser):
         for k in ("href","src"):
             if k in a:self.refs.append(a[k])
 class SiteTests(unittest.TestCase):
-    def test_catalog(self):self.assertEqual(len(build.projects),38);self.assertEqual(len({p[0] for p in build.projects}),38)
+    def test_catalog(self):self.assertEqual(len(build.projects),41);self.assertEqual(len({p[0] for p in build.projects}),41)
     def test_html_and_internal_links(self):
         for name,lang in (("index.html","pt-BR"),("en.html","en")):
             with self.subTest(name=name):
                 parser=Parser();parser.feed((ROOT/name).read_text())
-                self.assertEqual(parser.lang,lang);self.assertEqual(parser.projects,38)
+                self.assertEqual(parser.lang,lang);self.assertEqual(parser.projects,41)
                 self.assertEqual(len(parser.ids),len(set(parser.ids)))
                 self.assertTrue(all(i.get("alt") for i in parser.images))
                 for ref in parser.refs:
@@ -31,6 +31,10 @@ class SiteTests(unittest.TestCase):
                     if u.scheme:continue
                     if u.path:self.assertTrue((ROOT/u.path).exists(),ref)
                     elif u.fragment:self.assertIn(u.fragment,parser.ids)
+    def test_featured_projects(self):
+        self.assertEqual(build.featured, {'web-development-labs', 'infrawatch', 'CRUDemPHPeMysql', 'trilha-mg', 'Javascrpit', 'evidence-ledger'})
+        for key in ("pt","en"):
+            self.assertEqual(build.render(key).count('class="featured"'),6)
     def test_generated_html(self):
         self.assertEqual((ROOT/"index.html").read_text(),build.render("pt"))
         self.assertEqual((ROOT/"en.html").read_text(),build.render("en"))
@@ -47,7 +51,9 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(f'href="{name}" aria-current="page"',source)
                 self.assertIn(other,parser.refs)
                 self.assertIn(f'{home}#projetos',parser.refs)
-                self.assertIn('assets/rafael.webp',parser.refs)
+                self.assertIn('assets/rafael-forense.png',parser.refs)
+                self.assertNotIn('assets/rafael.webp',parser.refs)
+                self.assertIn('Curso Beta',source)
                 self.assertIn('assets/Curriculo_Publico_Rafael_Marques.pdf',parser.refs)
                 self.assertIn('https://github.com/Rafaelvsmarques/evidence-ledger',parser.refs)
                 self.assertIn(f'data-route="forensics" href="{name}"',(ROOT/home).read_text())
@@ -110,7 +116,7 @@ class SiteTests(unittest.TestCase):
                     self.assertTrue((base / url.path).exists(), ref)
 
     def test_public_asset_list(self):
-        self.assertEqual({p.name for p in (ROOT/"assets").iterdir()},{"logo.webp","rafael.webp","farol.webp","Curriculo_Publico_Rafael_Marques.pdf","portfolio-cover.webp"})
+        self.assertEqual({p.name for p in (ROOT/"assets").iterdir()},{"logo.webp","rafael.webp","farol.webp","Curriculo_Publico_Rafael_Marques.pdf","portfolio-cover.webp","rafael-forense.png"})
     def test_visual_cover_metadata(self):
         cover=ROOT/"assets"/"portfolio-cover.webp"
         self.assertLess(cover.stat().st_size, 200000)

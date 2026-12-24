@@ -551,6 +551,36 @@
       "stack": "JavaScript · Governança",
       "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/labs/change-risk-register",
       "demo": "labs/change-risk-register/"
+    },
+    {
+      "slug": "web-development-labs",
+      "name": "Web Development Labs",
+      "category": "dev",
+      "pt": "Sete laboratórios independentes de frontend e backend, com exercícios documentados e testes.",
+      "en": "Seven independent frontend and backend labs with documented exercises and tests.",
+      "stack": "JavaScript · React · Angular · Vue · Django",
+      "source": "https://github.com/Rafaelvsmarques/web-development-labs",
+      "demo": null
+    },
+    {
+      "slug": "Javascrpit",
+      "name": "JavaScript — 2024",
+      "category": "dev",
+      "pt": "Exercícios de JavaScript preservados desde 2024, com laboratório de Service Desk acrescentado posteriormente.",
+      "en": "JavaScript exercises preserved since 2024, with a Service Desk lab added later.",
+      "stack": "JavaScript · HTML/CSS",
+      "source": "https://github.com/Rafaelvsmarques/Javascrpit",
+      "demo": null
+    },
+    {
+      "slug": "CRUDemPHPeMysql",
+      "name": "CRUD PHP/MySQL — 2025",
+      "category": "dev",
+      "pt": "Projeto acadêmico legado de 2025, modernizado com consultas parametrizadas, validação e testes.",
+      "en": "Legacy 2025 learning project, modernized with parameterized queries, validation and tests.",
+      "stack": "PHP · MySQL · SQL",
+      "source": "https://github.com/Rafaelvsmarques/CRUDemPHPeMysql",
+      "demo": null
     }
   ]
 }

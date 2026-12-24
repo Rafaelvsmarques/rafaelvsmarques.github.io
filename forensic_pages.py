@@ -16,6 +16,10 @@ PAGES = {
         "location":"Belo Horizonte, MG · Brasil",
         "scope":"Atuação profissional",
         "scope_detail":"Justiça do Trabalho e Justiça Estadual (TRT-3, TJMG e TJSP). Diligências presenciais ou remotas, conforme o escopo de cada trabalho.",
+        "photo_alt":"Retrato ilustrativo de Rafael Marques em ambiente de investigação digital",
+        "training_title":"Formação complementar — Curso Beta",
+        "training_note":"Certificados liberados entre janeiro e fevereiro de 2026. Cursos destinados a tecnólogos da informação.",
+        "training":["Perícia Digital","Passo a passo da Perícia Judicial","Assistentes Técnicos Judiciais","Formação de Peritos Judiciais"],
         "method_title":"Como conduzo uma análise técnica",
         "method":[
             ("Escopo e quesitos","Delimitar o objeto da análise, as questões técnicas e o material disponibilizado."),
@@ -50,6 +54,10 @@ PAGES = {
         "location":"Belo Horizonte, Brazil",
         "scope":"Professional practice",
         "scope_detail":"Brazilian labour and state courts (TRT-3, TJMG and TJSP). On-site or remote examinations according to the scope of the assignment.",
+        "photo_alt":"Illustrative portrait of Rafael Marques in a digital investigation setting",
+        "training_title":"Additional training — Curso Beta",
+        "training_note":"Course certificates released between January and February 2026. Training for information technology graduates.",
+        "training":["Digital Forensics","Step-by-step Judicial Examination","Judicial Technical Assistants","Judicial Expert Training"],
         "method_title":"How I approach a technical examination",
         "method":[
             ("Scope and technical questions","Define the scope, technical questions and material available for examination."),
@@ -91,20 +99,22 @@ def render_forensics(key):
     methods="".join(f'<li><h3>{escape(h)}</h3><p>{escape(p)}</p></li>' for h,p in c["method"])
     careers="".join(f'<div><dt>{escape(h)}</dt><dd>{escape(p)}</dd></div>' for h,p in c["career"])
     labs="".join(f'<article class="practice-card"><h3>{escape(h)}</h3><p>{escape(p)}</p><a href="{GITHUB}/{slug}" aria-label="{escape(c["code"]+": "+h,quote=True)}">{escape(c["code"])} <span aria-hidden="true">↗</span></a></article>' for h,p,slug in c["labs"])
+    training="".join(f'<li>{escape(course)}</li>' for course in c["training"])
     title=escape(c["title"])
     return f'''<!doctype html>
 <html lang="{c["lang"]}" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | Rafael Marques</title><meta name="description" content="{escape(c["intro"],quote=True)}">
 <link rel="canonical" href="{SITE+c["file"]}"><link rel="alternate" hreflang="pt-BR" href="{SITE}forense.html"><link rel="alternate" hreflang="en" href="{SITE}forensics.html"><meta name="color-scheme" content="light dark">
-<meta property="og:type" content="website"><meta property="og:title" content="{title} | Rafael Marques"><meta property="og:description" content="{escape(c["intro"],quote=True)}"><meta property="og:url" content="{SITE+c["file"]}"><meta property="og:image" content="{SITE}assets/rafael.webp">
+<meta property="og:type" content="website"><meta property="og:title" content="{title} | Rafael Marques"><meta property="og:description" content="{escape(c["intro"],quote=True)}"><meta property="og:url" content="{SITE+c["file"]}"><meta property="og:image" content="{SITE}assets/rafael-forense.png">
 <script>try{{document.documentElement.dataset.theme=localStorage.getItem("rm-theme")==="dark"?"dark":"light"}}catch{{}}</script>
 <link rel="icon" href="assets/logo.webp"><link rel="stylesheet" href="styles.css?v={base_version}"><link rel="stylesheet" href="forensics.css?v={version}"><script type="module" src="forensics.mjs?v={version}"></script></head>
 <body class="practice-page"><a class="skip" href="#main">{c["skip"]}</a>
 <header class="site-header"><div class="shell header-inner"><a class="brand" href="{c["home"]}"><img src="assets/logo.webp" alt="" width="40" height="40"><span>Rafael Marques</span></a><nav aria-label="{c["nav_label"]}">{nav}</nav><div class="header-actions"><a class="language" href="{c["other"]}" lang="{c["other_lang"]}" hreflang="{c["other_lang"]}">{c["other_label"]}</a><button id="practice-theme" class="theme" type="button" hidden aria-label="{c["mode"]}" aria-pressed="false"><span aria-hidden="true">◐</span></button></div></div></header>
 <main id="main" class="shell practice-main">
-<section class="practice-intro" aria-labelledby="practice-title"><div><p class="practice-location">{c["location"]}</p><h1 id="practice-title">{title}</h1><p class="intro">{c["intro"]}</p><div class="actions"><a class="primary" href="{LINKEDIN}">LinkedIn <span aria-hidden="true">↗</span></a><a class="secondary" href="assets/Curriculo_Publico_Rafael_Marques.pdf">{c["resume"]}</a></div></div><aside class="practice-profile"><img src="assets/rafael.webp" alt="Rafael Marques" width="640" height="640"><div><h2>Rafael Marques</h2><p>{c["scope_detail"]}</p></div></aside></section>
+<section class="practice-intro" aria-labelledby="practice-title"><div><p class="practice-location">{c["location"]}</p><h1 id="practice-title">{title}</h1><p class="intro">{c["intro"]}</p><div class="actions"><a class="primary" href="{LINKEDIN}">LinkedIn <span aria-hidden="true">↗</span></a><a class="secondary" href="assets/Curriculo_Publico_Rafael_Marques.pdf">{c["resume"]}</a></div></div><aside class="practice-profile"><img src="assets/rafael-forense.png" alt="{escape(c["photo_alt"],quote=True)}" width="500" height="500"><div><h2>Rafael Marques</h2><p>{c["scope_detail"]}</p></div></aside></section>
 <section class="practice-section" aria-labelledby="method"><h2 id="method">{c["method_title"]}</h2><ol class="practice-method">{methods}</ol></section>
 <section class="practice-section" aria-labelledby="career"><h2 id="career">{c["career_title"]}</h2><dl class="practice-career">{careers}</dl></section>
+<section class="practice-section" aria-labelledby="training"><h2 id="training">{c["training_title"]}</h2><p class="practice-note">{c["training_note"]}</p><ul class="chips">{training}</ul></section>
 <section class="practice-section" aria-labelledby="labs"><h2 id="labs">{c["labs_title"]}</h2><p class="practice-note">{c["labs_intro"]}</p><div class="practice-grid">{labs}</div><a class="practice-more" href="{c["home"]}#projetos">{c["all_projects"]} <span aria-hidden="true">→</span></a></section>
 <section class="practice-section practice-contact" aria-labelledby="contact"><div><h2 id="contact">{c["contact_title"]}</h2><p>{c["contact_intro"]}</p></div><div class="actions"><a class="secondary" href="{c["home"]}">{c["back"]}</a><a class="primary" href="{LINKEDIN}">LinkedIn <span aria-hidden="true">↗</span></a></div></section>
 </main><footer class="shell footer"><span>© 2026 Rafael Marques</span><span>{c["footer"]}</span><a href="{GITHUB}/rafaelvsmarques.github.io">{c["source"]}</a></footer></body></html>'''

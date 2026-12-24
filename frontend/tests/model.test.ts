@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {filterProjects,triage,contrast,campaign,metricInput} from '../src/model.ts';
 import fs from 'node:fs';
 const data=JSON.parse(fs.readFileSync(new URL('../src/catalog.json',import.meta.url),'utf8'));
-test('38 unique catalog projects and 37 unique learning titles',()=>{assert.equal(data.projects.length,38);assert.equal(new Set(data.projects.map((p:any)=>p.slug)).size,38);assert.equal(data.courses.length,37);assert.equal(new Set(data.courses.map((c:any)=>c[0])).size,37);assert.equal(data.projects.filter((p:any)=>p.demo).length,15)});
+test('41 unique catalog projects and 37 unique learning titles',()=>{assert.equal(data.projects.length,41);assert.equal(new Set(data.projects.map((p:any)=>p.slug)).size,41);assert.equal(data.courses.length,37);assert.equal(new Set(data.courses.map((c:any)=>c[0])).size,37);assert.equal(data.projects.filter((p:any)=>p.demo).length,15)});
 test('Trilha MG links to its independent source and public demonstration',()=>{const project=data.projects.find((p:any)=>p.slug==='trilha-mg');assert.equal(project.source,'https://github.com/Rafaelvsmarques/trilha-mg');assert.equal(project.demo,'labs/trilha-mg/')});
 test('search bilingual and accent insensitive',()=>{assert.equal(filterProjects(data.projects,'SUPPORTOPS','all').length,1);assert.ok(filterProjects(data.projects,'triagem','all').length>0);assert.ok(filterProjects(data.projects,'seguranca','all').length>0);assert.equal(filterProjects(data.projects,'zz-nothing','all').length,0)});
 test('filters combine with query',()=>{assert.equal(filterProjects(data.projects,'SupportOps','ai').length,1);assert.equal(filterProjects(data.projects,'SupportOps','sec').length,0)});
