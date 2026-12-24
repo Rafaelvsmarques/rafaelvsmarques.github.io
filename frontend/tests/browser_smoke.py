@@ -111,7 +111,8 @@ with sync_playwright() as p:
     assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
     mobile.get_by_role("button",name="IA e automação").click()
     assert mobile.locator(".project-grid .project-card").count()==sum(p["category"] == "ai" for p in projects)
-    assert mobile.get_by_role("heading",name="Agent Guardrails").count()==2
+    assert mobile.locator(".project-grid").get_by_role("heading",name="Agent Guardrails").count()==1
+    assert mobile.locator(".featured-grid").get_by_role("heading",name="Trilha MG").count()==1
     print("Mobile: viewport 390x844, no overflow, AI category passed.")
     assert page.locator("#legacy-shell").count()==0
     assert page.locator("#labs .lab-links a").count()==len(demos)
