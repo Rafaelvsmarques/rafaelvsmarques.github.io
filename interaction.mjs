@@ -110,6 +110,13 @@ function setup() {
       link.textContent = en ? 'Explore my digital forensics practice →' : 'Conheça minha atuação em computação forense →';
       about.append(link);
     }
+    // The static generator is the source of the bilingual FAROL information.
+    // Reuse its template in the React layout; leave metrics and state intact.
+    const farol = active.querySelector('.farol-intro')?.closest('article');
+    const farolInfo = document.getElementById('farol-info-template');
+    if (farol && farolInfo && !farol.querySelector('.farol-info')) {
+      farol.querySelector('.farol-intro').after(farolInfo.content.cloneNode(true));
+    }
     const grid = active.querySelector('.project-grid, .projects');
     if (grid) {
       grid.id ||= 'project-results';

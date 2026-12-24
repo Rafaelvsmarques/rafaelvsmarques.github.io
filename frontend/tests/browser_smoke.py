@@ -34,6 +34,9 @@ with sync_playwright() as p:
         assert page.locator("#avaliacao-ia .eval-panes p[lang=en]").count() == 2
         assert page.locator("#avaliacao-ia pre[lang=en]").count() == 1
     assert_project_accessibility(page)
+    page.locator("#react-root .farol-info a").first.wait_for(state="visible")
+    assert "hotmart.com/en/club/" in page.locator("#react-root .farol-info a").first.get_attribute("href")
+    assert page.locator("#react-root .farol-info").count()==1
     page.locator(".courses-details summary").click()
     assert page.locator(".courses-details li").count() == len(catalog["courses"]) == 37
     assert page.get_by_text("Processamento de Linguagem Natural", exact=True).is_visible()
