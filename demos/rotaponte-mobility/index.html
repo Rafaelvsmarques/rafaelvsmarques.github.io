@@ -1,0 +1,99 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Simula a reserva de uma experiência. Aplica o desconto por pessoa até o saldo disponível e mostra o valor a pagar.">
+<meta property="og:title" content="RotaPonte Mobility">
+<meta property="og:description" content="Simula a reserva de uma experiência. Aplica o desconto por pessoa até o saldo disponível e mostra o valor a pagar.">
+<meta property="og:type" content="website">
+<title>RotaPonte Mobility</title><link rel="stylesheet" href="assets/design.css"><link rel="stylesheet" href="assets/brands.css">
+<link rel="stylesheet" href="assets/layouts.css">
+<link rel="stylesheet" href="rotaponte.css">
+<script type="module" src="assets/product-ui.mjs?v=d6886a6fe967"></script>
+<script type="module" src="assets/business-ui.mjs"></script>
+<script type="module" src="assets/disclosure-ui.mjs?v=e12-zh1"></script>
+<script type="module" src="assets/anchor-ui.mjs?v=f0c7e39f35e8"></script>
+<script type="module" src="assets/audience-ui.mjs?v=e12-zh1"></script>
+</head>
+<body data-product="rotaponte"><a href="#main" class="skip" data-w="skip">Pular ao conteúdo</a>
+<header><a class="brand" href="#main"><svg viewBox="0 0 40 40" class="symbol" aria-hidden="true"><path d="M5 32 14 17l5 8 8-15 10 22H5Z" fill="currentColor"/><circle cx="11" cy="9" r="5" fill="#e26b42"/><path d="M12 33c0-6 17-2 15-10" stroke="#fff6e7" stroke-width="3" fill="none"/></svg><span id="name">RotaPonte Mobility</span></a><nav class="nav"><a href="#workflow" data-w="home">Simular</a><label class="sr" for="language" data-w="language">Idioma</label><select id="language"><option value="pt-BR">PT</option><option value="en">EN</option><option value="zh-Hans">简体中文</option></select></nav></header>
+<main id="main" tabindex="-1">
+<noscript>Ative o JavaScript para simular. Use apenas exemplos fictícios. / Enable JavaScript to run this demo with sample data. / 请启用 JavaScript，仅使用模拟数据。</noscript>
+    <section class="product-title" aria-labelledby="headline">
+      <div class="brand-copy">
+        <span class="tag" data-w="simulation">Simulação com dados fictícios</span>
+        <h1 id="headline"></h1>
+      </div>
+      <img src="assets/serra.svg" width="660" height="370" alt="">
+    </section>
+
+    <div class="reservation">
+      <section class="panel config" aria-labelledby="tour-heading">
+        <h2 id="tour-heading" data-w="inputs">Seu passeio</h2>
+        <details id="sample-guide">
+<summary data-w="details">Como testar o exemplo</summary>
+<p data-w="sampleText">O passeio cultural para duas pessoas custa R$ 130. Com R$ 6 de benefício, o total cai para R$ 124.</p>
+<p data-w="sampleNote">Use apenas dados fictícios.</p>
+</details>
+<form id="workflow" class="form" autocomplete="off" tabindex="-1">
+          <div id="fields" class="form"></div>
+          <div class="actions">
+            <button type="submit" data-w="run" aria-controls="result">Calcular benefício</button>
+            <button id="reset" class="secondary" type="button" data-w="reset">Reiniciar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="travel-pass" aria-labelledby="result-heading">
+        <h2 id="result-heading" class="sr" data-w="result">Resultado do cenário</h2>
+        <div id="brand-figure" class="brand-figure" aria-live="polite"></div>
+        <div class="panel outcome">
+          <div id="result" class="summary result" aria-live="polite"></div>
+          <button id="confirm" type="button" disabled aria-controls="result history">Confirmar</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="history-panel" aria-labelledby="history-title">
+      <h2 id="history-title">Trilha desta sessão</h2>
+      <div id="history" aria-live="polite"></div>
+    </section>
+
+    <div class="rp-more">
+      <details id="benefit-rules">
+        <summary>
+          <span lang="pt-BR">Como funciona o benefício</span>
+          <span lang="en">How the discount works</span>
+          <span lang="zh-Hans">优惠规则</span>
+        </summary>
+        <p id="description"></p>
+        <div class="steps" id="steps"></div>
+        <p id="note"></p>
+      </details>
+
+      <details id="commercial">
+        <summary>
+          <span lang="pt-BR">Proposta e viabilidade comercial</span>
+          <span lang="en">Product proposal and business model</span>
+          <span lang="zh-Hans">产品提案与商业可行性</span>
+        </summary>
+        <p id="sector" class="eyebrow"></p>
+        <p id="market"></p>
+        <section id="audience-context" class="panel audience-context"></section>
+        <section id="business-case" class="panel business-case" aria-labelledby="business-heading"></section>
+      </details>
+
+      <details id="advanced-validation" class="advanced-validation">
+        <summary id="advanced-label">Validação técnica e privacidade</summary>
+        <section id="disclosure-case" class="panel disclosure-case" aria-labelledby="disclosure-heading"></section>
+        <section id="independent-anchor" class="panel independent-anchor" aria-labelledby="independent-heading"></section>
+      </details>
+    </div>
+    <div class="rp-meta">
+      <div>
+        <p data-w="disclaimer">Dados fictícios.</p>
+        <p id="mode" role="status">Conectando à demonstração…</p>
+      </div>
+      
+    </div>
+  </main>
+<footer><span>Rafael Marques · 2026</span><span data-w="demo">Demonstração local</span></footer></body></html>

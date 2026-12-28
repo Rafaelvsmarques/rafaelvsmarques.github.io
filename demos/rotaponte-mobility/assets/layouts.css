@@ -1,0 +1,285 @@
+/* Product-specific layouts. Shared form state, focus treatment and advanced
+   controls stay in the common layers. Each workflow follows its reading order. */
+body[data-product] {
+  --gap: clamp(16px, 2vw, 28px);
+  --edge: clamp(18px, 3vw, 36px);
+  overflow-wrap: anywhere;
+}
+body[data-product] :is(.brand-copy,.form,.field,.nav,.step,.credential,.travel-pass,.queue,.rail,.totals,.scale) { min-width: 0 }
+body[data-product] .brand { font-size: 1.32rem; line-height: 1.18 }
+.symbol { width: 38px; height: 38px; flex: none; color: var(--green) }
+body[data-product] main { padding-bottom: 48px }
+body[data-product] .product-title { margin: 0; padding: 0; gap: 0; border: 0; background: none; border-radius: 0 }
+body[data-product] .product-title h1 { text-wrap: balance; margin: 10px 0 16px }
+body[data-product] .product-title .lead { font-size: 1.05rem; max-width: 58ch; color: var(--muted) }
+body[data-product] .eyebrow { letter-spacing: .13em }
+body[data-product] .tag { display:inline-block; font-size:.8rem; font-weight:650 }
+body[data-product] .tag::before { content:""; display:inline-block; width:.56rem; height:.56rem; background:currentColor; margin-right:8px; border-radius:50% }
+body[data-product] :is(button,select,input,textarea) { max-width:100%; min-height:44px }
+body[data-product] :is(input,select,textarea) { border-color:var(--control, #708481); width:100% }
+body[data-product] .nav select { width:auto }
+body[data-product] .form, body[data-product] .actions { margin:0 }
+body[data-product] #workflow { gap:20px }
+body[data-product] #note { margin:16px 0 0; font-size:.9rem }
+body[data-product] .config h2 { margin-bottom:20px }
+body[data-product] button { line-height:1.3; transition:background-color .32s,color .32s,box-shadow .32s }
+body[data-product] button:enabled:not(.secondary):hover { box-shadow:inset 0 0 0 100px #0002 }
+body[data-product] button:disabled { background:var(--pale); color:var(--muted); opacity:1; border:1px dashed var(--control,#708481) }
+body[data-product] :is(.summary,.metric-grid,.history-panel,.business-metrics,.business-form) { min-width:0 }
+body[data-product] .summary { grid-template-columns:minmax(0,1fr); min-height:0 }
+body[data-product] .result p { margin:4px 0 }
+body[data-product] .panel :is(button,small) { white-space:normal; overflow-wrap:anywhere }
+body[data-product] .audience-context { margin-top:36px }
+body[data-product] .business-form .actions { margin-top:6px }
+body[data-product] .business-form label { justify-content:space-between; min-width:0 }
+body[data-product] .brand-figure { min-height:0 }
+body[data-product] .figure-row { font-variant-numeric:tabular-nums }
+body[data-product] .metric strong { font-variant-numeric:tabular-nums; font-size:clamp(1.12rem,1.8vw,1.42rem); line-height:1.32 }
+body[data-product] .trail-row { padding-right:12px }
+body[data-product] a[data-w=details] { display:inline-block; text-decoration:underline; text-underline-offset:4px }
+body[data-product] :is(.step,.actions button) { text-wrap:balance }
+body[data-product] :is(.business-case,.audience-context,.history-panel,.advanced-validation) { margin-bottom:0 }
+body[data-product] :is(h1,h2,h3,.brand-figure strong):lang(zh) { letter-spacing:normal; line-height:1.35 }
+@media(max-width:560px) {
+  body[data-product] header { gap:14px; align-items:center }
+  body[data-product] .brand { font-size:1.15rem }
+  body[data-product] .nav { width:100%; justify-content:space-between }
+  body[data-product] .nav a { display:inline-flex; align-items:center; min-height:44px }
+  body[data-product] .nav select { padding-block:6px }
+  body[data-product] .metric-grid { grid-template-columns:1fr }
+  body[data-product] .panel { padding:17px }
+  body[data-product] .product-title .lead { font-size:1rem }
+  body[data-product] #confirm { width:100% }
+  body[data-product] .panel .panel { padding:12px }
+}
+
+/* RotaPonte — a railway poster and a perforated pass. */
+body[data-product=rotaponte] {
+  --bg:#fff8e9; --green:#00615d; --brand-ink:#074943; --ink:#103f3d; --muted:#385956;
+  --brand-accent:#00615d; --control:#678481; --surface:#fffef9;
+  font-family:"Trebuchet MS",Arial,sans-serif
+}
+body[data-product=rotaponte] :is(.brand,h1,h2,.brand-figure>strong) { font-family:Georgia,"Times New Roman",serif }
+body[data-product=rotaponte] .product-title { grid-template-columns:1.04fr 1fr; background:#f8ebce; border-radius:26px; overflow:hidden }
+body[data-product=rotaponte] .brand-copy { padding:var(--edge) 0 var(--edge) var(--edge) }
+body[data-product=rotaponte] .eyebrow { color:#9f3e20 }
+body[data-product=rotaponte] .product-title h1 { font-size:clamp(2.15rem,4vw,3.65rem); letter-spacing:-.045em; line-height:1.04 }
+body[data-product=rotaponte] .product-title img { width:100%; height:auto; align-self:end; display:block }
+body[data-product=rotaponte] .steps { overflow:visible; border:0; gap:0; margin:26px 0 }
+body[data-product=rotaponte] .step { position:relative; padding:14px 18px 0 0; border:0; border-top:2px dashed #8baba2; background:none; color:var(--green) }
+body[data-product=rotaponte] .step::before { content:""; position:absolute; left:2px; top:-8px; width:9px; height:9px; border-radius:50%; background:var(--bg); border:3px solid var(--green) }
+body[data-product=rotaponte] .step:last-child::before { background:#e4733d }
+.reservation { display:grid; grid-template-columns:1.35fr 1fr; gap:var(--gap); align-items:start }
+body[data-product=rotaponte] .panel { border-color:#d8d8bf; border-radius:22px }
+body[data-product=rotaponte] .config h2 { font-size:1.75rem }
+body[data-product=rotaponte] :is(button,.nav select) { border-radius:40px }
+body[data-product=rotaponte] .travel-pass { filter:drop-shadow(0 7px 10px #633d1510) }
+body[data-product=rotaponte] .brand-figure { background:#075651; color:#fff6df; border:none; border-radius:20px 20px 0 0; box-shadow:none; padding:22px 26px; gap:6px; position:relative }
+body[data-product=rotaponte] .brand-figure .figure-label { color:#ffce84; letter-spacing:.18em }
+body[data-product=rotaponte] .brand-figure .figure-row { padding:5px 0; color:white; border-color:#ffffff50; background:none }
+body[data-product=rotaponte] .brand-figure>strong { margin-block:6px; font-size:clamp(1.6rem,2.4vw,2.1rem) }
+body[data-product=rotaponte] .outcome { border-top:2px dashed #829d83; border-radius:0 0 20px 20px; position:relative }
+body[data-product=rotaponte] .outcome::before,body[data-product=rotaponte] .outcome::after { content:""; position:absolute; width:22px; height:22px; top:-12px; left:-12px; background:var(--bg); border-radius:50% }
+body[data-product=rotaponte] .outcome::after { left:auto; right:-12px }
+@media(max-width:800px) {
+  body[data-product=rotaponte] .product-title,.reservation { grid-template-columns:minmax(0,1fr) }
+  body[data-product=rotaponte] .brand-copy { padding:24px 22px 0 }
+  body[data-product=rotaponte] .product-title img { max-width:380px; justify-self:end; margin-top:8px }
+  body[data-product=rotaponte] .steps { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  body[data-product=rotaponte] .step { padding-right:6px; font-size:.82rem }
+}
+@media(max-width:430px) {
+  body[data-product=rotaponte] .steps { grid-template-columns:1fr; gap:9px; margin:20px 0 }
+  body[data-product=rotaponte] .step { border:0; padding:0 0 0 28px; font-size:.9rem }
+  body[data-product=rotaponte] .step::before { top:4px }
+}
+
+/* CircularLink — a weigh station with a live recovery dial. */
+body[data-product=circular] {
+  --bg:#f3f5e9; --ink:#153a29; --brand-ink:#133a29; --green:#125137; --line:#c1cfb6;
+  --surface:#fffef6; --muted:#395541; --brand-accent:#125137;
+  font-family:"Segoe UI",Arial,sans-serif
+}
+body[data-product=circular] :is(.brand,h1,h2,.brand-figure>strong) { font-family:"Arial Black","Arial",sans-serif; font-weight:900; letter-spacing:-.045em }
+body[data-product=circular] header { border-bottom:2px solid var(--ink) }
+.weighing { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.82fr); grid-template-areas:"intro scale" "fields scale" "result result"; gap:20px 32px }
+body[data-product=circular] .product-title { display:block; grid-area:intro; padding-top:16px }
+body[data-product=circular] .product-title h1 { font-size:clamp(2.2rem,4.1vw,3.8rem); line-height:1.03; letter-spacing:-.06em; text-wrap:pretty }
+body[data-product=circular] .steps { display:flex; flex-wrap:wrap; gap:6px; border:0; margin:16px 0 0; border-radius:0 }
+body[data-product=circular] .step { border:0; padding:6px 9px; background:#dbe9c6; border-radius:3px; font-size:.8rem }
+body[data-product=circular] .panel { border-radius:3px }
+body[data-product=circular] .config { grid-area:fields; align-self:start; background:none; border:0; border-top:1px solid #7a9576; padding:20px 0 0 }
+body[data-product=circular] #fields { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end }
+body[data-product=circular] #fields .field:first-child { grid-column:1/-1 }
+body[data-product=circular] :is(button,input,select) { border-radius:4px }
+body[data-product=circular] .outcome { grid-area:result; background:#faffee }
+body[data-product=circular] .outcome .metric-grid { grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr)) }
+.scale { grid-area:scale; display:grid; place-items:center; background:#194532; border-radius:4px 64px 4px 4px; padding:var(--edge); color:#ecf8e6; background-image:radial-gradient(#87b59638 .8px,transparent 1px); background-size:14px 14px }
+body[data-product=circular] .brand-figure { display:grid; width:100%; padding:0; margin:auto; border:0; grid-template-columns:minmax(0,1fr); justify-items:center; color:#f5faee; text-align:center }
+body[data-product=circular] .figure-label { font-size:.9rem; color:#c8f578; letter-spacing:.14em }
+body[data-product=circular] .brand-figure::before {
+  content:""; grid-area:3/1; width:min(100%,315px); aspect-ratio:1; border-radius:50%; margin:18px 0; box-shadow:0 0 0 1px #88ae80;
+  background:radial-gradient(closest-side,#194532 71%,transparent 72% 92%,#194532 93% 96%,transparent 97%),
+    repeating-conic-gradient(transparent 0deg 5deg,#194532 5.1deg 6deg),conic-gradient(#cbfa6e var(--recovery),#649375 0)
+}
+body[data-product=circular] .brand-figure>strong { grid-area:3/1; align-self:center; max-width:58%; font-size:clamp(1.4rem,2.6vw,2.25rem); letter-spacing:-.055em; text-wrap:balance }
+body[data-product=circular] .brand-figure:has(.figure-row)>strong { font-size:clamp(1.55rem,3.6vw,3.2rem); color:#cefc7e }
+body[data-product=circular] .figure-row { width:100%; padding:8px 0; background:none; color:inherit; border:none; border-bottom:1px solid #659078; border-radius:0 }
+body[data-product=circular] .figure-row strong { font-size:1.15rem }
+body[data-product=circular] .audience-grid { gap:12px }
+body[data-product=circular] .audience-item { border:0; background:var(--pale); padding:16px }
+@media(max-width:850px) {
+  .weighing { grid-template-columns:100%; grid-template-areas:"intro" "fields" "scale" "result" }
+  body[data-product=circular] .brand-figure::before { width:min(96%,236px) }
+  .scale { border-radius:4px 36px 4px 4px }
+}
+@media(max-width:460px) {
+  body[data-product=circular] #fields { grid-template-columns:1fr }
+  body[data-product=circular] .brand-figure>strong { font-size:1.23rem }
+}
+
+/* PonteComex — ruled order sheet with a settlement column. */
+body[data-product=trade] {
+  --bg:#edf1f5; --ink:#102f4f; --brand-ink:#102f4f; --green:#143f6b; --control:#74869b;
+  --line:#c6d0da; --muted:#42556a; font-family:Calibri,Arial,sans-serif; font-size:1.0625rem
+}
+body[data-product=trade] :is(.brand,h1,h2) { font-family:Cambria,Georgia,serif; letter-spacing:0 }
+body[data-product=trade] header { border-color:#98aaba; border-top:5px solid #123659 }
+body[data-product=trade] .brand { font-size:1.65rem }
+body[data-product=trade] .product-title { grid-template-columns:1.4fr 1fr; gap:20px; padding:8px 0 26px }
+body[data-product=trade] .product-title h1 { font-size:clamp(2.1rem,4vw,3.4rem); letter-spacing:-.02em; margin-block:5px 8px }
+body[data-product=trade] .product-title .lead { margin-bottom:6px }
+body[data-product=trade] .product-title img { width:100%; height:auto }
+body[data-product=trade] .product-title .eyebrow { color:#72501b; font-size:.8rem }
+.ledger { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); background:white; border:1px solid var(--line); border-top:4px solid #ba8b44; box-shadow:0 10px 24px #122f590a }
+body[data-product=trade] :is(button,input,select,.panel,.metric,.status,.steps,.note,.trail-row) { border-radius:0 }
+body[data-product=trade] .steps { grid-column:1/-1; margin:0; border:none }
+body[data-product=trade] .step { color:white; background:#133556; border-color:#49647e; text-align:center; text-transform:uppercase; letter-spacing:.06em; font-size:.82rem }
+body[data-product=trade] .ledger .panel { border:0; padding:var(--edge) }
+body[data-product=trade] .ledger .config { border-right:1px solid var(--line) }
+body[data-product=trade] .ledger h2 { font-size:1.55rem }
+body[data-product=trade] #fields { gap:0; border-top:1px solid var(--line) }
+body[data-product=trade] #fields .field { grid-template-columns:minmax(0,1fr) minmax(105px,34%); align-items:center; padding:10px 0; border-bottom:1px solid var(--line); gap:12px }
+body[data-product=trade] input { font-family:Consolas,monospace; text-align:right; font-size:1rem; padding:8px 10px }
+body[data-product=trade] .brand-figure { margin:var(--edge) var(--edge) 0; background:#f7f9fc; border:1px solid var(--line); border-top:3px solid #ad813d; box-shadow:none; border-radius:0; gap:5px }
+body[data-product=trade] .brand-figure>strong { font-size:1.42rem; font-family:Cambria,Georgia,serif; letter-spacing:0 }
+body[data-product=trade] .brand-figure .figure-row { padding:6px 0; background:none }
+body[data-product=trade] .brand-figure small { font-size:.88rem }
+body[data-product=trade] .metric strong { font-family:Consolas,monospace; font-size:1.08rem }
+body[data-product=trade] .audience-item { border-color:#b48a44 }
+@media(max-width:850px) {
+  .ledger { grid-template-columns:100% }
+  body[data-product=trade] .ledger .config { border-right:0; border-bottom:1px solid var(--line) }
+  body[data-product=trade] .product-title { grid-template-columns:1fr }
+  body[data-product=trade] .product-title img { max-width:330px; justify-self:center }
+}
+@media(max-width:520px) {
+  body[data-product=trade] #fields .field { grid-template-columns:1fr; gap:6px }
+  body[data-product=trade] .step { text-align:left; padding:8px 14px }
+}
+
+/* ComputeBridge — vertical queue and horizontal processing profiles. */
+body[data-product=compute] {
+  --bg:#0c131e; --surface:#141f2e; --pale:#1d2c3c; --field:#0d1825; --line:#36485d;
+  --brand-accent:#5ce8c7; --green:#5ce8c7; --control:#758faa; --muted:#b9c9dc;
+  font:1rem/1.55 "Segoe UI",Arial,sans-serif
+}
+body[data-product=compute] :is(.brand,.eyebrow,.step,.figure-label,.metric strong,.figure-row,button,input,.offer-table) { font-family:Consolas,"Courier New",monospace }
+body[data-product=compute] .symbol { color:#5ce8c7; width:32px }
+body[data-product=compute] :is(.panel,.step,button,input,select,.metric,.status,.note,.trail-row) { border-radius:5px }
+body[data-product=compute] .product-title { display:block; padding-bottom:26px }
+body[data-product=compute] .product-title h1 { font:650 clamp(2.25rem,3.8vw,3.45rem)/1.05 Bahnschrift,"Segoe UI",sans-serif; letter-spacing:-.04em; text-wrap:pretty }
+body[data-product=compute] .product-title .eyebrow,body[data-product=compute] .figure-label { color:var(--green); letter-spacing:.1em }
+body[data-product=compute] .product-title .tag { color:#c5d8f6 }
+.console { display:grid; grid-template-columns:minmax(0,.36fr) minmax(0,1fr); gap:var(--gap); align-items:start }
+.rail { padding:20px 22px 24px 0 }
+body[data-product=compute] .steps { grid-template-columns:1fr; margin:0; border:0; border-radius:0 }
+body[data-product=compute] .steps .step { padding:12px 0 12px 14px; border:0; border-left:2px solid #51d6bb; color:#cbe1fb; background:transparent; font-size:.88rem }
+body[data-product=compute] .step+.step { margin-top:3px }
+.rail::after { content:""; display:block; height:76px; margin-top:34px; background:repeating-linear-gradient(90deg,transparent 0 4px,#0c131e 4px 7px),linear-gradient(#58e4c3,#2462aa); clip-path:polygon(0 60%,12% 85%,27% 30%,34% 47%,42% 8%,57% 72%,64% 46%,72% 65%,85% 20%,95% 76%,100% 44%,100% 100%,0 100%) }
+.queue { display:grid; gap:16px }
+body[data-product=compute] .panel h2 { font:600 1.22rem/1.3 Bahnschrift,"Segoe UI",sans-serif; letter-spacing:.01em }
+body[data-product=compute] #fields { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:end }
+body[data-product=compute] .field label { font-size:.9rem; color:#c4d7ea }
+body[data-product=compute] .field input { font-size:1.2rem; color:#eafffa }
+body[data-product=compute] button:not(.secondary):enabled { color:#08241f }
+body[data-product=compute] .error { color:#ffb2a4 }
+body[data-product=compute] .brand-figure { padding:22px 25px; border:1px solid #394f68; border-radius:5px; background-color:#0e1a28; background-image:linear-gradient(90deg,#88dfff0a 1px,transparent 1px),linear-gradient(#88dfff0a 1px,transparent 1px); background-size:22px 22px }
+body[data-product=compute] .brand-figure>strong { letter-spacing:0; font:1.15rem/1.4 Consolas,monospace; color:#c4d7ea }
+body[data-product=compute] .brand-figure .figure-row { background:transparent; padding:0; border:0 }
+body[data-product=compute] .brand-figure .bar { height:7px; border-radius:0 }
+body[data-product=compute] .brand-figure .bar i { background:repeating-linear-gradient(90deg,#5ce8c7 0 9px,#0d1825 9px 11px) }
+body[data-product=compute] .offer-table { overflow-wrap:normal; font-variant-numeric:tabular-nums; font-size:.93rem }
+body[data-product=compute] .offer-table :is(th,td) { padding-inline:4px }
+body[data-product=compute] .chosen { color:#73efd0 }
+body[data-product=compute] .independent-anchor :is(textarea,input) { border-color:var(--control) }
+@media(max-width:960px) {
+  .console { grid-template-columns:100% }
+  .rail { padding:8px 0 0 }
+  .rail::after { display:none }
+  body[data-product=compute] .steps { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  body[data-product=compute] .steps .step { padding:6px 10px }
+}
+@media(max-width:640px) {
+  body[data-product=compute] #fields,body[data-product=compute] .steps { grid-template-columns:1fr }
+  body[data-product=compute] .offer-table { font-size:.8rem }
+  body[data-product=compute] .offer-table :is(th,td) { padding-inline:2px }
+}
+
+/* TrustBridge — a centered seal, one decision and a credential sheet. */
+body[data-product=trust] {
+  --bg:#f6f3fc; --brand-ink:#34235a; --muted:#554977; --green:#523983; --brand-accent:#533787;
+  --control:#86769e; --line:#d6cbe8; --pale:#eee9f9;
+  font-family:Corbel,"Segoe UI",sans-serif; font-size:1.1rem
+}
+body[data-product=trust] :is(header,main,footer) { max-width:1060px }
+body[data-product=trust] :is(.brand,h1,h2,.brand-figure>strong) { font-family:"Palatino Linotype","Book Antiqua",Georgia,serif; font-weight:normal }
+body[data-product=trust] .brand { font-size:1.6rem; letter-spacing:-.04em }
+body[data-product=trust] .product-title { display:block; text-align:center; padding:4px 0 28px }
+.seal { display:block; width:96px; margin:0 auto 12px; color:#674995 }
+body[data-product=trust] .product-title .lead { margin-inline:auto; font-size:1.15rem; line-height:1.45 }
+body[data-product=trust] .product-title h1 { font-size:clamp(2.15rem,4.1vw,3.5rem); letter-spacing:-.045em; line-height:1.12; margin:12px 0 }
+body[data-product=trust] .product-title .eyebrow { font-size:.78rem; letter-spacing:.2em }
+body[data-product=trust] .tag { color:#523983; border:1px solid #b9aacd; border-radius:30px; padding:4px 12px }
+.verification { max-width:820px; margin:auto; background:#fff; box-shadow:0 12px 38px #3920590b; border:1px solid var(--line); border-radius:24px; padding:var(--edge) }
+body[data-product=trust] .verification .panel { border:0; padding:0 }
+body[data-product=trust] .config h2 { text-align:center; font-size:1.6rem }
+body[data-product=trust] #workflow { grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:12px }
+body[data-product=trust] #workflow :is(button,select) { min-height:52px }
+body[data-product=trust] #workflow select { width:100% }
+body[data-product=trust] button { border-radius:32px; font-size:1rem }
+.credential { border-top:1px solid var(--line); margin-top:24px; padding-top:24px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:var(--gap); align-items:start }
+body[data-product=trust] .brand-figure { background:linear-gradient(120deg,#f2eefb,#fefcff); padding:20px; gap:12px; border:1px solid #bfb5d9; box-shadow:inset 0 0 0 5px #fff; border-radius:12px }
+body[data-product=trust] .brand-figure>strong { font-size:1.5rem; letter-spacing:-.02em }
+body[data-product=trust] .brand-figure .figure-row { background:transparent; border:0; border-top:1px solid var(--line); border-radius:0; padding:8px 0 }
+body[data-product=trust] .brand-figure .figure-row :is(strong,span) { font-size:1rem }
+body[data-product=trust] .metric-grid { grid-template-columns:minmax(0,1fr) }
+body[data-product=trust] .metric strong { font-size:1.05rem }
+body[data-product=trust] .steps { border:0; border-radius:0; background:none; max-width:820px; margin:28px auto }
+body[data-product=trust] .step { background:none; text-align:center; color:var(--muted) }
+@media(max-width:740px) {
+  body[data-product=trust] #workflow,.credential { grid-template-columns:100% }
+  body[data-product=trust] #workflow .actions { gap:10px }
+  .seal { width:76px }
+}
+@media(prefers-reduced-motion:reduce) { body[data-product] button { transition:none } }
+@media(forced-colors:active) { body[data-product] :focus-visible { outline-color:Highlight } }
+
+/* Narrow screens keep the summary and the field labels readable. */
+body[data-product=compute] .steps .step:last-child { border-left:2px solid #51d6bb }
+body[data-product=rotaponte] .product-title .eyebrow { color:#943b20 }
+body[data-product=compute] .brand-figure .figure-row span { font-size:.95rem }
+body[data-product] .brand-figure small { font-size:.85rem }
+body[data-product] :is(.actions button,.config label,.nav a,.tag,.step):lang(zh) { letter-spacing:normal }
+@media(max-width:375px) {
+  body[data-product=compute] .offer-table { font-size:.775rem }
+  body[data-product=circular] .brand-figure>strong { font-size:1.05rem }
+}
+
+body[data-product] #sample-guide { margin-block: .5rem 1rem; padding: .65rem .9rem;
+  background: #f1f6fa; color: #132f42; border: 1px solid #698093; border-radius: .7rem;
+  overflow-wrap: anywhere; min-width: 0; grid-column: 1 / -1; }
+body[data-product] #sample-guide summary { color: #143e54; background: transparent;
+  cursor: pointer; font-weight: 700; font-size: 1rem; padding: .4rem 0; }
+body[data-product] #sample-guide summary:focus-visible { outline: 3px solid #064f81; outline-offset: 2px; }
+body[data-product] #sample-guide p { margin: .6rem 0 0; color: #132f42; font-size: 1rem; line-height: 1.55; }

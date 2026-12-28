@@ -1,0 +1,192 @@
+/* Loaded only by RotaPonte. The shared workflow, focus rings and form controls
+   remain intact. Start with a tour and a single pass, then offer more detail. */
+body[data-product=rotaponte] :is(header,main,footer) {
+  max-width: 1136px;
+  padding-inline: clamp(16px, 4vw, 40px);
+}
+body[data-product=rotaponte] header { padding-block: 12px; }
+body[data-product=rotaponte] main { padding-block: 0 24px; }
+body[data-product=rotaponte] .nav a { display: inline-flex; align-items: center; min-height: 44px; }
+body[data-product=rotaponte] .product-title {
+  grid-template-columns: minmax(0, 1fr) 36%;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  overflow: visible;
+}
+body[data-product=rotaponte] .brand-copy { padding: 24px 12px 24px 0; }
+body[data-product=rotaponte] .product-title .tag {
+  color: #884025;
+  font-size: .875rem;
+  font-weight: 600;
+}
+body[data-product=rotaponte] .tag::before { background: #c6582b; }
+body[data-product=rotaponte] .product-title h1 {
+  margin: 12px 0 0;
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  letter-spacing: -.037em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+body[data-product=rotaponte] .product-title img { margin: 0; border-bottom-right-radius: 18px; }
+
+/* Left side stays unboxed. On the right, the ticket is the only raised surface. */
+body[data-product=rotaponte] .reservation {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 78px);
+  margin-block: 32px;
+}
+body[data-product=rotaponte] .config { padding: 0; background: none; border: 0; }
+body[data-product=rotaponte] .config h2 { font-size: 1.65rem; margin-bottom: 18px; }
+body[data-product=rotaponte] #fields { gap: 14px; }
+body[data-product=rotaponte] .field { grid-template-columns: minmax(0,1fr); gap: 4px; }
+body[data-product=rotaponte] .field label { font-size: .95rem; line-height: 1.45; }
+body[data-product=rotaponte] .field :is(select,input) { padding: 10px 12px; min-height: 46px; }
+body[data-product=rotaponte] #workflow .actions { gap: 10px; }
+body[data-product=rotaponte] #workflow button[type=submit] { padding-inline: 26px; }
+body[data-product=rotaponte] #reset { background: transparent; border-color: transparent; padding-inline: 12px; }
+body[data-product=rotaponte] #reset:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+body[data-product=rotaponte] .travel-pass { align-self: start; }
+body[data-product=rotaponte] .brand-figure {
+  padding: 22px 26px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 7px 12px;
+}
+body[data-product=rotaponte] .brand-figure .figure-label { letter-spacing: .12em; }
+body[data-product=rotaponte] .brand-figure > small { text-align: right; }
+body[data-product=rotaponte] .brand-figure > :is(strong,.figure-row) { grid-column: 1 / -1; }
+body[data-product=rotaponte] .brand-figure > strong { font-size: 1.9rem; }
+body[data-product=rotaponte] .brand-figure .figure-row { padding: 4px 0 0; }
+body[data-product=rotaponte] .brand-figure .figure-row span { font-size: .9rem; }
+body[data-product=rotaponte] .outcome { padding: 20px 26px 24px; }
+body[data-product=rotaponte] #result { margin: 0 0 16px; gap: 8px; }
+body[data-product=rotaponte] #result .status { padding: 7px 12px; font-size: .93rem; }
+body[data-product=rotaponte] #result .ref { margin: 0; font-size: .82rem; }
+body[data-product=rotaponte] #result .metric-grid { grid-template-columns: 100%; gap: 0; }
+body[data-product=rotaponte] :is(#history,#result) .metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  background: transparent;
+  padding: 5px 0;
+  border-radius: 0;
+}
+body[data-product=rotaponte] :is(#history,#result) .metric small { font-size: .9rem; }
+body[data-product=rotaponte] :is(#history,#result) .metric strong {
+  font-size: 1rem;
+  text-align: end;
+  flex-shrink: 0;
+  max-width: 54%;
+}
+body[data-product=rotaponte] #result .metric + .metric { border-top: 1px solid var(--line); }
+body[data-product=rotaponte] #confirm { width: 100%; }
+body[data-product=rotaponte] #confirm:disabled { border: 1px solid #cadbd2; color: #425f5a; background: #eef3ee; }
+body[data-product=rotaponte] code { line-height: 1.5; }
+
+/* History and balance remain visible. Details never interrupt the tab path
+   between the form, confirmation and receipt. */
+body[data-product=rotaponte] .history-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+  gap: 18px;
+  align-items: baseline;
+  margin: 0;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+body[data-product=rotaponte] #history-title { font-size: 1.2rem; line-height: 1.35; }
+body[data-product=rotaponte] #history > p { margin: 2px 0; font-size: .92rem; }
+body[data-product=rotaponte] #history .metric { padding: 0; }
+body[data-product=rotaponte] .trail-row { background: var(--surface); border-left-width: 3px; }
+body[data-product=rotaponte] .trail-row strong { font-size: .95rem; }
+body[data-product=rotaponte] .trail-row button { margin-inline: 0 6px; }
+body[data-product=rotaponte] .rp-more > details { margin: 0; border-top: 1px solid var(--line); }
+body[data-product=rotaponte] .rp-more > details:last-child { border-bottom: 1px solid var(--line); }
+body[data-product=rotaponte] .rp-more > details[open] { padding-bottom: 22px; }
+body[data-product=rotaponte] .rp-more > details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--green);
+  cursor: pointer;
+  min-height: 56px;
+  padding: 13px 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  list-style: none;
+}
+.rp-more > details > summary::-webkit-details-marker { display: none; }
+.rp-more > details > summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 6px 4px 0;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.rp-more > details[open] > summary::after { transform: rotate(225deg); margin-block: 4px 0; }
+.rp-more > details > summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+html:lang(pt) summary > span[lang]:not([lang="pt-BR"]),
+html:lang(en) summary > span[lang]:not([lang="en"]),
+html:lang(zh) summary > span[lang]:not([lang="zh-Hans"]) { display: none; }
+body[data-product=rotaponte] #note { font-size: 1rem; max-width: 75ch; }
+body[data-product=rotaponte] .rp-more > details > .panel { margin-block: 12px 0; }
+body[data-product=rotaponte] #disclosure-case .actions { margin-top: 12px; }
+body[data-product=rotaponte] #advanced-validation .actions > button { margin: 0; }
+body[data-product=rotaponte] .rp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 20px;
+  font-size: .9rem;
+}
+.rp-meta p { margin: 2px 0; }
+body[data-product=rotaponte] .rp-meta a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media(max-width: 850px) {
+  body[data-product=rotaponte] .reservation { grid-template-columns: minmax(0,1fr); gap: 24px; margin-block: 24px; }
+  body[data-product=rotaponte] .history-panel { grid-template-columns: minmax(0,1fr); gap: 10px; }
+}
+@media(max-width: 620px) {
+  body[data-product=rotaponte] header { gap: 10px; flex-wrap: wrap; }
+  body[data-product=rotaponte] .brand { flex: 1 1 7.5rem; min-width: min-content; gap: 6px; font-size: 1.025rem; }
+  .symbol { width: 30px; height: 30px; }
+  body[data-product=rotaponte] .nav { width: auto; flex-wrap: nowrap; gap: 10px; flex-shrink: 0; }
+  body[data-product=rotaponte] .nav select { padding: 6px; font-size: .94rem; }
+  body[data-product=rotaponte] .product-title { grid-template-columns: minmax(0,1fr); }
+  body[data-product=rotaponte] .brand-copy { padding: 20px 0 0; }
+  body[data-product=rotaponte] .product-title h1 { font-size: clamp(1.75rem, 7.4vw, 2.15rem); margin-top: 8px; }
+  body[data-product=rotaponte] .product-title img { width: min(63%, 234px); justify-self: end; }
+  body[data-product=rotaponte] .config h2 { font-size: 1.45rem; margin-bottom: 14px; }
+  body[data-product=rotaponte] .reservation { margin-block: 20px; }
+  body[data-product=rotaponte] .brand-figure, body[data-product=rotaponte] .outcome { padding: 18px; }
+  body[data-product=rotaponte] .brand-figure { grid-template-columns: 1fr; gap: 4px; }
+  body[data-product=rotaponte] .brand-figure > small { text-align: left; }
+  body[data-product=rotaponte] .brand-figure > strong { font-size: 1.6rem; }
+  body[data-product=rotaponte] #workflow button[type=submit] { padding-inline: 18px; }
+  body[data-product=rotaponte] #workflow .actions { gap: 6px; }
+}
+@media(max-width: 360px) {
+  body[data-product=rotaponte] .brand { flex-basis: 7.25rem; }
+  body[data-product=rotaponte] .symbol { width: 24px; height: 24px; }
+  body[data-product=rotaponte] .nav { gap: 6px; }
+  body[data-product=rotaponte] .nav select { font-size: .875rem; padding-inline: 4px; }
+  body[data-product=rotaponte] #f-redeem { font-size: .9375rem; padding-inline: 7px; }
+  body[data-product=rotaponte] .brand { font-size: 1rem; }
+  body[data-product=rotaponte] .nav a { font-size: .86rem; }
+  body[data-product=rotaponte] .brand-figure .figure-row { padding-block: 6px; }
+  body[data-product=rotaponte] .rp-more .panel { padding: 14px; }
+  body[data-product=rotaponte] .panel .panel { padding: 10px; }
+  body[data-product=rotaponte] .offer-table :is(td,th) { padding-inline: 3px; }
+  body[data-product=rotaponte] .offer-table :is(td,th):nth-child(2) { width: 27%; }
+}
