@@ -94,7 +94,11 @@ $('#workflow').addEventListener('submit',async e=>{
   state=api.mode==='backend'?await api.prepare(values):await prepare(state,values);
   historyUnavailable=false;
  }catch(err){
-  error=err.message==='session_limit'?notices.session_limit:modes.request;
+  if(err.message==='range' && Number(values.recovered)>Number(values.received)){
+   error=T('O peso recuperado não pode ultrapassar o peso recebido. Confira os dois valores em kg.','Recovered weight cannot exceed received weight. Check both values in kg.','回收重量不能超过接收重量。请核对两个数值，单位为公斤。');
+  }else{
+   error=err.message==='session_limit'?notices.session_limit:modes.request;
+  }
  }
  finally{busy=false;drawResult()}
 });
