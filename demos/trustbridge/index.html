@@ -1,0 +1,41 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Examina a integridade, a assinatura e o estado de revogação de uma credencial fictícia antes de aceitar o registro.">
+<meta property="og:title" content="TrustBridge">
+<meta property="og:description" content="Examina a integridade, a assinatura e o estado de revogação de uma credencial fictícia antes de aceitar o registro.">
+<meta property="og:type" content="website">
+<title>TrustBridge</title><link rel="stylesheet" href="assets/design.css"><link rel="stylesheet" href="assets/brands.css">
+<link rel="stylesheet" href="assets/layouts.css">
+<script type="module" src="assets/product-ui.mjs?v=d6886a6fe967"></script>
+<script type="module" src="assets/business-ui.mjs"></script>
+<script type="module" src="assets/disclosure-ui.mjs?v=e12-zh1"></script>
+<script type="module" src="assets/anchor-ui.mjs?v=f0c7e39f35e8"></script>
+<script type="module" src="assets/audience-ui.mjs?v=e12-zh1"></script>
+</head>
+<body data-product="trust"><a href="#main" class="skip" data-w="skip">Pular ao conteúdo</a>
+<header><a class="brand" href="#main"><svg viewBox="0 0 40 40" class="symbol" aria-hidden="true"><path d="M20 3 5 9v9q0 11 15 19 15-8 15-19V9Z" stroke="currentColor" stroke-width="3" fill="none"/><path d="m20 10 3 7 6 2-6 3-3 7-3-7-6-3 6-2Z" fill="currentColor"/></svg><span id="name">TrustBridge</span></a><nav class="nav"><a href="#workflow" data-w="home">Simular</a><label class="sr" for="language" data-w="language">Idioma</label><select id="language"><option value="pt-BR">PT</option><option value="en">EN</option><option value="zh-Hans">简体中文</option></select></nav></header>
+<main id="main" tabindex="-1">
+<noscript>Ative o JavaScript para simular. Use apenas exemplos fictícios. / Enable JavaScript to run this demo with sample data. / 请启用 JavaScript，仅使用模拟数据。</noscript>
+<section class="product-title">
+<svg class="seal" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor"><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(0 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(12 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(24 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(36 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(48 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(60 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(72 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(84 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(96 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(108 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(120 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(132 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(144 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(156 60 60)" stroke-width=".7"/><ellipse cx="60" cy="60" rx="38" ry="56" transform="rotate(168 60 60)" stroke-width=".7"/><circle cx="60" cy="60" r="33" fill="#fcfbff"/><g transform="translate(37 37) scale(1.15)"><path d="M20 3 5 9v9q0 11 15 19 15-8 15-19V9Z" stroke="currentColor" stroke-width="3" fill="none"/><path d="m20 10 3 7 6 2-6 3-3 7-3-7-6-3 6-2Z" fill="currentColor"/></g></svg>
+<div class="brand-copy"><p id="sector" class="eyebrow"></p><h1 id="headline"></h1><p class="lead" id="description"></p><span class="tag" data-w="simulation">Simulação com dados fictícios</span></div>
+</section>
+<div class="verification">
+<div class="panel config"><h2 data-w="inputs">Configurar cenário</h2><details id="sample-guide">
+<summary data-w="details">Como testar o exemplo</summary>
+<p data-w="sampleText">Compare um documento válido com um revogado. A revogação bloqueia a aceitação mesmo quando a assinatura confere.</p>
+<p data-w="sampleNote">Use apenas dados fictícios.</p>
+</details>
+<form id="workflow" class="form" autocomplete="off" tabindex="-1"><div id="fields" class="form"></div><div class="actions"><button type="submit" data-w="run">Executar cenário</button><button id="reset" class="secondary" type="button" data-w="reset">Reiniciar</button></div></form><p id="note"></p></div>
+<div class="credential">
+<div id="brand-figure" class="brand-figure" aria-live="polite"></div>
+<div class="panel outcome"><h2 data-w="result">Resultado do cenário</h2><div id="result" class="summary result" aria-live="polite"></div><button id="confirm" type="button" disabled>Confirmar</button></div>
+</div>
+</div>
+<div class="steps" id="steps"></div>
+<section class="panel history-panel"><h2 id="history-title">Trilha desta sessão</h2><div id="history" aria-live="polite"></div></section><div class="note"><p data-w="disclaimer">Dados fictícios.</p><p id="mode" role="status">Conectando à demonstração…</p></div><p id="market"></p><section id="audience-context" class="panel audience-context"></section>
+<section id="business-case" class="panel business-case" aria-labelledby="business-heading"></section>
+<details id="advanced-validation" class="panel advanced-validation"><summary id="advanced-label">Validação técnica e privacidade</summary><section id="disclosure-case" class="panel disclosure-case" aria-labelledby="disclosure-heading"></section><section id="independent-anchor" class="panel independent-anchor" aria-labelledby="independent-heading"></section></details>
+</main>
+<footer><span>Rafael Marques · 2026</span><span data-w="demo">Demonstração local</span></footer></body></html>

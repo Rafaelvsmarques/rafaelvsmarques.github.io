@@ -1,0 +1,29 @@
+import {createDisclosure,verifyDisclosure,dataFor,disclosureFields} from './disclosure.mjs';
+const root=document.querySelector('#disclosure-case'), selector=document.querySelector('#language'), kind=document.body.dataset.product;
+const langs=['pt-BR','en','zh-Hans'];
+const T=(...a)=>a;
+const copy={title:T('Laboratório Web3 · divulgação mínima','Web3 lab · minimal disclosure','Web3 实验 · 最小披露'),intro:T('Gere compromisso criptográfico com quatro campos sintéticos e divulgue apenas um. A prova é verificada contra uma raiz local previamente fixada. Não há blockchain, ZK nem integração BNB.','Commit to four synthetic fields and disclose only one. Verify against a previously pinned local root. No blockchain, ZK or BNB integration.','对四个模拟字段生成承诺，只披露其中一个，并依据预先固定的本地根验证。无区块链、零知识证明或BNB集成。'),field:T('Campo a revelar','Field to disclose','披露字段'),create:T('Gerar prova local','Create local proof','生成本地证明'),verify:T('Verificar contra raiz local','Verify against local root','依据本地根验证'),tamper:T('Testar adulteração','Test tampering','测试篡改'),download:T('Baixar prova JSON','Download JSON proof','下载JSON证明'),empty:T('Execute um cenário primeiro.','Run a scenario first.','请先运行场景。'),valid:T('Prova compatível com a raiz local.','Proof matches the local root.','证明与本地根匹配。'),invalid:T('Adulteração rejeitada.','Tampering rejected.','篡改已拒绝。'),error:T('Não foi possível verificar.','Verification could not complete.','无法验证。'),hidden:T('Três campos não divulgados; a prova não inclui seus valores ou sais.','Three fields undisclosed; proof omits their values and salts.','未披露三个字段；证明不包含其值或盐。'),limit:T('Um compromisso não comprova a veracidade dos dados, identidade do emissor ou validade comercial. A raiz não está ancorada externamente.','A commitment does not prove the truth of data, issuer identity, or commercial validity. Root is not externally anchored.','承诺不证明数据真实性、签发者身份或商业有效性。根未在外部锚定。')};
+const names={benefit_cents:T('Benefício (centavos)','Reward (cents)','优惠（巴西分）'),net_cents:T('Total líquido (centavos)','Net total (cents)','净额（巴西分）'),travelers:T('Viajantes','Travellers','游客'),offer:T('Oferta','Offer','供给'),recovered_kg:T('Recuperado (kg)','Recovered (kg)','回收（公斤）'),received_kg:T('Recebido (kg)','Received (kg)','接收（公斤）'),residual_kg:T('Residual (kg)','Residual (kg)','残余（公斤）'),value_cents:T('Valor (centavos)','Value (cents)','估值（巴西分）'),matched:T('Conciliação','Reconciliation','对账状态'),quote_cents:T('Cotação (centavos)','Quote (cents)','报价（巴西分）'),difference_cents:T('Diferença (centavos)','Difference (cents)','差异（巴西分）'),cny_cents:T('CNY ilustrativo (centavos)','Illustrative CNY (cents)','模拟人民币（分）'),profile:T('Perfil','Profile','配置'),cost_cents:T('Custo (centavos)','Cost (cents)','成本（巴西分）'),minutes:T('Minutos','Minutes','分钟'),alternatives:T('Alternativas','Alternatives','备选方案'),valid:T('Válida no teste','Valid in test','测试有效'),integrity:T('Integridade','Integrity','完整性'),signature:T('Assinatura','Signature','签名'),revoked:T('Revogada','Revoked','已撤销')};
+let draft=null,proof=null,anchor=null,message=null,busy=false,revision=0,index=0;
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const lang=()=>Math.max(0,langs.indexOf(selector.value));
+const tr=a=>a[lang()];
+function render(){
+ if(!root)return;
+ const heading=el('h2',tr(copy.title));heading.id='disclosure-heading';root.replaceChildren(heading,el('p',tr(copy.intro)));
+ const label=el('label',tr(copy.field));const select=el('select');select.id='disclosure-field';label.htmlFor=select.id;
+ disclosureFields[kind].forEach((f,i)=>{const o=el('option',tr(names[f]));o.value=i;select.append(o)});select.value=index;select.disabled=busy||!draft;select.addEventListener('change',()=>{index=Number(select.value);proof=null;anchor=null;message=null;render()});label.append(select);root.append(label);
+ const row=el('div',null,'actions');
+ function btn(text,disabled,fn){const b=el('button',tr(text));b.type='button';b.disabled=disabled||busy;b.addEventListener('click',fn);row.append(b);return b}
+ btn(copy.create,!draft,async()=>{busy=true;message=null;const rev=revision;render();try{const p=await createDisclosure(kind,dataFor(kind,draft.result),index);if(rev===revision){proof=p;anchor=p.root;message=null}}catch{message='error'}finally{busy=false;render()}});
+ btn(copy.verify,!proof,async()=>{busy=true;const rev=revision;render();try{const ok=await verifyDisclosure(proof,anchor,kind);if(rev===revision)message=ok?'valid':'error'}finally{busy=false;render()}}).className='secondary';
+ btn(copy.tamper,!proof,async()=>{busy=true;const rev=revision;render();try{const changed={...proof,value:typeof proof.value==='boolean'?!proof.value:typeof proof.value==='number'?proof.value+1:proof.value+'!'};const ok=await verifyDisclosure(changed,anchor,kind);if(rev===revision)message=ok?'error':'invalid'}finally{busy=false;render()}}).className='secondary';
+ btn(copy.download,!proof,()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(proof,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download=kind+'-local-disclosure.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}).className='secondary';
+ root.append(row);
+ if(!draft)root.append(el('p',tr(copy.empty)));
+ if(proof){const block=el('div',null,'disclosure-evidence');block.append(el('strong',tr(names[proof.field])+': '+String(proof.value)),el('small',tr(copy.hidden)),el('code',proof.root));root.append(block)}
+ const status=el('p',message?tr(copy[message]):'','proof-status');status.setAttribute('role','status');root.append(status,el('small',tr(copy.limit)));
+}
+document.addEventListener('rm-draft',e=>{const next=e.detail.draft;if(next?.id!==draft?.id){revision++;proof=null;anchor=null;message=null}draft=next;render()});
+selector.addEventListener('change',render);
+render();
