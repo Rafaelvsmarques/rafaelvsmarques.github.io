@@ -1,0 +1,40 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Compara a massa recebida com a recuperada, calcula a sobra e estima o valor do lote por material.">
+<meta property="og:title" content="CircularLink">
+<meta property="og:description" content="Compara a massa recebida com a recuperada, calcula a sobra e estima o valor do lote por material.">
+<meta property="og:type" content="website">
+<title>CircularLink</title><link rel="stylesheet" href="assets/design.css"><link rel="stylesheet" href="assets/brands.css">
+<link rel="stylesheet" href="assets/layouts.css">
+<script type="module" src="assets/product-ui.mjs?v=d6886a6fe967"></script>
+<script type="module" src="assets/business-ui.mjs"></script>
+<script type="module" src="assets/disclosure-ui.mjs?v=e12-zh1"></script>
+<script type="module" src="assets/anchor-ui.mjs?v=f0c7e39f35e8"></script>
+<script type="module" src="assets/audience-ui.mjs?v=e12-zh1"></script>
+</head>
+<body data-product="circular"><a href="#main" class="skip" data-w="skip">Pular ao conteúdo</a>
+<header><a class="brand" href="#main"><svg viewBox="0 0 40 40" class="symbol" aria-hidden="true"><path d="M36 20A16 16 0 0 0 8 10l-4 5m0 0 1-11M4 15l11-1M4 20a16 16 0 0 0 28 10l4-5m0 0-1 11m1-11-11 1" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="20" cy="20" r="4" fill="currentColor"/></svg><span id="name">CircularLink</span></a><nav class="nav"><a href="#workflow" data-w="home">Simular</a><label class="sr" for="language" data-w="language">Idioma</label><select id="language"><option value="pt-BR">PT</option><option value="en">EN</option><option value="zh-Hans">简体中文</option></select></nav></header>
+<main id="main" tabindex="-1">
+<noscript>Ative o JavaScript para simular. Use apenas exemplos fictícios. / Enable JavaScript to run this demo with sample data. / 请启用 JavaScript，仅使用模拟数据。</noscript>
+<div class="weighing">
+<section class="product-title">
+<div class="brand-copy"><p id="sector" class="eyebrow"></p><h1 id="headline"></h1><p class="lead" id="description"></p><span class="tag" data-w="simulation">Simulação com dados fictícios</span></div>
+<div class="steps" id="steps"></div>
+</section>
+<div class="scale">
+<div id="brand-figure" class="brand-figure" aria-live="polite"></div>
+</div>
+<div class="panel config"><h2 data-w="inputs">Configurar cenário</h2><details id="sample-guide">
+<summary data-w="details">Como testar o exemplo</summary>
+<p data-w="sampleText">De 100 kg de papel, recupere 80 kg. A taxa é de 80%, sobram 20 kg e o valor simulado é R$ 76.</p>
+<p data-w="sampleNote">Use apenas dados fictícios.</p>
+</details>
+<form id="workflow" class="form" autocomplete="off" tabindex="-1"><div id="fields" class="form"></div><div class="actions"><button type="submit" data-w="run">Executar cenário</button><button id="reset" class="secondary" type="button" data-w="reset">Reiniciar</button></div></form><p id="note"></p></div>
+<div class="panel outcome"><h2 data-w="result">Resultado do cenário</h2><div id="result" class="summary result" aria-live="polite"></div><button id="confirm" type="button" disabled>Confirmar</button></div>
+</div>
+<section class="panel history-panel"><h2 id="history-title">Trilha desta sessão</h2><div id="history" aria-live="polite"></div></section><div class="note"><p data-w="disclaimer">Dados fictícios.</p><p id="mode" role="status">Conectando à demonstração…</p></div><p id="market"></p><section id="audience-context" class="panel audience-context"></section>
+<section id="business-case" class="panel business-case" aria-labelledby="business-heading"></section>
+<details id="advanced-validation" class="panel advanced-validation"><summary id="advanced-label">Validação técnica e privacidade</summary><section id="disclosure-case" class="panel disclosure-case" aria-labelledby="disclosure-heading"></section><section id="independent-anchor" class="panel independent-anchor" aria-labelledby="independent-heading"></section></details>
+</main>
+<footer><span>Rafael Marques · 2026</span><span data-w="demo">Demonstração local</span></footer></body></html>
