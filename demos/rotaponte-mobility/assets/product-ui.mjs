@@ -1,3 +1,4 @@
+import {travelOffers} from './model.mjs?v=e12-qa3';
 import {renderBrand} from './brand-view.mjs?v=e12-zh1';
 import {words,T,setup} from './words.mjs';import {products} from './products.mjs?v=e12-zh1';import {initial,prepare,confirm} from './journey.mjs?v=e12-qa3';import {DemoApi} from './api.mjs?v=e12-session2';
 const $=s=>document.querySelector(s),kind=document.body.dataset.product,p=products[kind];let ix=0,state=initial(kind),values={},busy=true,error=null,ready=false;const api=new DemoApi(kind);
@@ -94,7 +95,14 @@ $('#workflow').addEventListener('submit',async e=>{
   state=api.mode==='backend'?await api.prepare(values):await prepare(state,values);
   historyUnavailable=false;
  }catch(err){
-  error=err.message==='session_limit'?notices.session_limit:modes.request;
+  const capacity=travelOffers.find(offer=>offer.id===values.offer)?.capacity;
+  if(err.message==='range' && Number(values.people)>capacity){
+   error=T('Este passeio aceita até '+capacity+' pessoas. Reduza o grupo ou escolha outro passeio.',
+    'This tour is limited to '+capacity+' people. Reduce the group size or choose another tour.',
+    '本行程最多接待 '+capacity+' 人。请减少人数或选择其他行程。');
+  }else{
+   error=err.message==='session_limit'?notices.session_limit:modes.request;
+  }
  }
  finally{busy=false;drawResult()}
 });
