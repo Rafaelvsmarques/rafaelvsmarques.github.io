@@ -94,7 +94,14 @@ $('#workflow').addEventListener('submit',async e=>{
   state=api.mode==='backend'?await api.prepare(values):await prepare(state,values);
   historyUnavailable=false;
  }catch(err){
-  error=err.message==='session_limit'?notices.session_limit:modes.request;
+  const total=Number(values.units)*Number(values.unit)+Number(values.shipping);
+  if(err.message==='range' && total>1000000000){
+   error=T('O total dos itens com frete ultrapassa o limite de R$ 10.000.000,00. Confira a quantidade e os valores em centavos.',
+    'The order including shipping exceeds the BRL 10,000,000.00 limit. Check the quantity and enter amounts in cents.',
+    '商品总价加运费不能超过 1,000 万巴西雷亚尔。请核对数量，金额请以巴西分为单位输入。');
+  }else{
+   error=err.message==='session_limit'?notices.session_limit:modes.request;
+  }
  }
  finally{busy=false;drawResult()}
 });
