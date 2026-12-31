@@ -27,13 +27,14 @@ export function mountDualLab(parent,selector,scope){
  const scenarios=['agree','tamper','diverge','expired','revoked'];
  const opts=scenarios.map(value=>{const o=el('option',select);o.value=value;return o});
  const action=el('button',section);action.type='button';action.id='dual-lab-run';
- const output=el('div',section);output.id='dual-lab-output';output.setAttribute('role','status');output.setAttribute('aria-live','polite');output.setAttribute('aria-atomic','true');
+ const output=el('div',section);output.id='dual-lab-output';const live=el('p',section);live.className='sr';live.setAttribute('role','status');live.setAttribute('aria-atomic','true');
  const insight=el('p',section);
  let result=null,busy=false,error=false,rev=0;
  const tr=k=>labels[k][Math.max(0,languages.indexOf(selector.value))];
  function render(){
-  heading.textContent=tr('title');intro.textContent=tr('intro');labelText.textContent=tr('scenario');opts.forEach((o,i)=>o.textContent=tr(scenarios[i]));action.textContent=tr('run');action.disabled=busy;insight.textContent=tr('insight');
-  output.replaceChildren();
+  heading.textContent=tr('title');intro.textContent=tr('intro');labelText.textContent=tr('scenario');opts.forEach((o,i)=>o.textContent=tr(scenarios[i]));if(action.textContent!==tr('run'))action.textContent=tr('run');
+  action.setAttribute('aria-disabled',String(busy));output.setAttribute('aria-busy',String(busy));insight.textContent=tr('insight');
+  if(live.textContent)live.replaceChildren();output.replaceChildren();
   if(busy){output.textContent=tr('pending');return}
   if(error){output.textContent=tr('error');return}
   if(!result)return;
@@ -43,6 +44,9 @@ export function mountDualLab(parent,selector,scope){
  }
  select.addEventListener('change',()=>{++rev;busy=false;result=null;error=false;delete output.dataset.result;render()});
  selector.addEventListener('change',render);
- action.addEventListener('click',async()=>{if(busy)return;const token=++rev;busy=true;result=null;error=false;delete output.dataset.result;render();try{const value=await runDualLab(scope,select.value);if(token===rev)result=value}catch{if(token===rev)error=true}finally{if(token===rev){busy=false;render()}}});
+ action.addEventListener('click',async()=>{if(busy)return;const token=++rev;busy=true;result=null;error=false;delete output.dataset.result;render();try{const value=await runDualLab(scope,select.value);if(token===rev)result=value}catch{if(token===rev)error=true}finally{if(token===rev){
+   busy=false;render();
+   live.textContent=error?tr('error'):[tr('local'),tr(result.local?'ok':'bad'),tr('dual'),tr(result.dual?'ok':'bad')].join('. ');
+  }}});
  render();
 }

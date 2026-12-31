@@ -283,3 +283,11 @@ body[data-product] #sample-guide summary { color: #143e54; background: transpare
   cursor: pointer; font-weight: 700; font-size: 1rem; padding: .4rem 0; }
 body[data-product] #sample-guide summary:focus-visible { outline: 3px solid #064f81; outline-offset: 2px; }
 body[data-product] #sample-guide p { margin: .6rem 0 0; color: #132f42; font-size: 1rem; line-height: 1.55; }
+
+#repeat-result[hidden]{display:none}#repeat-result:not([hidden]){margin-block-start:.65rem;white-space:normal;max-width:100%;overflow-wrap:anywhere} body[data-product] button[aria-disabled=true]{cursor:not-allowed;opacity:.6} body[data-product] header nav a[href="#workflow"]{display:inline-flex;min-height:44px;align-items:center} #people-limit{font-size:1rem;line-height:1.45;overflow-wrap:anywhere;margin:0}
+
+#read-result-text[hidden]{display:none}
+#read-result-text{min-width:0;max-width:100%;margin-block-start:.65rem;overflow-wrap:anywhere;white-space:normal}
+#read-result-text>summary{display:list-item;min-height:2.75rem;padding:.65rem .25rem;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+#read-result-text>summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#result-passage{line-height:1.6;margin:.25rem 0 .65rem}

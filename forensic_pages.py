@@ -1,7 +1,7 @@
 """Bilingual professional practice pages, kept separate from the project catalog."""
 from pathlib import Path
 from html import escape
-import hashlib
+from asset_versions import asset_version
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://rafaelvsmarques.github.io/"
@@ -91,8 +91,8 @@ def render_forensics(key):
     c = PAGES[key]
     css = ROOT / "forensics.css"
     js = ROOT / "forensics.mjs"
-    version = hashlib.sha256(css.read_bytes() + js.read_bytes()).hexdigest()[:12]
-    base_version=hashlib.sha256((ROOT/"styles.css").read_bytes()).hexdigest()[:12]
+    version = asset_version(css, js)
+    base_version=asset_version(ROOT/"styles.css")
     nav_urls=[c["home"],c["home"]+"#projetos",c["home"]+"#competencias",c["file"],c["home"]+"#contato"]
     current=' aria-current="page"'
     nav="".join(f'<a href="{url}"{current if url==c["file"] else ""}>{escape(label)}</a>' for url,label in zip(nav_urls,c["nav"]))

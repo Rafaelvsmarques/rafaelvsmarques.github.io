@@ -4,7 +4,7 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 import threading
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[2]
 catalog = json.loads((ROOT / "frontend/src/catalog.json").read_text())
 projects = catalog["projects"]
@@ -34,9 +34,47 @@ with sync_playwright() as p:
         assert page.locator("#avaliacao-ia .eval-panes p[lang=en]").count() == 2
         assert page.locator("#avaliacao-ia pre[lang=en]").count() == 1
     assert_project_accessibility(page)
+    def check_search_feedback(locale):
+        search = page.locator("#react-root #search")
+        status = page.locator("#react-root .search-feedback[role=status]")
+        assert status.get_attribute("aria-atomic") == "true"
+        assert status.get_attribute("translate") == "no"
+        assert status.get_attribute("lang") == locale
+        search.fill("   ")
+        assert page.locator("#project-results .project-card").count() == 9
+        expect(status).to_contain_text("9")
+        expect(status).to_contain_text(str(len(projects)))
+        for term, names in (("Ponte", ("RotaPonte Mobility","PonteComex")), ("Bridge", ("ComputeBridge","TrustBridge"))):
+            search.fill(term)
+            expect(page.locator("#project-results .project-card")).to_have_count(2)
+            for name in names:
+                expect(status).to_contain_text(name)
+            expect(status).to_have_text(page.locator("#react-root .results[aria-hidden=true]").inner_text())
+            expect(search).to_be_focused()
+        search.fill("Ponte")
+        search.fill("Bridge")
+        search.fill("zz-no-public-result")
+        expect(status).to_have_text("0 projetos encontrados" if locale=="pt-BR" else "0 projects found")
+        expect(page.locator("#project-results .project-card")).to_have_count(0)
+        for entry in projects:
+            if (entry.get("demo") or "").startswith("demos/"):
+                search.fill(entry["name"])
+                assert page.locator("#project-results .project-card").count() == 1
+                expect(status).to_contain_text(entry["name"])
+                assert page.locator("#search:focus").count() == 1
+        search.fill("")
+    check_search_feedback("pt-BR")
     page.locator("#react-root .farol-info a").first.wait_for(state="visible")
     assert "hotmart.com/en/club/" in page.locator("#react-root .farol-info a").first.get_attribute("href")
     assert page.locator("#react-root .farol-info").count()==1
+    zh = page.locator('#react-root details.farol-zh[lang="zh-Hans"]')
+    assert zh.count()==1
+    zh.locator("summary").press("Enter")
+    assert zh.get_attribute("open") is not None
+    assert zh.locator("p").first.is_visible()
+    assert "未经联合国认证" in zh.inner_text()
+    zh.locator("summary").press("Space")
+    assert zh.get_attribute("open") is None
     page.locator(".courses-details summary").click()
     assert page.locator(".courses-details li").count() == len(catalog["courses"]) == 37
     assert page.get_by_text("Processamento de Linguagem Natural", exact=True).is_visible()
@@ -44,7 +82,21 @@ with sync_playwright() as p:
     assert page.get_by_text("Sou formado em Análise e Desenvolvimento de Sistemas, com estudos de pós-graduação em Gestão e Governança de TI.", exact=False).is_visible()
     page.wait_for_function("() => { const image = document.querySelector('img[alt=\"Rafael Marques\"]'); return image && image.complete && image.naturalWidth > 0; }")
     assert page.locator(".project-grid .project-card").count()==9
-    page.get_by_role("button",name=f"Ver os {len(projects)} projetos").click()
+    control = page.get_by_role('button',name='Mostrar todos os projetos',exact=True)
+    control.focus()
+    control.press('Enter')
+    first_new = page.locator('#first-new-project:focus')
+    first_new.wait_for(state='visible')
+    assert first_new.inner_text().strip()==projects[9]['name']
+    page.keyboard.press('Tab')
+    assert page.locator('#project-results a:focus').get_attribute('href')==projects[9]['source']
+    toggle=page.locator('#project-results ~ button.show-more')
+    assert toggle.get_attribute('aria-expanded')=='true'
+    toggle.press('Space')
+    assert toggle.get_attribute('aria-expanded')=='false'
+    assert page.locator('button.show-more:focus').count()==1
+    assert page.locator('#project-results .project-card').count()==9
+    toggle.press('Enter')
     assert page.locator(".project-grid .project-card").count()==len(projects)
     assert_project_accessibility(page)
     page.locator("#search").fill("SupportOps")
@@ -98,7 +150,23 @@ with sync_playwright() as p:
     page.locator("a.language").click()
     page.get_by_role("heading",name="Hi, I’m Rafael. IT, AI and automation.").wait_for()
     assert page.locator("html").get_attribute("lang")=="en"
-    page.get_by_role("button",name=f"Show all {len(projects)} projects").click()
+    page.locator("#react-root #search").wait_for(state="visible")
+    check_search_feedback("en")
+    control = page.get_by_role('button',name='Show all projects',exact=True)
+    control.focus()
+    control.press('Enter')
+    first_new = page.locator('#first-new-project:focus')
+    first_new.wait_for(state='visible')
+    assert first_new.inner_text().strip()==projects[9]['name']
+    page.keyboard.press('Tab')
+    assert page.locator('#project-results a:focus').get_attribute('href')==projects[9]['source']
+    toggle=page.locator('#project-results ~ button.show-more')
+    assert toggle.get_attribute('aria-expanded')=='true'
+    toggle.press('Space')
+    assert toggle.get_attribute('aria-expanded')=='false'
+    assert page.locator('button.show-more:focus').count()==1
+    assert page.locator('#project-results .project-card').count()==9
+    toggle.press('Enter')
     assert_project_accessibility(page, en=True)
     page.locator(".courses-details summary").click()
     assert page.locator(".courses-details li").count() == len(catalog["courses"]) == 37
@@ -159,6 +227,21 @@ with sync_playwright() as p:
         def on_error(error):
             lab_errors.append(str(error))
         lab.on("pageerror", on_error)
+        if project["demo"].startswith("demos/"):
+            for home,lang in [("index.html","pt-BR"),("en.html","en")]:
+                lab.goto(url+home)
+                href=project["demo"]+"?lang="+lang
+                lab.locator(f'#react-root #labs a[href="{href}"]').wait_for(state="visible")
+                lab.locator('#react-root #search').fill(project["slug"])
+                lab.locator(f'#react-root .card-actions a[href="{href}"]').first.click()
+                lab.wait_for_url(url+href)
+                lab.locator(f'html[lang="{lang}"] #workflow button[type="submit"]:enabled').wait_for()
+                assert lab.locator('#language').input_value()==lang
+                assert lab.locator('#name').inner_text()==project["name"]
+                assert lab.locator('#workflow button[type="submit"]').count()==1
+            assert not lab_errors,(project["slug"],lab_errors)
+            lab.remove_listener("pageerror", on_error)
+            continue
         response = lab.goto(url + project["demo"])
         assert response and response.ok, project["slug"]
         if project["slug"] == "trilha-mg":
@@ -167,6 +250,14 @@ with sync_playwright() as p:
             lab.locator("#query button[type=submit]").click()
             lab.locator("#history h4").first.wait_for(state="visible")
             assert "Escolha um exemplo" not in lab.locator("#result").inner_text()
+            enter = lab.get_by_role("link", name="Explorar a versão corporativa da Trilha MG",exact=True)
+            enter.focus()
+            enter.press("Enter")
+            lab.get_by_role("heading", name="Interoperabilidade e governança de IA", exact=True).wait_for(state="visible")
+            assert lab.url.endswith("/labs/trilha-mg/enterprise.html")
+            lab.get_by_role("link",name="Demonstração original",exact=True).press("Enter")
+            lab.get_by_role("heading", name="Central de governança de IA", exact=True).wait_for(state="visible")
+            assert lab.url.endswith("/labs/trilha-mg/index.html")
         else:
             assert lab.get_by_role("heading", name=project["name"], exact=True).is_visible(), project["slug"]
             assert lab.locator("form button[type=submit]").count() == 1, project["slug"]

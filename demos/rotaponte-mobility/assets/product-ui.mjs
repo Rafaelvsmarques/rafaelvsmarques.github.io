@@ -1,6 +1,6 @@
 import {travelOffers} from './model.mjs?v=e12-qa3';
 import {renderBrand} from './brand-view.mjs?v=e12-zh1';
-import {words,T,setup} from './words.mjs';import {products} from './products.mjs?v=e12-zh1';import {initial,prepare,confirm} from './journey.mjs?v=e12-qa3';import {DemoApi} from './api.mjs?v=e12-session2';
+import {words,T,setup} from './words.mjs?v=39c5fe4f0569';import {products} from './products.mjs?v=0a2f5aad91f3';import {initial,prepare,confirm} from './journey.mjs?v=e12-qa3';import {DemoApi} from './api.mjs?v=e12-session2';
 const $=s=>document.querySelector(s),kind=document.body.dataset.product,p=products[kind];let ix=0,state=initial(kind),values={},busy=true,error=null,ready=false;const api=new DemoApi(kind);
 const tr=a=>a[ix],el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const L={gross:T('Preço original','Original price','原价'),used:T('Desconto aplicado','Discount applied','已用优惠'),net:T('Total após desconto','Total after discount','折后合计'),cny:T('CNY ilustrativo','Illustrative CNY','人民币等值（示例）'),balance:T('Saldo previsto','Projected balance','预计余额'),received:T('Recebido','Received','接收'),recovered:T('Recuperado','Recovered','回收'),residual:T('Residual','Residual','残余'),rate:T('Taxa de recuperação','Recovery rate','回收率'),amount:T('Valor de material estimado','Estimated material value','估计材料价值'),total:T('Custo calculado','Calculated cost','计算成本'),difference:T('Diferença da fatura','Invoice difference','发票差额'),matched:T('Fatura confere','Invoice matches','发票一致'),mismatch:T('Requer revisão','Needs review','需要复核'),best:T('Melhor opção viável','Best feasible option','最佳可行方案'),none:T('Nenhuma oferta atende às restrições','No offer meets constraints','暂无符合条件的方案'),cost:T('Custo estimado','Estimated cost','估计成本'),time:T('Tempo estimado','Estimated time','估计时间'),integrity:T('Integridade do conteúdo','Content integrity','内容完整性'),signature:T('Assinatura de chave efêmera','Ephemeral-key signature','临时密钥签名'),revoked:T('Revogado','Revoked','已撤销'),valid:T('Resultado da regra local','Local rule result','本地规则结果'),yes:T('Sim','Yes','是'),no:T('Não','No','否'),accept:T('Íntegro, assinatura válida, não revogado','Intact, signature valid, not revoked','完整、签名有效且未撤销'),reject:T('Bloquear e revisar','Block and review','阻止并复核'),review:T('Aguardando confirmação','Awaiting confirmation','等待确认'),blocked:T('Bloqueado pela regra de negócio','Blocked by business rule','业务规则阻止'),confirmed:T('Registro simulado confirmado','Simulated record confirmed','模拟记录已确认'),history:T('Trilha desta sessão','Session audit trail','本次会话审计'),emptyHistory:T('Nenhum registro confirmado.','No confirmed records.','无已确认记录。'),id:T('Referência local','Local reference','本地编号'),hash:T('SHA-256 do registro','Record SHA-256','记录SHA-256'),wallet:T('Benefício disponível na sessão','Session reward balance','会话可用优惠'),limit:T('Simulação; confirmação não gera transação externa.','Simulation; confirmation creates no external transaction.','模拟确认不会产生外部交易。'),receipt:T('Baixar registro JSON','Download record JSON','下载记录JSON'),offers:T('Ofertas comparadas','Compared offers','比较方案'),provider:T('Fornecedor','Provider','供应商'),feasible:T('Atende restrições','Meets constraints','符合约束'),signed:T('A chave é criada nesta sessão; não é identidade de emissor real.','The key is generated in this session, not a real issuer identity.','密钥由当前会话生成，不代表真实签发方。')};
@@ -29,7 +29,7 @@ const notices = {
 const actions={rotaponte:T('Confirmar reserva e resgate simulados','Confirm simulated booking & redemption','确认模拟预订并抵扣优惠'),circular:T('Aceitar lote simulado','Accept simulated batch','接受模拟批次'),trade:T('Aprovar conciliação simulada','Approve simulated reconciliation','批准模拟对账'),compute:T('Reservar capacidade simulada','Reserve simulated capacity','预订模拟算力'),trust:T('Registrar aprovação local','Record local approval','记录本地批准')};
 const fmt=(v,c='BRL')=>new Intl.NumberFormat(['pt-BR','en-US','zh-CN'][ix],{style:'currency',currency:c}).format(v/100);
 function collect(){for(const f of p.fields){const x=$('#f-'+f.key);if(x)values[f.key]=x.value}}
-function drawFields(){const box=$('#fields');box.replaceChildren();for(const f of p.fields){const w=el('div',undefined,'field'),lab=el('label',tr(f.name));lab.htmlFor='f-'+f.key;let inp;if(f.type==='select'){inp=el('select');for(const [v,n] of f.options){const o=el('option',tr(n));o.value=v;inp.append(o)}}else{inp=el('input');inp.type='number';inp.required=true;inp.min=f.min;inp.max=f.max;inp.step=1;inp.value=f.value}inp.id=lab.htmlFor;inp.name=f.key;if(values[f.key]!==undefined)inp.value=values[f.key];w.append(lab,inp);box.append(w)}}
+function drawFields(){const box=$('#fields');box.replaceChildren();for(const f of p.fields){const w=el('div',undefined,'field'),lab=el('label',tr(f.name));lab.htmlFor='f-'+f.key;let inp;if(f.type==='select'){inp=el('select');for(const [v,n] of f.options){const o=el('option',tr(n));o.value=v;inp.append(o)}}else{inp=el('input');inp.type='number';inp.required=true;inp.min=f.min;inp.max=f.max;inp.step=1;inp.value=f.value}inp.id=lab.htmlFor;inp.name=f.key;if(values[f.key]!==undefined)inp.value=values[f.key];w.append(lab,inp);box.append(w)}bindCapacity()}
 function metric(label,value){const d=el('div',undefined,'metric');d.append(el('small',tr(label)),el('strong',String(value)));return d}
 let historyUnavailable = false;
 function drawHistory(){
@@ -47,8 +47,106 @@ function drawHistory(){
 // Only a run of the current form can supply a result. Keep the session and its
 // records intact, including when edits occur while a request is in flight.
 let current=false;
-function invalidate(){
- if(!current)return;
+const live=el('p',undefined,'sr');
+live.id='scenario-status';
+live.setAttribute('translate','no');
+live.setAttribute('role','status');
+live.setAttribute('aria-atomic','true');
+$('#result').after(live);
+for(const sel of ['#result','#history','#brand-figure']) $(sel)?.removeAttribute('aria-live');
+const reread=el('button',undefined,'secondary');
+reread.type='button';
+reread.id='repeat-result';
+reread.hidden=true;
+reread.setAttribute('aria-controls',live.id);
+$('#confirm').after(reread);
+const manual=el('details'), heading=el('summary'), passage=el('p');
+manual.id='read-result-text';
+manual.hidden=true;
+manual.setAttribute('translate','no');
+passage.id='result-passage';
+manual.append(heading,passage);
+reread.after(manual);
+const manualTitle=T('Texto para leitura manual','Read the result as text','查看结果文本（普通话）');
+function updatePassage(){
+ const hide=reread.hidden;
+ const lang=['pt-BR','en','cmn-Hans'][ix];
+ const phrase=hide?'':resultNotice('read')||'';
+ const title=tr(manualTitle);
+ if(hide||passage.lang!==lang||passage.textContent!==phrase)manual.open=false;
+ manual.hidden=hide||!phrase;
+ if(heading.textContent!==title)heading.textContent=title;
+ if(manual.lang!==lang)manual.lang=lang;
+ if(passage.lang!==lang)passage.lang=lang;
+ if(passage.textContent!==phrase)passage.textContent=phrase;
+}
+const readLabel=T('Repetir resultado no leitor de tela','Repeat result for screen readers','用屏幕阅读器重读结果');
+reread.addEventListener('click',()=>{
+ if(!reread.hidden && !busy && ready && current && !error && state.draft?.result)announce('read');
+});
+let previousNotice='',noticeCount=0;
+function clearNotice(){
+ previousNotice='';noticeCount=0;
+ if(live.textContent)live.replaceChildren();
+}
+function spokenDecimalZh(value){
+ const [whole,fraction]=value.split('.');
+ if(!fraction)return whole;
+ return whole+'点'+fraction.replace(/[0-9]/g,digit=>'零一二三四五六七八九'[Number(digit)]);
+}
+function resultNotice(action){
+ let msg;
+ const d=current?state.draft:null;
+ if(historyUnavailable && action==='confirm')msg=[error?tr(error):'',tr(notices.historyUnavailable)].filter(Boolean).join(' ');
+ else if(error)msg=tr(error);
+ else if(action==='reset')msg=tr(T('Sessão reiniciada.','Session reset.','会话已重置。'));
+ else if(!d && action==='confirm' && state.draft?.status==='confirmed')msg=tr(T('Simulação anterior confirmada. Recalcule após a edição.','Previous simulation confirmed. Recalculate after editing.','上一项模拟已确认。修改后请重新计算。'));
+ else if(!d)return;
+ else if(d.status==='confirmed' && action!=='read')msg=tr(T('Simulação confirmada.','Simulation confirmed.','已确认模拟结果。'));
+ else{
+  const r=d.result;
+  const money=v=>{
+   const major=Math.floor(v/100),minor=v%100;
+   if(ix===2)return spokenDecimalZh((v/100).toFixed(minor?2:0))+'巴西雷亚尔';
+   if(ix===1)return (v/100).toFixed(minor?2:0)+' B R L';
+   const real=tr(major===1?T(' real',' Brazilian real',' 巴西雷亚尔'):T(' reais',' Brazilian reais',' 巴西雷亚尔'));
+   const cents=tr(minor===1?T(' centavo',major?' centavo':' Brazilian centavo',' 分'):T(' centavos',major?' centavos':' Brazilian centavos',' 分'));
+   return (major||!minor?major+real:'')+(major&&minor?tr(T(' e ',' and ',' ')):'')+(minor?minor+cents:'');
+  };
+  if(kind==='rotaponte')msg=tr(T('Total de ','Total ','总计'))+money(r.net)+(ix===2?'。':'');
+  if(kind==='circular'){
+   const percent=new Intl.NumberFormat(['pt-BR','en-US','zh-CN'][ix],{style:'percent',maximumFractionDigits:1}).format(r.rate);
+   msg=ix===2?'回收率为百分之 '+percent.replace(/%$/,'')+'。':tr(T('Recuperação de ','Recovery ',''))+percent;
+  }
+  if(kind==='trade')msg=r.matched?tr(T('Fatura confere.','Invoice matches.','发票金额一致。')):tr(T('Fatura divergente. Revise os valores.','Invoice mismatch. Check amounts.','发票金额不符。请核对金额。'));
+  if(kind==='compute')msg=r.best?tr(T('Custo de ','Cost ','费用 '))+money(r.best.cost)+tr(T(' em ',' in ','，用时 '))+r.best.minutes+tr(r.best.minutes===1?T(' minuto.',' minute.',' 分钟。'):T(' minutos.',' minutes.',' 分钟。')):tr(T('Sem oferta. Revise orçamento e prazo.','No match. Check budget and deadline.','暂无可用方案。请核对预算和时限。'));
+  if(kind==='trust')msg=tr(r.valid?T('Credencial aceita na simulação.','Credential accepted in this demo.','模拟凭证通过核验。'):r.revoked?T('Credencial revogada. Aprovação bloqueada.','Credential revoked. Approval blocked.','凭证已撤销，无法批准。'):T('Credencial alterada. Aprovação bloqueada.','Credential changed. Approval blocked.','凭证已被篡改，无法批准。'));
+ }
+ return msg;
+}
+function announce(action){
+ let msg=resultNotice(action);
+ if(!msg)return;
+ if(action==='read'){
+  const again=tr(T('Resultado. ','Result. ','结果。'));
+  const text=live.textContent===msg ? again+msg : msg;
+  live.replaceChildren(document.createTextNode(text));
+  return;
+ }
+ noticeCount=previousNotice===msg?noticeCount+1:1;
+ previousNotice=msg;
+ if(noticeCount>1){
+  const prefix=tr(T('Tentativa '+noticeCount+'. ','Attempt '+noticeCount+'. ','第 '+noticeCount+' 次。'));
+  msg=prefix+msg;
+ }
+ live.replaceChildren(document.createTextNode(msg));
+}
+
+function invalidate(){ clearNotice();
+ if(!current){
+  if([notices.stale_quote,notices.draft_expired,notices.blocked_or_confirmed].includes(error)){error=null;drawResult()}
+  return;
+ }
  current=false;
  error=null;
  drawResult();
@@ -62,12 +160,23 @@ function drawResult(){
  renderBrand(kind,ix,d?.result);
  document.dispatchEvent(new CustomEvent('rm-draft',{detail:{kind,draft:d||null,language:ix}}));
  const b=$('#confirm');
+ const label=tr(readLabel);
+ if(reread.textContent!==label)reread.textContent=label;
+ reread.hidden=!ready||busy||!!error||!d?.result;
+ live.lang=['pt-BR','en','zh-Hans'][ix];
+ updatePassage();
  b.textContent=tr(actions[kind]);
- b.disabled=!ready||busy||!d||d.status!=='review';
- $('#workflow button[type=submit]').disabled=!ready||busy;
- $('#reset').disabled=!ready||busy;
+ const canConfirm=ready && !busy && d?.status==='review';
+ b.disabled=!canConfirm && document.activeElement!==b;
+ b.setAttribute('aria-disabled',String(!canConfirm));
+ const submitButton=$('#workflow button[type=submit]');
+ submitButton.disabled=!ready;
+ submitButton.setAttribute('aria-disabled',String(!ready||busy));
+ const resetButton=$('#reset');
+ resetButton.disabled=!ready;
+ resetButton.setAttribute('aria-disabled',String(!ready||busy));
  $('#history-title').textContent=tr(api.mode==='backend'?modes.history:L.history);
- $('#mode').textContent=tr(!ready?(error?modes.failed:modes.loading):modes[api.mode]);
+ const statusText=tr(!ready?(error?modes.failed:modes.loading):modes[api.mode]);if($("#mode").textContent!==statusText)$("#mode").textContent=statusText;
  drawHistory();
  if(error)box.append(el('p',tr(error),'error'));
  if(!d){
@@ -83,7 +192,8 @@ function drawResult(){
  if(kind==='trust')rows=[['integrity',tr(r.integrity?L.yes:L.no)],['signature',tr(r.signature?L.yes:L.no)],['revoked',tr(r.revoked?L.yes:L.no)],['valid',tr(r.valid?L.accept:L.reject)]];
  const grid=el('div',undefined,'metric-grid');for(const [l,v] of rows)grid.append(metric(L[l],v));box.append(grid);if(d.digest)box.append(el('p',tr(L.hash)),el('code',d.digest));if(kind==='trust')box.append(el('p',tr(L.signed)));box.append(el('small',tr(L.limit)));
 }
-function render(i){collect();ix=i;document.title=p.name+' | '+tr(words.demo);for(const e of document.querySelectorAll('[data-w]'))e.textContent=tr(p[e.dataset.w] ?? words[e.dataset.w]);$('#name').textContent=p.name;$('#sector').textContent=tr(p.sector);$('#headline').textContent=tr(p.headline);$('#description').textContent=tr(p.description);$('#note').textContent=tr(p.note);$('#market').textContent=tr(p.market);$('#steps').replaceChildren(...p.steps.map((s,j)=>el('div',(j+1)+' · '+tr(s),'step')));drawFields();drawResult()}
+function render(i){if(i!==ix)clearNotice();collect();ix=i;document.title=p.name+' | '+tr(words.demo);for(const e of document.querySelectorAll('[data-w]'))e.textContent=tr(p[e.dataset.w] ?? words[e.dataset.w]);$('#name').textContent=p.name;$('#sector').textContent=tr(p.sector);$('#headline').textContent=tr(p.headline);$('#description').textContent=tr(p.description);$('#note').textContent=tr(p.note);$('#market').textContent=tr(p.market);$('#steps').replaceChildren(...p.steps.map((s,j)=>el('div',(j+1)+' · '+tr(s),'step')));drawFields();drawResult()}
+$('#workflow button[type=submit]').addEventListener('click',e=>{if(busy||!ready)e.preventDefault()});
 $('#workflow').addEventListener('submit',async e=>{
  e.preventDefault();
  if(busy||!ready)return;
@@ -95,6 +205,7 @@ $('#workflow').addEventListener('submit',async e=>{
   state=api.mode==='backend'?await api.prepare(values):await prepare(state,values);
   historyUnavailable=false;
  }catch(err){
+  if(!current){if(err.message==='session_limit')error=notices.session_limit;return;}
   const capacity=travelOffers.find(offer=>offer.id===values.offer)?.capacity;
   if(err.message==='range' && Number(values.people)>capacity){
    error=T('Este passeio aceita até '+capacity+' pessoas. Reduza o grupo ou escolha outro passeio.',
@@ -104,7 +215,11 @@ $('#workflow').addEventListener('submit',async e=>{
    error=err.message==='session_limit'?notices.session_limit:modes.request;
   }
  }
- finally{busy=false;drawResult()}
+ finally{busy=false;drawResult();announce('calculate')}
+});
+$('#confirm').addEventListener('blur',e=>{
+ const button=e.currentTarget;
+ if(button.getAttribute('aria-disabled')==='true')button.disabled=true;
 });
 $('#confirm').addEventListener('click',async()=>{
  if(busy||!ready||!current||state.draft?.status!=='review')return;
@@ -114,9 +229,10 @@ $('#confirm').addEventListener('click',async()=>{
  }catch(err){
   if(api.mode==='backend' && ['stale_quote','draft_expired','blocked_or_confirmed'].includes(err.message)){
    // The server rejected this draft. A session read must not activate a draft from another tab.
+   const stillReviewing=current;
    current=false;
    state={...state,draft:null};
-   error=notices[err.message];
+   error=stillReviewing?notices[err.message]:null;
    historyUnavailable=true;
    drawResult();
    try{
@@ -131,7 +247,7 @@ $('#confirm').addEventListener('click',async()=>{
    error=modes.request;
   }
  }
- finally{busy=false;drawResult()}
+ finally{busy=false;drawResult();announce('confirm')}
 });
 $('#reset').addEventListener('click',async()=>{
  if(busy||!ready)return;
@@ -145,10 +261,65 @@ $('#reset').addEventListener('click',async()=>{
   $('#fields').replaceChildren();
   drawFields();
  }catch{error=notices.resetFailed}
- finally{busy=false;drawResult()}
+ finally{busy=false;drawResult();announce('reset')}
 });
 setup(i=>{
  $('header .brand').setAttribute('aria-label',p.name+' · '+['Início','Home','首页'][i]);
  render(i);
 });
 (async()=>{try{const s=await api.init();if(s)state=s;ready=true}catch{error=modes.failed}finally{busy=false;drawResult()}})();
+
+function bindCapacity(){
+ const people=$('#f-people'),offer=$('#f-offer');
+ const hint=el('p');hint.id='people-limit';people.after(hint);
+ people.setAttribute('aria-describedby',hint.id);
+ function sync(){
+  people.setCustomValidity('');
+  const n=travelOffers.find(o=>o.id===offer.value)?.capacity;
+  if(!n)return;
+  people.max=String(n);
+  const tip=tr(T('Até '+n+' pessoas.','Up to '+n+' people.','最多 '+n+' 人。'));
+  if(hint.textContent!==tip)hint.textContent=tip;
+  const v=people.validity;
+  const over=v.rangeOverflow && !v.stepMismatch && !v.badInput && !v.typeMismatch && !v.valueMissing && !v.rangeUnderflow;
+  if(over)people.setCustomValidity(tr(T('Máximo de '+n+' pessoas. Reduza o grupo ou troque o passeio.','Up to '+n+' people. Reduce the group size or choose another tour.','本行程最多接待 '+n+' 人。请减少人数或选择其他行程。')));
+  if(people.validity.valid)people.removeAttribute('aria-invalid');
+  else people.setAttribute('aria-invalid','true');
+  hint.className=v.rangeOverflow?'error':'';
+ }
+ sync();
+ for(const field of [offer,people])for(const name of ['input','change'])field.addEventListener(name,sync);
+}
+{
+ let last, frame=0;
+ const inside=(el)=>{
+   const b=el.getBoundingClientRect();
+   return b.width>0 && b.height>0 && b.bottom>0 && b.top<innerHeight;
+ };
+ const reset=()=>{ cancelAnimationFrame(frame); frame=0; last=null; };
+ function remember(){
+   const el=document.activeElement;
+   if(frame || (last && last.width!==innerWidth)) return;
+   last=el?.matches('button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a[href]:focus-visible,textarea:focus-visible')
+     ? {el,width:innerWidth,seen:inside(el)} : null;
+ }
+ document.addEventListener('focusin',()=>{reset();remember()});
+ document.addEventListener('focusout',reset);
+ window.addEventListener('scroll',remember,{passive:true});
+ for(const type of ['wheel','touchstart','pointerdown']) window.addEventListener(type,reset,{passive:true});
+ window.addEventListener('resize',()=>{
+   if(!last) return;
+   const {el,width,seen}=last;
+   cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(()=>{
+     frame=0;
+     if(width!==innerWidth && seen && el===document.activeElement && el.isConnected && el.matches(':focus-visible')){
+       const box=el.getBoundingClientRect();
+       if(box.height && box.height<=innerHeight && (box.top<0||box.bottom>innerHeight))
+         el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+     }
+     last=null;
+     remember();
+   })});
+ });
+}

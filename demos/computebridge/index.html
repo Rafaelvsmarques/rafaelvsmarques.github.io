@@ -6,15 +6,15 @@
 <meta property="og:description" content="Filtra perfis de processamento por tempo e orçamento. Entre os viáveis, dá prioridade ao menor custo.">
 <meta property="og:type" content="website">
 <title>ComputeBridge</title><link rel="stylesheet" href="assets/design.css"><link rel="stylesheet" href="assets/brands.css">
-<link rel="stylesheet" href="assets/layouts.css">
-<script type="module" src="assets/product-ui.mjs?v=d6886a6fe967"></script>
-<script type="module" src="assets/business-ui.mjs"></script>
-<script type="module" src="assets/disclosure-ui.mjs?v=e12-zh1"></script>
-<script type="module" src="assets/anchor-ui.mjs?v=f0c7e39f35e8"></script>
+<link rel="stylesheet" href="assets/layouts.css?v=0840dcf112de">
+<script type="module" src="assets/product-ui.mjs?v=d87ac590cf0b"></script>
+<script type="module" src="assets/business-ui.mjs?v=ae6085171ee5"></script>
+<script type="module" src="assets/disclosure-ui.mjs?v=8b2bebccf7a7"></script>
+<script type="module" src="assets/anchor-ui.mjs?v=0c9e8a164b02"></script>
 <script type="module" src="assets/audience-ui.mjs?v=e12-zh1"></script>
 </head>
 <body data-product="compute"><a href="#main" class="skip" data-w="skip">Pular ao conteúdo</a>
-<header><a class="brand" href="#main"><svg viewBox="0 0 40 40" class="symbol" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" d="m3 10 17-7 17 7-17 7ZM3 19l17 7 17-7M3 28l17 7 17-7"/></svg><span id="name">ComputeBridge</span></a><nav class="nav"><a href="#workflow" data-w="home">Simular</a><label class="sr" for="language" data-w="language">Idioma</label><select id="language"><option value="pt-BR">PT</option><option value="en">EN</option><option value="zh-Hans">简体中文</option></select></nav></header>
+<header><a class="brand" href="#main"><svg viewBox="0 0 40 40" class="symbol" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" d="m3 10 17-7 17 7-17 7ZM3 19l17 7 17-7M3 28l17 7 17-7"/></svg><span id="name">ComputeBridge</span></a><nav class="nav"><a href="#workflow" data-w="home">Simular</a><label class="sr" for="language" data-w="language">Idioma</label><select id="language"><option value="pt-BR" lang="pt-BR">PT</option><option value="en" lang="en">EN</option><option value="zh-Hans" lang="zh-Hans">简体中文</option></select></nav></header>
 <main id="main" tabindex="-1">
 <noscript>Ative o JavaScript para simular. Use apenas exemplos fictícios. / Enable JavaScript to run this demo with sample data. / 请启用 JavaScript，仅使用模拟数据。</noscript>
 <div class="console">
@@ -27,12 +27,12 @@
 <div class="queue">
 <div class="panel config"><h2 data-w="inputs">Configurar cenário</h2><details id="sample-guide">
 <summary data-w="details">Como testar o exemplo</summary>
-<p data-w="sampleText">Para 70 tarefas, 60 minutos e R$ 5 de limite, o perfil regional atende em 32 minutos por R$ 2,34.</p>
+<p data-w="sampleText">Use 180 tarefas, orçamento de 1400 centavos e prazo de 200 minutos. O perfil regional custa R$ 6 e leva 80 minutos. A reserva é simulada.</p>
 <p data-w="sampleNote">Use apenas dados fictícios.</p>
 </details>
-<form id="workflow" class="form" autocomplete="off" tabindex="-1"><div id="fields" class="form"></div><div class="actions"><button type="submit" data-w="run">Executar cenário</button><button id="reset" class="secondary" type="button" data-w="reset">Reiniciar</button></div></form><p id="note"></p></div>
+<form id="workflow" class="form" autocomplete="off" tabindex="-1"><div id="fields" class="form"></div><div class="actions"><button type="submit" data-w="run" aria-controls="result">Executar cenário</button><button id="reset" class="secondary" type="button" data-w="reset" aria-controls="fields result history">Reiniciar</button></div></form><p id="note"></p></div>
 <div id="brand-figure" class="brand-figure" aria-live="polite"></div>
-<div class="panel outcome"><h2 data-w="result">Resultado do cenário</h2><div id="result" class="summary result" aria-live="polite"></div><button id="confirm" type="button" disabled>Confirmar</button></div>
+<div class="panel outcome"><h2 data-w="result">Resultado do cenário</h2><div id="result" class="summary result" aria-live="polite"></div><button id="confirm" type="button" disabled aria-controls="result history">Confirmar</button></div>
 </div>
 </div>
 <section class="panel history-panel"><h2 id="history-title">Trilha desta sessão</h2><div id="history" aria-live="polite"></div></section><div class="note"><p data-w="disclaimer">Dados fictícios.</p><p id="mode" role="status">Conectando à demonstração…</p></div><p id="market"></p><section id="audience-context" class="panel audience-context"></section>

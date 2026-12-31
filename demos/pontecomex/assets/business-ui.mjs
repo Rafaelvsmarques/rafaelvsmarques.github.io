@@ -1,5 +1,5 @@
 import {profiles,calculate,sensitivity} from './business-model.mjs';
-import {langs} from './words.mjs';
+import {langs} from './words.mjs?v=109ec221f4bf';
 const shape=profiles[document.body.dataset.product],section=document.querySelector('#business-case'),language=document.querySelector('#language');
 if(shape&&section&&language){
  const T=(...a)=>a;
@@ -24,7 +24,10 @@ if(shape&&section&&language){
  const fmt=n=>new Intl.NumberFormat(['pt-BR','en-US','zh-CN'][lang],{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(n);
  const labels=()=>({clients:tr(shape.unit),price:tr(copy.price),variable:tr(copy.variable),fixed:tr(copy.fixed)});
  const read=()=>Object.fromEntries(Object.keys(current).map(k=>[k,section.querySelector('[name="biz-'+k+'"]').valueAsNumber]));
- function output(){
+ const live=el('p','','sr');
+ live.setAttribute('role','status');live.setAttribute('aria-atomic','true');
+ function output(action=''){
+  if(live.textContent)live.replaceChildren();
   const result=section.querySelector('.business-results');result.replaceChildren();
   try{
    current=read();const d=calculate(current);
@@ -36,17 +39,31 @@ if(shape&&section&&language){
    const table=el('table',undefined,'offer-table'),head=el('thead'),row=el('tr');
    for(const title of [tr(copy.scenario),tr(copy.clients),tr(copy.operating)]){const th=el('th',title);th.scope='col';row.append(th)}head.append(row);table.append(head);
    const body=el('tbody');sensitivity(current).forEach((s,i)=>{const r=el('tr');r.append(el('td',tr([copy.less,copy.base,copy.more][i])),el('td',String(s.clients)),el('td',fmt(s.operating)));body.append(r)});table.append(body);result.append(table);
-  }catch{result.append(el('p',tr(copy.invalid),'error'))}
+   if(action==='reset')live.textContent=tr(T('Hipóteses restauradas.','Assumptions reset.','假设已重置。'));
+   if(action==='calculate'){
+    const n=new Intl.NumberFormat(['pt-BR','en-US','zh-CN'][lang],{maximumFractionDigits:2}).format(d.operating);
+    live.textContent=tr(copy.operating)+' '+n+tr(T(Math.abs(d.operating)===1?' real':' reais',' B R L',' 巴西雷亚尔'));
+   }
+  }catch{result.append(el('p',tr(copy.invalid),'error'));if(action)live.textContent=tr(copy.invalid)}
  }
+ let heading,intro,run,reset;const fieldLabels={};
  function render(){
-  lang=Math.max(0,langs.indexOf(language.value));section.replaceChildren();
-  const heading=el('h2',tr(copy.title));heading.id='business-heading';section.append(heading,el('p',tr(copy.intro)));
+  lang=Math.max(0,langs.indexOf(language.value));
+  if(section.querySelector('.business-form')){
+   heading.textContent=tr(copy.title);intro.textContent=tr(copy.intro);
+   for(const [k,v] of Object.entries(labels()))fieldLabels[k].textContent=v;
+   run.textContent=tr(copy.run);reset.textContent=tr(copy.reset);output();return;
+  }
+  section.replaceChildren();
+  heading=el('h2',tr(copy.title));heading.id='business-heading';intro=el('p',tr(copy.intro));section.append(heading,intro);
   const form=el('form',undefined,'business-form');
-  for(const [k,v] of Object.entries(labels())){const label=el('label',v);const input=el('input');input.type='number';input.name='biz-'+k;input.min='0';input.max='1000000';input.step='1';input.required=true;input.value=Number.isFinite(current[k])?current[k]:shape[k];label.append(input);form.append(label)}
-  const actions=el('div',undefined,'actions'),run=el('button',tr(copy.run)),reset=el('button',tr(copy.reset),'secondary');
+  for(const [k,v] of Object.entries(labels())){const label=el('label');fieldLabels[k]=el('span',v);label.append(fieldLabels[k]);const input=el('input');input.type='number';input.name='biz-'+k;input.min='0';input.max='1000000';input.step='1';input.required=true;input.value=Number.isFinite(current[k])?current[k]:shape[k];label.append(input);form.append(label)}
+  const actions=el('div',undefined,'actions');run=el('button',tr(copy.run));reset=el('button',tr(copy.reset),'secondary');
   run.type='submit';reset.type='button';actions.append(run,reset);form.append(actions);
-  form.addEventListener('submit',e=>{e.preventDefault();output()});reset.addEventListener('click',()=>{current={clients:shape.clients,price:shape.price,variable:shape.variable,fixed:shape.fixed};render()});
-  const result=el('div',undefined,'business-results');result.setAttribute('aria-live','polite');section.append(form,result);output();
+  form.addEventListener('submit',e=>{e.preventDefault();output('calculate')});reset.addEventListener('click',()=>{current={clients:shape.clients,price:shape.price,variable:shape.variable,fixed:shape.fixed};
+   for(const [key,value] of Object.entries(current))form.querySelector('[name="biz-'+key+'"]').value=String(value);
+   output('reset')});
+  const result=el('div',undefined,'business-results');section.append(form,result,live);output();
  }
  language.addEventListener('change',()=>{try{current=read()}catch{}render()});render();
 }

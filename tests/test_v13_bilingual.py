@@ -38,7 +38,7 @@ class StaticFallbackRegression(unittest.TestCase):
                 for slug, name, *_ in build.projects:
                     if slug not in build.demo_projects:
                         continue
-                    demo = html.split(f'class="demo-link" href="labs/{slug}/"', 1)[1].split("</a>", 1)[0]
+                    demo = html.split(f'class="demo-link" href="{build.demo_href(slug,key)}"', 1)[1].split("</a>", 1)[0]
                     self.assertIn(f'<span class="sr-only">: {name}</span>', demo)
 
 class FallbackControlsRegression(unittest.TestCase):

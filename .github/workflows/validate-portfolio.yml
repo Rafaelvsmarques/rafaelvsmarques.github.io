@@ -8,7 +8,7 @@ permissions:
 jobs:
   validation:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,6 +17,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Rebuild the React site with pinned dependencies
+        run: |
+          npm ci --prefix frontend --no-audit --no-fund
+          python build.py
+          npm run build --prefix frontend
+          python build.py
+      - name: Verify committed pages and generated assets
+        run: |
+          set -eu
+          changes=$(git status --porcelain=v1 --untracked-files=all -- frontend/src/catalog.json frontend-dist/ index.html en.html zh.html forense.html forensics.html)
+          if [ -n "$changes" ]; then
+            echo "::error::Generated site is out of date. Rebuild and commit the generated files."
+            printf '%s\n' "$changes"
+            exit 1
+          fi
       - run: python -m unittest discover -s tests -v
       - run: node --check app.js
       - run: node --test site-model.test.mjs labs/*/*.test.mjs historico/service-desk/metrics.test.mjs
@@ -25,6 +40,8 @@ jobs:
       - name: Install browser test dependencies
         run: |
           python -m pip install playwright==1.62.0
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium firefox
       - name: Browser smoke tests
         run: python frontend/tests/browser_smoke.py
+      - name: Check keyboard, language and status changes for the five demos
+        run: python frontend/tests/five_demos.py

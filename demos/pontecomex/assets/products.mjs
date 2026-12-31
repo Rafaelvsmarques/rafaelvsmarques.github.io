@@ -1,4 +1,4 @@
-import {T} from './words.mjs';
+import {T} from './words.mjs?v=109ec221f4bf';
 const number=(key,name,value,min,max)=>({key,name,value,min,max,type:'number'});
 const choice=(key,name,options)=>({key,name,options,type:'select'});
 export const products={

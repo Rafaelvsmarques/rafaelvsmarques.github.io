@@ -581,6 +581,56 @@
       "stack": "PHP · MySQL · SQL",
       "source": "https://github.com/Rafaelvsmarques/CRUDemPHPeMysql",
       "demo": null
+    },
+    {
+      "slug": "rotaponte-mobility",
+      "name": "RotaPonte Mobility",
+      "category": "dev",
+      "pt": "Simule uma reserva de passeio. Veja como o número de viajantes, a lotação e o saldo de descontos alteram o total.",
+      "en": "Simulate a tour booking. See how party size, capacity and available credit affect the total.",
+      "stack": "JavaScript · HTML · CSS",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/demos/rotaponte-mobility",
+      "demo": "demos/rotaponte-mobility/"
+    },
+    {
+      "slug": "circularlink",
+      "name": "CircularLink",
+      "category": "data",
+      "pt": "Calcule a taxa de recuperação de um lote de resíduos, o peso restante e o valor estimado do material recuperado.",
+      "en": "Calculate the recovery rate for a batch of waste, its residual weight and the estimated value of recovered material.",
+      "stack": "JavaScript · HTML · CSS",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/demos/circularlink",
+      "demo": "demos/circularlink/"
+    },
+    {
+      "slug": "pontecomex",
+      "name": "PonteComex",
+      "category": "data",
+      "pt": "Confira uma fatura contra o pedido e o frete. Uma diferença de R$ 1 bloqueia a aprovação simulada.",
+      "en": "Check an invoice against the order and shipping cost. A difference of one Brazilian real blocks approval in the simulation.",
+      "stack": "JavaScript · HTML · CSS",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/demos/pontecomex",
+      "demo": "demos/pontecomex/"
+    },
+    {
+      "slug": "computebridge",
+      "name": "ComputeBridge",
+      "category": "infra",
+      "pt": "Compare ofertas simuladas de processamento e encontre a de menor custo que respeita o orçamento e o prazo.",
+      "en": "Compare simulated computing offers and find the lowest cost within a given budget and deadline.",
+      "stack": "JavaScript · HTML · CSS",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/demos/computebridge",
+      "demo": "demos/computebridge/"
+    },
+    {
+      "slug": "trustbridge",
+      "name": "TrustBridge",
+      "category": "sec",
+      "pt": "Confira uma credencial de teste. Veja por que a revogação impede a aprovação mesmo com uma assinatura válida.",
+      "en": "Check a sample credential. See why revocation prevents approval even when the signature is valid.",
+      "stack": "JavaScript · Web Crypto",
+      "source": "https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/demos/trustbridge",
+      "demo": "demos/trustbridge/"
     }
   ]
 }

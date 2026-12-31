@@ -1,6 +1,6 @@
 # Rafael Marques — Portfólio profissional
 
-[Visitar o portfólio](https://rafaelvsmarques.github.io/) · [English](https://rafaelvsmarques.github.io/en.html) · [Laboratórios](labs/) · [Testes](tests/)
+[Visitar o portfólio](https://rafaelvsmarques.github.io/) · [English](https://rafaelvsmarques.github.io/en.html) · [简体中文](https://rafaelvsmarques.github.io/zh.html) · [Laboratórios](labs/) · [Testes](tests/)
 
 Organizei meus projetos em torno de problemas que encontro em suporte, desenvolvimento e perícia digital. Use a busca do site para explorar um tema ou comece por uma destas perguntas.
 
@@ -8,10 +8,22 @@ Organizei meus projetos em torno de problemas que encontro em suporte, desenvolv
 | --- | --- |
 | Como investigar uma integração instável? | [API Incident Lab](https://github.com/Rafaelvsmarques/api-incident-lab) |
 | Como acompanhar a custódia de um arquivo? | [Evidence Ledger](https://github.com/Rafaelvsmarques/evidence-ledger) |
-| Quando encaminhar um chamado para revisão humana? | [Trilha MG](https://github.com/Rafaelvsmarques/trilha-mg) |
+| Quando encaminhar um chamado para revisão humana? | [Trilha MG](https://github.com/Rafaelvsmarques/trilha-mg) · [Triagem e custos](https://rafaelvsmarques.github.io/labs/trilha-mg/) · [Integração corporativa](https://rafaelvsmarques.github.io/labs/trilha-mg/enterprise.html) |
 | Como organizar mudanças de TI e validar critérios de aceite? | [Mudança em Fluxo](https://rafaelvsmarques.github.io/mudanca-em-fluxo/) · [Código](https://github.com/Rafaelvsmarques/mudanca-em-fluxo) |
 
 A interface usa React, TypeScript e Vite. As páginas em HTML mantêm o conteúdo acessível quando o JavaScript está desativado.
+
+## Cinco simulações para experimentar
+
+Escolha um cenário e altere um valor para conferir o resultado. Os exemplos usam dados fictícios. As confirmações ficam na sessão do navegador.
+
+| Projeto e código | O que experimentar | Abrir a demonstração |
+| --- | --- | --- |
+| [RotaPonte Mobility](https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/demos/rotaponte-mobility) | Veja o preço de um passeio com desconto. | [Português](https://rafaelvsmarques.github.io/demos/rotaponte-mobility/?lang=pt-BR) · [English](https://rafaelvsmarques.github.io/demos/rotaponte-mobility/?lang=en) · [简体中文](https://rafaelvsmarques.github.io/demos/rotaponte-mobility/?lang=zh-Hans) |
+| [CircularLink](https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/demos/circularlink) | Calcule quanto de um lote foi recuperado. | [Português](https://rafaelvsmarques.github.io/demos/circularlink/?lang=pt-BR) · [English](https://rafaelvsmarques.github.io/demos/circularlink/?lang=en) · [简体中文](https://rafaelvsmarques.github.io/demos/circularlink/?lang=zh-Hans) |
+| [PonteComex](https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/demos/pontecomex) | Confira o valor de uma fatura com frete. | [Português](https://rafaelvsmarques.github.io/demos/pontecomex/?lang=pt-BR) · [English](https://rafaelvsmarques.github.io/demos/pontecomex/?lang=en) · [简体中文](https://rafaelvsmarques.github.io/demos/pontecomex/?lang=zh-Hans) |
+| [ComputeBridge](https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/demos/computebridge) | Compare capacidade, custo e prazo. | [Português](https://rafaelvsmarques.github.io/demos/computebridge/?lang=pt-BR) · [English](https://rafaelvsmarques.github.io/demos/computebridge/?lang=en) · [简体中文](https://rafaelvsmarques.github.io/demos/computebridge/?lang=zh-Hans) |
+| [TrustBridge](https://github.com/Rafaelvsmarques/rafaelvsmarques.github.io/tree/main/demos/trustbridge) | Confira se uma credencial foi revogada. | [Português](https://rafaelvsmarques.github.io/demos/trustbridge/?lang=pt-BR) · [English](https://rafaelvsmarques.github.io/demos/trustbridge/?lang=en) · [简体中文](https://rafaelvsmarques.github.io/demos/trustbridge/?lang=zh-Hans) |
 
 ## Executar localmente
 ```sh
@@ -85,7 +97,7 @@ python -m unittest discover -s tests -v
 node --test site-model.test.mjs labs/*/*.test.mjs historico/service-desk/metrics.test.mjs
 ```
 
-`frontend/src/catalog.json` é gerado pelo catálogo Python; não editar manualmente. O bundle de produção em `frontend-dist/` é incluído no Pages. React/TypeScript são tecnologias de aprendizagem, não evidência de atuação profissional comercial. A interface mantém os 38 projetos, 14 demos e exercícios históricos, com dados sintéticos.
+`frontend/src/catalog.json` é gerado pelo catálogo Python; não editar manualmente. O bundle de produção em `frontend-dist/` é incluído no Pages. React/TypeScript são tecnologias de aprendizagem, não evidência de atuação profissional comercial. O catálogo reúne 46 projetos, incluindo 20 demonstrações interativas. Os exercícios históricos permanecem disponíveis.
 
 ## Interface e avaliação
 React 19.3.1, TypeScript 7.1.2, Vite 8.4.4 (Rolldown), Lucide e Simple Icons; dependências travadas em package-lock. Interface com ícones locais, grupos de competências por evidência, seis destaques de projetos, avaliação interativa de respostas simuladas e metadados bilíngues. Nenhum serviço de LLM é chamado pela página. Consulte [avaliação opcional local](tools/README.md) e seu escopo. 

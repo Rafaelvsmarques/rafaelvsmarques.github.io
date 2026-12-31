@@ -8,22 +8,63 @@ let draft=null,proof=null,anchor=null,message=null,busy=false,revision=0,index=0
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const lang=()=>Math.max(0,langs.indexOf(selector.value));
 const tr=a=>a[lang()];
-function render(){
- if(!root)return;
- const heading=el('h2',tr(copy.title));heading.id='disclosure-heading';root.replaceChildren(heading,el('p',tr(copy.intro)));
- const label=el('label',tr(copy.field));const select=el('select');select.id='disclosure-field';label.htmlFor=select.id;
- disclosureFields[kind].forEach((f,i)=>{const o=el('option',tr(names[f]));o.value=i;select.append(o)});select.value=index;select.disabled=busy||!draft;select.addEventListener('change',()=>{index=Number(select.value);proof=null;anchor=null;message=null;render()});label.append(select);root.append(label);
- const row=el('div',null,'actions');
- function btn(text,disabled,fn){const b=el('button',tr(text));b.type='button';b.disabled=disabled||busy;b.addEventListener('click',fn);row.append(b);return b}
- btn(copy.create,!draft,async()=>{busy=true;message=null;const rev=revision;render();try{const p=await createDisclosure(kind,dataFor(kind,draft.result),index);if(rev===revision){proof=p;anchor=p.root;message=null}}catch{message='error'}finally{busy=false;render()}});
- btn(copy.verify,!proof,async()=>{busy=true;const rev=revision;render();try{const ok=await verifyDisclosure(proof,anchor,kind);if(rev===revision)message=ok?'valid':'error'}finally{busy=false;render()}}).className='secondary';
- btn(copy.tamper,!proof,async()=>{busy=true;const rev=revision;render();try{const changed={...proof,value:typeof proof.value==='boolean'?!proof.value:typeof proof.value==='number'?proof.value+1:proof.value+'!'};const ok=await verifyDisclosure(changed,anchor,kind);if(rev===revision)message=ok?'error':'invalid'}finally{busy=false;render()}}).className='secondary';
- btn(copy.download,!proof,()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(proof,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download=kind+'-local-disclosure.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}).className='secondary';
- root.append(row);
- if(!draft)root.append(el('p',tr(copy.empty)));
- if(proof){const block=el('div',null,'disclosure-evidence');block.append(el('strong',tr(names[proof.field])+': '+String(proof.value)),el('small',tr(copy.hidden)),el('code',proof.root));root.append(block)}
- const status=el('p',message?tr(copy[message]):'','proof-status');status.setAttribute('role','status');root.append(status,el('small',tr(copy.limit)));
+if(root){
+ const heading=el('h2'),intro=el('p'),label=el('label'),labelText=el('span'),select=el('select');
+ heading.id='disclosure-heading';select.id='disclosure-field';label.htmlFor=select.id;
+ label.append(labelText,select);
+ const options=disclosureFields[kind].map((field,i)=>{
+  const option=el('option');option.value=String(i);select.append(option);return {field,option};
+ });
+ const row=el('div',null,'actions'),empty=el('p'),evidence=el('div',null,'disclosure-evidence');
+ const status=el('p','','proof-status'),limit=el('small');
+ status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
+ const visibleStatus=el('p','','proof-status');
+ status.className='sr';root.replaceChildren(heading,intro,label,row,empty,evidence,visibleStatus,status,limit);
+ const buttons=new Map();
+ const labelIfChanged=(node,text)=>{if(node.textContent!==text)node.textContent=text};
+ const created=T('Prova local criada.','Local proof created.','已生成本地证明。');
+ function btn(key,fn){
+  const b=el('button');b.type='button';b.id='disclosure-'+key;
+  b.addEventListener('click',()=>{if(busy||b.disabled)return;return fn()});
+  row.append(b);buttons.set(key,b);return b;
+ }
+ function clear(){
+  revision++;busy=false;proof=null;anchor=null;message=null;
+ }
+ select.addEventListener('change',()=>{index=Number(select.value);clear();render()});
+ btn('create',async()=>{busy=true;message=null;const rev=revision;render();try{const p=await createDisclosure(kind,dataFor(kind,draft.result),index);if(rev===revision){proof=p;anchor=p.root;message="created"}}catch{if(rev===revision)message='error'}finally{if(rev===revision){busy=false;render();status.textContent=visibleStatus.textContent}}});
+ btn('verify',async()=>{busy=true;message=null;const rev=revision;render();try{const ok=await verifyDisclosure(proof,anchor,kind);if(rev===revision)message=ok?'valid':'error'}catch{if(rev===revision)message='error'}finally{if(rev===revision){busy=false;render();status.textContent=visibleStatus.textContent}}}).className='secondary';
+ btn('tamper',async()=>{busy=true;message=null;const rev=revision;render();try{const changed={...proof,value:typeof proof.value==='boolean'?!proof.value:typeof proof.value==='number'?proof.value+1:proof.value+'!'};const ok=await verifyDisclosure(changed,anchor,kind);if(rev===revision)message=ok?'error':'invalid'}catch{if(rev===revision)message='error'}finally{if(rev===revision){busy=false;render();status.textContent=visibleStatus.textContent}}}).className='secondary';
+ btn('download',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(proof,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download=kind+'-local-disclosure.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}).className='secondary';
+ let shown;
+ function render(){
+  labelIfChanged(heading,tr(copy.title));labelIfChanged(intro,tr(copy.intro));
+  labelIfChanged(labelText,tr(copy.field));labelIfChanged(limit,tr(copy.limit));
+  for(const {field,option} of options)labelIfChanged(option,tr(names[field]));
+  if(select.value!==String(index))select.value=String(index);
+  select.disabled=!draft;
+  row.setAttribute('aria-busy',String(busy));
+  for(const [key,b] of buttons){
+   labelIfChanged(b,tr(copy[key]));
+   b.disabled=key==='create'?!draft:!proof;
+   b.setAttribute('aria-disabled',String(busy||b.disabled));
+  }
+  empty.hidden=!!draft;
+  labelIfChanged(empty,draft?'':tr(copy.empty));
+  evidence.hidden=!proof;
+  if(shown!==proof||evidence.lang!==selector.value){
+   shown=proof;evidence.lang=selector.value;evidence.replaceChildren();
+   if(proof)evidence.append(el('strong',tr(names[proof.field])+': '+String(proof.value)),el('small',tr(copy.hidden)),el('code',proof.root));
+  }
+  const text=message?tr(message==='created'?created:copy[message]):'';
+  labelIfChanged(visibleStatus,text);
+  if(!text)labelIfChanged(status,'');
+ }
+ document.addEventListener('rm-draft',e=>{
+  const next=e.detail.draft;
+  if(next?.id===draft?.id){draft=next;return}
+  clear();draft=next;render();
+ });
+ selector.addEventListener('change',()=>{labelIfChanged(status,'');render()});
+ render();
 }
-document.addEventListener('rm-draft',e=>{const next=e.detail.draft;if(next?.id!==draft?.id){revision++;proof=null;anchor=null;message=null}draft=next;render()});
-selector.addEventListener('change',render);
-render();

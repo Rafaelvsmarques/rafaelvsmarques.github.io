@@ -1,4 +1,4 @@
-import {mountDualLab} from './dual-lab-ui.mjs';
+import {mountDualLab} from './dual-lab-ui.mjs?v=bf1ac56fa52f';
 import {verificationState} from './verification-state.mjs';
 import {verifyIndependentDisclosure} from './signed-anchor.mjs';
 const host=document.querySelector('#independent-anchor'), selector=document.querySelector('#language'),scope=document.body.dataset.product;
@@ -19,18 +19,21 @@ if(host){
  field(form,'proof',true);field(form,'anchor',true);field(form,'key');
  const signedBtn=e('button',form);signedBtn.type='button';
  const signedStatus=e('p',form);signedStatus.setAttribute('role','status');
- const signedState=verificationState();
+ const signedState=verificationState();let pending=0;
  for(const field of Object.values(fields)){
-  field.addEventListener('input',()=>{signedState.invalidate();render()});
+  field.addEventListener('input',()=>{signedState.invalidate();pending=0;render()});
  }
  function render(){
   title.textContent=tr('title');
   intro.textContent=tr('intro');
   for(const k in labels)labels[k].textContent=tr(k);
-  signedBtn.textContent=tr('check');
-  signedStatus.textContent=signedState.value?tr(signedState.value):'';
+  if(signedBtn.textContent!==tr('check'))signedBtn.textContent=tr('check');
+  signedBtn.setAttribute('aria-disabled',String(!!pending));
+  signedBtn.setAttribute('aria-busy',String(!!pending));
+  const value=signedState.value?tr(signedState.value):'';
+  if(signedStatus.textContent!==value)signedStatus.textContent=value;
  }
  const proof=()=>JSON.parse(fields.proof.value);
- signedBtn.addEventListener('click',async()=>{signedBtn.disabled=true;const revision=signedState.begin();render();try{signedState.accept(revision,await verifyIndependentDisclosure(proof(),JSON.parse(fields.anchor.value),fields.key.value.trim(),scope)?'good':'bad')}catch{signedState.accept(revision,'bad')}finally{signedBtn.disabled=false;render()}});
+ signedBtn.addEventListener('click',async()=>{if(pending)return;const revision=signedState.begin();pending=revision;render();try{signedState.accept(revision,await verifyIndependentDisclosure(proof(),JSON.parse(fields.anchor.value),fields.key.value.trim(),scope)?'good':'bad')}catch{signedState.accept(revision,'bad')}finally{if(revision===pending){pending=0;render()}}});
  selector.addEventListener('change',render);render();mountDualLab(host,selector,scope);
 }

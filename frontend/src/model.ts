@@ -26,3 +26,8 @@ export function campaign(spend:number,revenue:number,clicks:number,conversions:n
     ?(conversions/clicks)*100:null;
   return {roas:roas!==null&&Number.isFinite(roas)?roas:null,rate};
 }
+
+export function demoHref(path:string,lang:Lang):string {
+  if(!path.startsWith('demos/')) return path;
+  return path+'?lang='+(lang==='en'?'en':'pt-BR');
+}

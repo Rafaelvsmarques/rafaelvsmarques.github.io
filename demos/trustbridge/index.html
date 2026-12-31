@@ -6,15 +6,15 @@
 <meta property="og:description" content="Examina a integridade, a assinatura e o estado de revogação de uma credencial fictícia antes de aceitar o registro.">
 <meta property="og:type" content="website">
 <title>TrustBridge</title><link rel="stylesheet" href="assets/design.css"><link rel="stylesheet" href="assets/brands.css">
-<link rel="stylesheet" href="assets/layouts.css">
-<script type="module" src="assets/product-ui.mjs?v=d6886a6fe967"></script>
-<script type="module" src="assets/business-ui.mjs"></script>
-<script type="module" src="assets/disclosure-ui.mjs?v=e12-zh1"></script>
-<script type="module" src="assets/anchor-ui.mjs?v=f0c7e39f35e8"></script>
+<link rel="stylesheet" href="assets/layouts.css?v=0840dcf112de">
+<script type="module" src="assets/product-ui.mjs?v=f0b33637b977"></script>
+<script type="module" src="assets/business-ui.mjs?v=f17aa34189e0"></script>
+<script type="module" src="assets/disclosure-ui.mjs?v=8b2bebccf7a7"></script>
+<script type="module" src="assets/anchor-ui.mjs?v=0c9e8a164b02"></script>
 <script type="module" src="assets/audience-ui.mjs?v=e12-zh1"></script>
 </head>
 <body data-product="trust"><a href="#main" class="skip" data-w="skip">Pular ao conteúdo</a>
-<header><a class="brand" href="#main"><svg viewBox="0 0 40 40" class="symbol" aria-hidden="true"><path d="M20 3 5 9v9q0 11 15 19 15-8 15-19V9Z" stroke="currentColor" stroke-width="3" fill="none"/><path d="m20 10 3 7 6 2-6 3-3 7-3-7-6-3 6-2Z" fill="currentColor"/></svg><span id="name">TrustBridge</span></a><nav class="nav"><a href="#workflow" data-w="home">Simular</a><label class="sr" for="language" data-w="language">Idioma</label><select id="language"><option value="pt-BR">PT</option><option value="en">EN</option><option value="zh-Hans">简体中文</option></select></nav></header>
+<header><a class="brand" href="#main"><svg viewBox="0 0 40 40" class="symbol" aria-hidden="true"><path d="M20 3 5 9v9q0 11 15 19 15-8 15-19V9Z" stroke="currentColor" stroke-width="3" fill="none"/><path d="m20 10 3 7 6 2-6 3-3 7-3-7-6-3 6-2Z" fill="currentColor"/></svg><span id="name">TrustBridge</span></a><nav class="nav"><a href="#workflow" data-w="home">Simular</a><label class="sr" for="language" data-w="language">Idioma</label><select id="language"><option value="pt-BR" lang="pt-BR">PT</option><option value="en" lang="en">EN</option><option value="zh-Hans" lang="zh-Hans">简体中文</option></select></nav></header>
 <main id="main" tabindex="-1">
 <noscript>Ative o JavaScript para simular. Use apenas exemplos fictícios. / Enable JavaScript to run this demo with sample data. / 请启用 JavaScript，仅使用模拟数据。</noscript>
 <section class="product-title">
@@ -24,13 +24,13 @@
 <div class="verification">
 <div class="panel config"><h2 data-w="inputs">Configurar cenário</h2><details id="sample-guide">
 <summary data-w="details">Como testar o exemplo</summary>
-<p data-w="sampleText">Compare um documento válido com um revogado. A revogação bloqueia a aceitação mesmo quando a assinatura confere.</p>
+<p data-w="sampleText">Verifique a credencial íntegra e depois escolha a revogada. A revogação impede aprovar mesmo com assinatura válida. A demonstração não comprova identidade real.</p>
 <p data-w="sampleNote">Use apenas dados fictícios.</p>
 </details>
-<form id="workflow" class="form" autocomplete="off" tabindex="-1"><div id="fields" class="form"></div><div class="actions"><button type="submit" data-w="run">Executar cenário</button><button id="reset" class="secondary" type="button" data-w="reset">Reiniciar</button></div></form><p id="note"></p></div>
+<form id="workflow" class="form" autocomplete="off" tabindex="-1"><div id="fields" class="form"></div><div class="actions"><button type="submit" data-w="run" aria-controls="result">Executar cenário</button><button id="reset" class="secondary" type="button" data-w="reset" aria-controls="fields result history">Reiniciar</button></div></form><p id="note"></p></div>
 <div class="credential">
 <div id="brand-figure" class="brand-figure" aria-live="polite"></div>
-<div class="panel outcome"><h2 data-w="result">Resultado do cenário</h2><div id="result" class="summary result" aria-live="polite"></div><button id="confirm" type="button" disabled>Confirmar</button></div>
+<div class="panel outcome"><h2 data-w="result">Resultado do cenário</h2><div id="result" class="summary result" aria-live="polite"></div><button id="confirm" type="button" disabled aria-controls="result history">Confirmar</button></div>
 </div>
 </div>
 <div class="steps" id="steps"></div>
